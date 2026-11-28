@@ -116,8 +116,8 @@ function coursePage(id){
  <div class="scroll"><table><thead><tr>${e.columns.map(x=>`<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${e.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
  <details><summary>Xem từng bước giải và cách diễn giải</summary><ol>${e.steps.map(s=>`<li>${inline(s)}</li>`).join("")}</ol></details></section>
  ${id==="HP01"||id==="HP02"?`<details class="sheet"><summary><strong>Đọc bài giảng chi tiết ${id}</strong></summary><div>${md((id==="HP01"?D.intro:D.hp02).replace(/\[HP03 và toàn bộ lộ trình\]\(MASTER_CURRICULUM\.md\)/g,'[HP03 và toàn bộ lộ trình](#course/HP03)').replace(/\[Notebook thực hành\]\(\.\.\/04_Practical_Labs\/HP02-mach-va-khung-doc\.ipynb\)/g,'Tải notebook ở mục Thực hành có mã của bài.').replace(/^# [^\n]+\n/,""))}</div></details>`:""}
- <section class="panel"><p class="eyebrow">Đổi dữ liệu</p><h2>Tự giải một trường hợp mới</h2><p>${inline(w.practice.prompt)}</p>${transferForm(id)}<details><summary>Gợi ý khi mắc kẹt</summary><p>${inline(w.practice.hint)}</p></details><details><summary>Đối chiếu lời giải</summary><p>${inline(w.practice.answer)}</p></details></section>
- <section class="panel"><h2>Kiểm tra cách hiểu</h2>${practiceQuiz(w.quiz,"studio-"+id)}${id==="HP02"?rcForm():""}</section>
+ <section class="panel" id="workshop-practice"><p class="eyebrow">Đổi dữ liệu</p><h2>Tự giải một trường hợp mới</h2><p>${inline(w.practice.prompt)}</p>${transferForm(id)}<details><summary>Gợi ý khi mắc kẹt</summary><p>${inline(w.practice.hint)}</p></details><details><summary>Đối chiếu lời giải</summary><p>${inline(w.practice.answer)}</p></details></section>
+ <section class="panel" id="workshop-quiz"><h2>Kiểm tra cách hiểu</h2>${practiceQuiz(w.quiz,"studio-"+id)}${id==="HP02"?rcForm():""}</section>
  <section class="panel"><p class="eyebrow">Thực hành có mã</p><h2>Chạy và kiểm lại kết quả</h2><p>Ghi dự đoán trước khi chạy. Đổi một đầu vào, giữ lại ô kiểm tra của ví dụ gốc và thêm một phép kiểm cho kết quả mới.</p><details class="lesson-code"><summary>Xem mã Python của ví dụ</summary><pre><code>${esc(w.code)}</code></pre></details><div class="row"><button class="btn" data-notebook="${id}">Tải notebook ${id} ↓</button><button data-python="${id}">Tải mã .py</button>${colabLink("04_Practical_Labs/"+notebooks,"Chạy "+id+" trên Colab ↗")}${id==="HP10"?`<button data-r-script>Tải bài R ↓</button>`:""}</div><p class="legend">Trên Colab, chọn Runtime → Run all để chạy từ đầu. Tệp <code>${notebooks}</code> cũng mở được bằng Jupyter trên máy.</p></section>
  <section class="panel"><h2>Điều kiện đi tiếp</h2><p><b>Sản phẩm cần nộp.</b> ${esc(c.task)}</p><div class="note"><b>Tự đối chiếu</b><p>${esc(c.gate)}</p></div><p><b>Nếu còn vướng.</b> ${esc(c.repair)}</p><p>${esc(w.next)}</p><div class="row">${link("#study/"+id,"Ghi minh chứng","btn")}${id==="HP01"?link("#lab/0","Mở lab FASTA"):id==="HP13"||id==="HP18"||id==="HP15"||id==="HP16"?link((id==="HP15"||id==="HP16")?"#cases/protein":id==="HP13"?"#cases/airway":"#cases","Mở dữ liệu thật"):""}</div></section>
  <details class="sheet"><summary>Bài luyện, nguồn đọc và học phần dùng kết quả này</summary><div><p><b>Bài luyện</b></p><div class="row">${exerciseLinks}${c.units.map(k=>link("#unit/"+k,k,"pill")).join("")}</div><p><b>Nguồn học</b></p><p>${inline(w.reading)}</p><div class="row">${c.sources.map(k=>link("#books/"+k,k,"pill")).join("")}</div><p><b>Học phần dùng kết quả</b></p><div class="row">${later.length?later.map(x=>link("#course/"+x.id,x.id,"pill")).join(""):"Dùng bộ hồ sơ để tái lập dự án tổng hợp."}</div></div></details>
@@ -770,7 +770,7 @@ function recallItems(id){
 }
 function recallDeck(id){
  return `<section id="recall-deck" class="recall-deck"><h2>Nhớ lại trước khi nhìn đáp án</h2><p>Trả lời thành lời hoặc ghi phép tính. Sau khi đối chiếu, đánh dấu câu cần ôn. Sổ học tập giữ câu đó đến khi bạn nhớ đúng vào hai ngày khác nhau.</p>
- ${recallItems(id).map((x,i)=>`<details class="recall-card" id="recall-${id}-${i}"><summary><span>${esc(x.origin===id?"Bài này":"Ôn "+x.origin)}</span> ${esc(x.q)}</summary><div><p>${esc(x.a)}</p>${x.origin!==id?link("#lecture/"+x.origin,"Đọc lại "+x.origin,""):""}<div class="row"><button data-recall="wrong">Cần ôn lại</button><button data-recall="right">Đã nhớ đúng</button><small role="status"></small></div></div></details>`).join("")}</section>`;
+ ${recallItems(id).map((x,i)=>`<details class="recall-card" id="recall-${id}-${i}"><summary><span>${esc(x.origin===id?"Bài này":"Ôn "+x.origin)}</span> ${esc(x.q)}</summary><div><p>${esc(x.a)}</p>${recallCode(x.origin,x.origin===id?i+1:1)}${x.origin!==id?link("#lecture/"+x.origin,"Đọc lại "+x.origin,""):""}<div class="row"><button data-recall="wrong">Cần ôn lại</button><button data-recall="right">Đã nhớ đúng</button><small role="status"></small></div></div></details>`).join("")}</section>`;
 }
 function guidedProject(id){
  const p=window.studyPractice?.projects?.[id];if(!p)return "";
@@ -920,7 +920,7 @@ function expandedBookIndex(book){
  return matches.length?`<details class="sheet"><summary>Điểm đọc gắn với các chuyên đề HP19–HP45</summary><ul>${matches.map(({c,r})=>`<li>${link("#lecture/"+c.id+"/sources-guide",c.id,"")} · ${esc(r.label)}</li>`).join("")}</ul></details>`:"";
 }
 function followOn(id){
- return expansion.applications.filter(x=>x.hp===id||x.project===id).map(x=>'<section class="source-guide"><h2>'+esc(x.title)+'</h2><p>'+esc(x.question)+'</p><details><summary>Đối chiếu sau khi tự tính</summary><div><p>'+esc(x.answer)+'</p></div></details><div class="row">'+link(x.hp===id?"#projects/"+x.project+(expansion.practice[x.project]?"/tu-lam":""):"#lecture/"+x.hp,x.hp===id?"Mở gói "+x.project:"Học tiếp ở "+x.hp)+'</div></section>').join("");
+ return expansion.applications.filter(x=>x.hp===id||x.project===id).map(x=>'<section class="source-guide follow-example"><h2>'+esc(x.title)+'</h2><p>'+esc(x.question)+'</p><details><summary>Đối chiếu sau khi tự tính</summary><div><p>'+esc(x.answer)+'</p></div></details><div class="row">'+link(x.hp===id?"#projects/"+x.project+(expansion.practice[x.project]?"/tu-lam":""):"#lecture/"+x.hp,x.hp===id?"Mở gói "+x.project:"Học tiếp ở "+x.hp)+'</div></section>').join("");
 }
 function learnerBridge(id){
  const rows=expansion.bridges[id];if(!rows?.length)return "";
@@ -1002,6 +1002,14 @@ function rShelf() {
  return page("Thực hành với Computational Genomics with R","Ba bài đọc tiếng Việt nối dữ kiện tính tay với mã R. Chọn chuyên đề khi đã đến học phần nền tương ứng.","Đọc cùng giáo trình")+`<div class="row">${link("#calendar","Lịch học")}${externalLink("https://compgenomr.github.io/book/","Đọc sách của tác giả")}</div><div class="r-shelf">${expansion.rUnits.map(u=>`<a class="r-tile" href="${bookRoute(u.id)}"><figure><img src="expanded/${u.id}.svg" alt="" loading="lazy"></figure><div><small>Sau ${u.after} · ${u.minutes} phút</small><h2>${esc(u.title)}</h2><p>${esc(u.question)}</p><span>Đọc và thực hành →</span></div></a>`).join("")}</div>`;
 }
 
+function rPractice(item,key,n) {
+ const path="colab/"+key+".ipynb", slug=key.toLowerCase()+"-bai-"+n;
+ const tryLink=colabLink(path,"Tự làm trên Colab ↗",slug+"-thu");
+ const figure=item.figure?projectImage(item.figure.src,item.figure.alt,item.figure.caption):"";
+ const table=item.table?'<details class="number-table"><summary>Đọc bảng số của hình</summary><div class="scroll"><table><thead><tr>'+item.table.headers.map(s=>'<th scope="col">'+esc(s)+'</th>').join("")+'</tr></thead><tbody>'+item.table.rows.map(row=>'<tr>'+row.map(s=>'<td>'+esc(s)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></details>':"";
+ return '<div class="practice-actions">'+tryLink+'</div><details class="worked-answer"><summary>Lời giải từng bước và mã R</summary>'+richBody(item.answer||item.why)+figure+table+'<div class="solution-code"><pre><code>'+esc(item.solutionCode)+'</code></pre></div>'+richBody(item.output||"")+'<div class="practice-actions">'+colabLink(path,"Chạy ô lời giải trên Colab ↗",slug+"-giai")+'</div></details>';
+}
+
 function rReading(unit) {
  const key=unit.id, toc=[["r-khai-niem","Khái niệm"],...unit.sections.map((s,i)=>["r-buoc-"+(i+1),s.title]),["r-luyen","Tự luyện và kiểm tra"],["r-nguon","Nguồn và điểm đọc"]];
  const book="colab/"+key+".ipynb";
@@ -1015,7 +1023,7 @@ function rReading(unit) {
  <div class="reader-grid lecture-layout r-layout"><aside class="reader-rail"><h2>Trong chuyên đề</h2>${readingDirectory(key)}<nav aria-label="Mục lục chuyên đề">${toc.map(([s,t])=>`<button data-section="${s}">${esc(t)}</button>`).join("")}</nav></aside>
  <aside class="margin-rail"><details class="margin-fold r-rail"><summary>Học phần liên quan</summary><div class="margin-body"><h3>Kiến thức nền</h3>${hpPills([unit.after])}<h3>Dùng lại ở</h3>${hpPills([unit.next])}<h3>Sổ thực hành</h3><p>Chạy các ô R từ đầu theo thứ tự. Ghi dự đoán trước khi đổi dữ liệu.</p>${colabLink(book,"Mở Colab ↗")}</div></details></aside>
  <article class="reader-body"><section id="r-khai-niem" class="r-concepts"><h2>Trước khi chạy R</h2><p>Đọc dữ kiện và thử tính bằng tay. Dùng mục tra sau khi gặp một thuật ngữ mới.</p><details class="r-definitions"><summary>Tra ${unit.concepts.length} khái niệm của bài</summary><dl>${unit.concepts.map(c=>`<dt>${esc(c.term)}</dt><dd>${richInline(c.meaning)}</dd>`).join("")}</dl></details></section>${paragraphs}
- <section id="r-luyen" class="reading-section"><h2>Tự luyện và kiểm tra</h2>${unit.exercises.map((x,i)=>`<div class="r-exercise"><h3>${esc(x.level)}</h3>${richBody(x.q)}<details><summary>Gợi ý</summary>${richBody(x.hint)}</details><details><summary>Đối chiếu bài ${i+1}</summary>${richBody(x.answer)}</details></div>`).join("")}<form class="r-check"><label for="r-value"><b>${esc(unit.check.q)}</b></label><div class="row"><input id="r-value" required type="text" inputmode="decimal" autocomplete="off"><button class="btn">Kiểm kết quả</button></div><p role="status"></p></form></section>
+ <section id="r-luyen" class="reading-section"><h2>Tự luyện và kiểm tra</h2><p>Trong phiên Colab mới, chạy các ô ví dụ phía trên để nạp dữ liệu. Mỗi liên kết bên dưới đưa đến đúng ô của câu đang đọc.</p>${unit.exercises.map((x,i)=>`<div class="r-exercise"><h3>${esc(x.level)}</h3>${richBody(x.q)}<details><summary>Gợi ý</summary>${richBody(x.hint)}</details>${rPractice(x,key,i+1)}</div>`).join("")}<form class="r-check"><label for="r-value"><b>${esc(unit.check.q)}</b></label><div class="row"><input id="r-value" required type="text" inputmode="decimal" autocomplete="off"><button class="btn">Kiểm kết quả</button></div><p role="status"></p></form>${rPractice(unit.check,key,4)}</section>
  <section id="r-nguon" class="source-guide"><h2>Nguồn và điểm đọc</h2>${unit.sources.map(s=>`<p>${externalLink(s.url,s.label)} · ${esc(s.use)}</p>`).join("")}</section><nav class="book-neighbours" aria-label="Đọc tiếp"><a href="#lecture/${unit.after}">← Ôn ${unit.after}</a><a href="#lecture/${unit.next}">Ứng dụng ở ${unit.next} →</a></nav></article></div>`;
 }
 
@@ -1063,9 +1071,110 @@ function attachBookReader(screen,id) {
  }
 }
 
+const answerLoads=new Map();
+
+function answerKey(screen,id) {
+ const key=({map:"BANK","doc-sau":"READ",exam:"EXAM",bridges:"BRIDGE",lab:"LAB"})[screen] ||
+   (["drill","lecture","workshop","projects"].includes(screen)?(screen==="drill"&&!D.drills[id]?"HP01":id):null);
+ return Object.hasOwn(expansion.answerVersions,key)?key:null;
+}
+
+function loadAnswerSheet(key) {
+ if(window.courseAnswerSheets[key])return Promise.resolve();
+ if(answerLoads.has(key))return answerLoads.get(key);
+ const pending=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="expanded/giai-"+key+".js?v="+expansion.answerVersions[key];
+  script.onload=()=>{script.remove();window.courseAnswerSheets[key]?resolve():reject(new Error(key));};
+  script.onerror=()=>{script.remove();reject(new Error(key));};
+  document.head.append(script);
+ });
+ answerLoads.set(key,pending);
+ pending.catch(()=>answerLoads.delete(key));
+ return pending;
+}
+
+function showAnswerRetry() {
+ const notice=document.createElement("p");
+ notice.className="note";notice.textContent="Trang đã mở nhưng phần lời giải chưa tải xong. ";
+ const retry=document.createElement("button");retry.textContent="Tải lại lời giải";retry.onclick=()=>render();
+ notice.append(retry);main.prepend(notice);
+}
+
+function recallCode(origin,index) {
+ const row=window.courseAnswerSheets[origin]?.find(x=>x.place==="recall"&&x.index===index);
+ return row?'<div class="recall-proof">'+md(row.answer)+'<div class="practice-actions">'+colabLink(row.notebook,"Chạy ví dụ của thẻ trên Colab ↗",row.cell)+'</div></div>':"";
+}
+
+function bridgeLessons() {
+ const pieces=D.bridges.split(/^## /m);
+ return page("Bài bắc cầu","Sáu bài ngắn để sửa một khoảng trống trước khi quay lại học phần đang học.")+
+ pieces.slice(1).map((part,index)=>{
+  const end=part.indexOf("\n"),name=part.slice(0,end),body=part.slice(end+1);
+  const content=body.split(/^> \[!success\]-[^\n]*\n/m);
+  const answer=content.length>1?'<details><summary>Đối chiếu sau khi tự làm</summary>'+md(content[1].replace(/^> ?/gm,""))+'</details>':"";
+  return '<section class="panel" id="bridge-unit-'+(index+1)+'"><h2>'+esc(name)+'</h2>'+md(content[0])+answer+'</section>';
+ }).join("");
+}
+
+function solutionContent(row,withExplanation=true) {
+ const picture=row.figure?projectImage(row.figure,row.alt||row.title,row.caption):"";
+ const needsSetup=/\/(?:HP|DA)\d\d\.ipynb$/.test(row.notebook)||row.notebook.startsWith("04_Practical_Labs/");
+ const setup=needsSetup?'<p class="muted">Lần đầu mở sổ này, chạy các ô phía trên để nạp dữ kiện và hàm của ví dụ. Sau đó chạy ô đang được chọn.</p>':"";
+ return (withExplanation?md(row.answer):"")+picture+setup+'<div class="practice-actions">'+colabLink(row.notebook,"Mở đúng ô lời giải trên Colab ↗",row.cell)+'<a class="solution-download" download href="'+esc((row.notebook.startsWith("04_Practical_Labs/")?"../":notebookRoot)+row.notebook)+'">Tải notebook ↓</a></div>';
+}
+
+function attachPracticeAnswers(screen,key,anchor) {
+ const select=s=>main.querySelector(s);
+ const rows=window.courseAnswerSheets[key];
+ for(const row of rows){
+  const i=row.index,p=row.place;
+  let target;
+  if(screen==="lecture"){
+   if(p==="lecture")target=select("#reading-"+i);
+   if(p==="checkpoint")target=select("#chapter-checkpoint");
+   if(p==="workshop")target=select("#lab-companion");
+  }else if(screen==="workshop"&&p==="workshop")target=select(i===1?"#workshop-practice":"#workshop-quiz");
+  else if(screen==="drill"&&p==="drill"&&i===Math.max(1,Math.min(3,Number(anchor)||1)))target=select(".drill-main");
+  else if(screen==="projects"&&p==="project")target=select("#tu-lam-3")||select("#project-ext-4")||select("#project-experiment");
+  else if(screen==="doc-sau"&&p==="book")target=main.querySelectorAll("article .reading-section")[i-1]?.querySelector("details>div");
+  else if(screen==="map"&&p==="bank")target=select("#bank-B"+String(i).padStart(2,"0"));
+  else if(screen==="exam"&&p==="exam")target=select('.exam-result[data-result="'+row.key+'"]')?.closest("section");
+  if(p==="foundation"&&["lecture","projects","drill"].includes(screen))target=main.querySelectorAll("#learner-bridge > details")[i-1]?.querySelector("details:last-child > div");
+  if(screen==="bridges"&&p==="bridge")target=select("#bridge-unit-"+i);
+  if(screen==="lab"&&p==="lab")target=main.querySelector('form[data-question="'+row.key+'"]');
+  if(p==="project-extra"&&screen==="projects"&&anchor!=="tu-lam")target=select("#project-ext-6");
+  if(p==="follow"&&["projects","lecture"].includes(screen))target=select(".follow-example");
+  if(!target)continue;
+  if(p==="foundation"){
+   if(![...target.querySelectorAll("a")].some(a=>a.hash==="#scrollTo="+row.cell))target.insertAdjacentHTML("beforeend",'<div class="practice-actions">'+colabLink(row.notebook,"Kiểm lại ví dụ trên Colab ↗",row.cell)+'</div>');
+   continue;
+  }
+  if(p==="book"){target.insertAdjacentHTML("beforeend",solutionContent(row,!target.textContent.includes(row.answer)));continue;}
+  if(p==="workshop"&&screen==="workshop"&&i===1){
+   const old=[...target.querySelectorAll(":scope > details:not(.worked-answer)")].find(d=>d.querySelector("summary")?.textContent==="Đối chiếu lời giải");
+   if(old)old.remove();
+  }
+  if(p==="lecture"||p==="follow"||p==="bridge"){
+   const existing=[...target.querySelectorAll(":scope > details")].find(d=>/^(Đối chiếu sau khi|So với phép tính tay)/.test(d.querySelector("summary")?.textContent||""));
+   if(existing&&!existing.classList.contains("worked-answer")){
+    const contains=existing.textContent.includes(row.answer);
+    existing.classList.add("worked-answer");
+    existing.insertAdjacentHTML("beforeend",solutionContent(row,!contains));
+    continue;
+   }
+  }
+  if(p==="bank"){const old=target.querySelector("details");if(old)old.remove();}
+  const panel=document.createElement("details");panel.className="worked-answer";
+  panel.innerHTML='<summary>Lời giải · '+esc(row.title)+'</summary><div class="worked-body"><p><b>'+esc(row.question)+'</b></p>'+solutionContent(row)+'</div>';
+  if(p==="drill"&&target.querySelector(".page-turn"))target.querySelector(".page-turn").before(panel);
+  else target.append(panel);
+ }
+}
+
 function modRow(m,open){
  const unitLinks=m.units.map(id=>{const u=D.units.find(u=>u.id===id);return `<a href="#unit/${id}">${id} · ${esc(u.title)}</a>`;}).join("<br>");
- return `<details class="sheet" id="mod-${m.id}" ${open?"open":""}><summary><span class="level">${m.id}</span><strong>${esc(m.title)}</strong></summary><div><p><b>Chặng kỹ năng hỗ trợ</b><br>${unitLinks}</p>${m.exercises.map(ex=>`<article class="panel"><span class="tag">${esc(ex.id)}</span><h3>${esc(ex.title)}</h3><div>${md(ex.body)}</div>${ex.input?`<div class="note"><b>Dữ kiện</b>${md(ex.input)}</div>`:""}${ex.answer?`<details><summary>Đối chiếu sau khi tự làm</summary><div>${md(ex.answer)}</div></details>`:""}</article>`).join("")}<div class="row">${link("#study","Ghi nhật ký hoặc minh chứng")}${m.online!==null?link("#lab/"+m.online,"Vào buổi tương tác"):""}</div></div></details>`;
+ return `<details class="sheet" id="mod-${m.id}" ${open?"open":""}><summary><span class="level">${m.id}</span><strong>${esc(m.title)}</strong></summary><div><p><b>Chặng kỹ năng hỗ trợ</b><br>${unitLinks}</p>${m.exercises.map(ex=>`<article class="panel" id="bank-${esc(ex.id)}"><span class="tag">${esc(ex.id)}</span><h3>${esc(ex.title)}</h3><div>${md(ex.body)}</div>${ex.input?`<div class="note"><b>Dữ kiện</b>${md(ex.input)}</div>`:""}${ex.answer?`<details><summary>Đối chiếu sau khi tự làm</summary><div>${md(ex.answer)}</div></details>`:""}</article>`).join("")}<div class="row">${link("#study","Ghi nhật ký hoặc minh chứng")}${m.online!==null?link("#lab/"+m.online,"Vào buổi tương tác"):""}</div></div></details>`;
 }
 function map(id){return page("Ngân hàng bài ứng dụng","Bản v1.1 gom 24 bài thành 12 cụm M00–M11. Mỗi cụm có hai đề gốc, sản phẩm nộp và tiêu chí đạt. Tên HP dành cho 45 học phần của lộ trình hiện hành.","24 bài · B01–B24")+`<div class="tabs">${link("#course","45 học phần","pill")}${link("#map","24 bài ứng dụng","pill active")}${link("#unit","14 chặng kỹ năng","pill")}${link("#bridges","Bài bắc cầu","pill")}</div>`+D.modules.map(m=>modRow(m,id===m.id)).join("");}
 function units(id){
@@ -1128,10 +1237,16 @@ async function render(initial=false){
   catch{if(visit===navigation){main.innerHTML='<p>Chưa mở được bài '+esc(arg)+'.</p><button id="retry-lecture">Thử mở lại</button>';main.querySelector("button").onclick=()=>render();}return;}
   if(visit!==navigation)return;
  }
+ const sheetKey=answerKey(screen,arg);
+ let sheetReady=true;
+ if(sheetKey){try{await loadAnswerSheet(sheetKey);
+  if(screen==="lecture"){const earlier=D.program.find(c=>c.id===arg)?.prereq||[];await Promise.allSettled(earlier.slice(-2).filter(k=>expansion.answerVersions[k]).map(loadAnswerSheet));}
+ }catch{sheetReady=false;}if(visit!==navigation)return;}
  const idx=/^[012]$/.test(arg||"")?+arg:0;
- const view={"sach-r":()=>rById.has(arg)?rReading(window.courseChapters[arg]):rShelf(),"doc-sau":bookExtensionsPage,"hoc-thu":peerReviewPage,calendar:()=>calendarPage(),workshop:()=>coursePage(arg),coverage:()=>catalogPage(arg),drill:()=>drillPage(arg),home:desk,terms:glossaryPage,lecture:()=>lecturePage(arg),projects:()=>anchor==="tu-lam"&&expansion.practice[arg]?studentProjectPage(allProjects().find(p=>p.id===arg)):projectsPage(arg),exam:()=>examPage(arg),course:()=>coursePage(arg),map:()=>map(arg),unit:()=>units(arg),books:()=>books(arg),study:()=>study(arg),lab:()=>`<div class="row" style="margin-bottom:1rem">${link("#cases","Hồ sơ dữ liệu thật →")}</div>`+window.HubLab.render(idx),cases:()=>casePage(arg),bridges:()=>page("Bài bắc cầu","Sáu bài ngắn để sửa một khoảng trống trước khi quay lại học phần đang học.")+`<div class="panel">${md(D.bridges)}</div>`};
+ const view={"sach-r":()=>rById.has(arg)?rReading(window.courseChapters[arg]):rShelf(),"doc-sau":bookExtensionsPage,"hoc-thu":peerReviewPage,calendar:()=>calendarPage(),workshop:()=>coursePage(arg),coverage:()=>catalogPage(arg),drill:()=>drillPage(arg),home:desk,terms:glossaryPage,lecture:()=>lecturePage(arg),projects:()=>anchor==="tu-lam"&&expansion.practice[arg]?studentProjectPage(allProjects().find(p=>p.id===arg)):projectsPage(arg),exam:()=>examPage(arg),course:()=>coursePage(arg),map:()=>map(arg),unit:()=>units(arg),books:()=>books(arg),study:()=>study(arg),lab:()=>`<div class="row" style="margin-bottom:1rem">${link("#cases","Hồ sơ dữ liệu thật →")}</div>`+window.HubLab.render(idx),cases:()=>casePage(arg),bridges:bridgeLessons};
  if((screen==="workshop"||screen==="lecture")&&titles.has(arg)){state.lastCourse=arg;save();}
  main.innerHTML=view[screen]();
+ if(sheetKey){if(sheetReady)attachPracticeAnswers(screen,sheetKey,anchor);else showAnswerRetry();}
  attachStudio();
  attachLecture();
  attachStudyDesk(screen,arg);

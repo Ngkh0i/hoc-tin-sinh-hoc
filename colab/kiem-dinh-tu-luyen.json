@@ -1,0 +1,395 @@
+{
+  "B01-B24-bai-01-08": {
+    "sha256": "152681ebfa43b83a5f79bf56f497d79910ffe10de96f5424788289c3bc4b0c2f",
+    "cells": 8,
+    "plots": [],
+    "notebook": "B01-B24-bai-01-08",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:00:12.725023+00:00"
+  },
+  "B01-B24-bai-09-16": {
+    "sha256": "320c2deeaabdb50976c4571e94f34c46e136a2eea7f09ce6a9e9e277fd271707",
+    "cells": 8,
+    "plots": [],
+    "notebook": "B01-B24-bai-09-16",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:01:32.140410+00:00"
+  },
+  "B01-B24-bai-17-24": {
+    "sha256": "82906b23e4ab8a52ede5e25b1b1b02a05e2d545c3969e2182bfe387043a31702",
+    "cells": 8,
+    "plots": [
+      {
+        "cell": "b17-loi-giai",
+        "bytes": 14614
+      },
+      {
+        "cell": "b22-loi-giai",
+        "bytes": 82431
+      }
+    ],
+    "notebook": "B01-B24-bai-17-24",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:05:38.925035+00:00"
+  },
+  "Ba-buoi-thuc-hanh": {
+    "sha256": "3cc351df9b2885263e8e72e21ff30a1ce46e0842fde9e74a88ce49c406d67c0c",
+    "cells": 8,
+    "plots": [],
+    "notebook": "Ba-buoi-thuc-hanh",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:02:40.654107+00:00"
+  },
+  "Bai-noi-tiep-do-an": {
+    "sha256": "78aab547666eec473be78b90b99b4ab175ac38ef9f3e7d0f25cc507909d78303",
+    "cells": 4,
+    "plots": [],
+    "notebook": "Bai-noi-tiep-do-an",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:05:44.146497+00:00"
+  },
+  "DA06-DA12-bai-doi-du-kien": {
+    "sha256": "92574dc0505aba36536d75e0afeecddf321f096082a84c41d1731eff9e0c9a0c",
+    "cells": 7,
+    "plots": [
+      {
+        "cell": "da06-giai",
+        "bytes": 13095
+      },
+      {
+        "cell": "da07-giai",
+        "bytes": 12298
+      },
+      {
+        "cell": "da08-giai",
+        "bytes": 12017
+      },
+      {
+        "cell": "da09-giai",
+        "bytes": 12697
+      },
+      {
+        "cell": "da10-giai",
+        "bytes": 15690
+      },
+      {
+        "cell": "da11-giai",
+        "bytes": 13706
+      },
+      {
+        "cell": "da12-giai",
+        "bytes": 11021
+      }
+    ],
+    "notebook": "DA06-DA12-bai-doi-du-kien",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:10:43.916359+00:00"
+  },
+  "DA13-bien-the": {
+    "sha256": "fc3a92ba88e1ddbad758af8cf1e7ec7efcfa063e2403292c16499b66a2eedf7d",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da13-bien-the",
+        "bytes": 9759
+      }
+    ],
+    "notebook": "DA13-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:54:39.193599+00:00"
+  },
+  "DA14-bien-the": {
+    "sha256": "dae37419f77dfdd902f5107a9224e72383aa427f1f2718e9989edffb0b90f609",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da14-bien-the",
+        "bytes": 10084
+      }
+    ],
+    "notebook": "DA14-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:54:44.356310+00:00"
+  },
+  "DA15-bien-the": {
+    "sha256": "bd240d5821d25c16fca5fb7d5337e1eff527f59297a3244276df2f32fbc1dd1f",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da15-bien-the",
+        "bytes": 14110
+      }
+    ],
+    "notebook": "DA15-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:54:49.281956+00:00"
+  },
+  "DA16-bien-the": {
+    "sha256": "40b2f07425bbb111dad65cc2ac1494880b74ea9c9db59ec7e46c4e8d29d84000",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da16-bien-the",
+        "bytes": 15422
+      }
+    ],
+    "notebook": "DA16-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:54:54.266831+00:00"
+  },
+  "DA17-bien-the": {
+    "sha256": "03fe2e2bb1ddb025f4917f58171e44e61340a08b079e9c663722a5ba11b15b14",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da17-bien-the",
+        "bytes": 12432
+      }
+    ],
+    "notebook": "DA17-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:55:00.318110+00:00"
+  },
+  "DA18-bien-the": {
+    "sha256": "3e6b893d63d2fe223bc99c7a0873f8cf2ca9cbaeda63adaf5643651eec4620cc",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da18-bien-the",
+        "bytes": 11193
+      }
+    ],
+    "notebook": "DA18-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:55:05.924745+00:00"
+  },
+  "DA19-bien-the": {
+    "sha256": "53cb7d7b067256018dec2d747bdf8824dfef748fbf22efdd907a6dd80d778dc9",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da19-bien-the",
+        "bytes": 12414
+      }
+    ],
+    "notebook": "DA19-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:55:10.876210+00:00"
+  },
+  "DA20-bien-the": {
+    "sha256": "3837ff7be9808b55ac0e8c200c4adf4f0ea692e4b040af7634b0bca0581a0a60",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da20-bien-the",
+        "bytes": 13526
+      }
+    ],
+    "notebook": "DA20-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:55:15.627658+00:00"
+  },
+  "DA21-bien-the": {
+    "sha256": "ccbf712d13d6433e2d7f334a1abc7ea208a8da7c4e78c49020c2019d1353900d",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da21-bien-the",
+        "bytes": 12331
+      }
+    ],
+    "notebook": "DA21-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:55:20.421552+00:00"
+  },
+  "DA22-bien-the": {
+    "sha256": "bbb8d864916e7e8c07b7855f60476fbf17ebbe079cc023b82da9a2c004401138",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da22-bien-the",
+        "bytes": 14634
+      }
+    ],
+    "notebook": "DA22-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:55:26.177584+00:00"
+  },
+  "DA23-bien-the": {
+    "sha256": "a011141406260e5dd546e47eb8136aab8406cc1cc251842b57428bb377feae90",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da23-bien-the",
+        "bytes": 14271
+      }
+    ],
+    "notebook": "DA23-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:55:31.140055+00:00"
+  },
+  "DA24-bien-the": {
+    "sha256": "23981a11d95895285c7490e03ca02137996c41a9b2ccc69e09606b22b79e579a",
+    "cells": 2,
+    "plots": [
+      {
+        "cell": "da24-bien-the",
+        "bytes": 12422
+      }
+    ],
+    "notebook": "DA24-bien-the",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:55:36.774641+00:00"
+  },
+  "HP01-HP18-loi-giai": {
+    "sha256": "44ae59235f0ead3577d299630dac2ae1f27c921755a4060547a174475b954f89",
+    "cells": 52,
+    "plots": [
+      {
+        "cell": "hp01-drill",
+        "bytes": 26060
+      },
+      {
+        "cell": "hp08-drill",
+        "bytes": 19889
+      },
+      {
+        "cell": "hp10-drill",
+        "bytes": 21724
+      },
+      {
+        "cell": "hp11-extra",
+        "bytes": 19909
+      },
+      {
+        "cell": "hp13-main",
+        "bytes": 42156
+      },
+      {
+        "cell": "hp16-drill",
+        "bytes": 17191
+      }
+    ],
+    "notebook": "HP01-HP18-loi-giai",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:07:38.183229+00:00"
+  },
+  "HP19-HP45-bai-tap-chuong": {
+    "sha256": "ae05fa010aab03abeb31a34f26b693221b9b9d51867324aee846aac5bac6f8d9",
+    "cells": 27,
+    "plots": [
+      {
+        "cell": "hp24-bai-tap-chuong",
+        "bytes": 9808
+      },
+      {
+        "cell": "hp26-bai-tap-chuong",
+        "bytes": 15859
+      },
+      {
+        "cell": "hp28-bai-tap-chuong",
+        "bytes": 14807
+      },
+      {
+        "cell": "hp29-bai-tap-chuong",
+        "bytes": 22612
+      },
+      {
+        "cell": "hp30-bai-tap-chuong",
+        "bytes": 24060
+      },
+      {
+        "cell": "hp32-bai-tap-chuong",
+        "bytes": 15147
+      },
+      {
+        "cell": "hp33-bai-tap-chuong",
+        "bytes": 20491
+      },
+      {
+        "cell": "hp34-bai-tap-chuong",
+        "bytes": 23001
+      },
+      {
+        "cell": "hp35-bai-tap-chuong",
+        "bytes": 17768
+      },
+      {
+        "cell": "hp36-bai-tap-chuong",
+        "bytes": 33868
+      },
+      {
+        "cell": "hp38-bai-tap-chuong",
+        "bytes": 11317
+      },
+      {
+        "cell": "hp39-bai-tap-chuong",
+        "bytes": 18019
+      },
+      {
+        "cell": "hp40-bai-tap-chuong",
+        "bytes": 27103
+      },
+      {
+        "cell": "hp41-bai-tap-chuong",
+        "bytes": 23153
+      },
+      {
+        "cell": "hp42-bai-tap-chuong",
+        "bytes": 23742
+      },
+      {
+        "cell": "hp43-bai-tap-chuong",
+        "bytes": 59886
+      },
+      {
+        "cell": "hp44-bai-tap-chuong",
+        "bytes": 21328
+      },
+      {
+        "cell": "hp45-bai-tap-chuong",
+        "bytes": 16135
+      }
+    ],
+    "notebook": "HP19-HP45-bai-tap-chuong",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:56:04.126226+00:00"
+  },
+  "HP19-HP45-loi-giai": {
+    "sha256": "87dfbae31b5e6a533eadfb7552fc90f658904dbd3d2238472a3549a3d6756b0d",
+    "cells": 45,
+    "plots": [
+      {
+        "cell": "hp39-bien-the",
+        "bytes": 16235
+      }
+    ],
+    "notebook": "HP19-HP45-loi-giai",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T11:52:45.104653+00:00"
+  },
+  "The-on-HP01-HP45": {
+    "sha256": "236578f85d2bebd5352489a26f40f9179be165a0759ba696db1856c62def937e",
+    "cells": 123,
+    "plots": [],
+    "notebook": "The-on-HP01-HP45",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:04:42.516273+00:00"
+  },
+  "Tu-kiem-6-phan": {
+    "sha256": "94b0a87f8a27a671e89a986ca18f79834ac34ed807facc16fb755c8b862c9b52",
+    "cells": 30,
+    "plots": [],
+    "notebook": "Tu-kiem-6-phan",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:01:37.915818+00:00"
+  },
+  "Vi-du-bac-cau": {
+    "sha256": "d059562ebe51bf906c314fefab665db933f1c01100aabdbb431afa01d52e4a0f",
+    "cells": 49,
+    "plots": [],
+    "notebook": "Vi-du-bac-cau",
+    "platform": "Google Colab managed CPU",
+    "utc": "2026-11-28T12:02:33.646844+00:00"
+  }
+}

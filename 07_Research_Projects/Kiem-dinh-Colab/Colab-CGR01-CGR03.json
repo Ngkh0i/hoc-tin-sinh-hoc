@@ -1,6 +1,6 @@
 {
   "platform": "Google Colab managed CPU",
-  "utc": "2026-11-28T11:31:50.221273+00:00",
+  "utc": "2026-11-28T11:49:45.521023+00:00",
   "environment": {
     "kernels": [
       "ir",
@@ -12,13 +12,17 @@
   },
   "lessons": {
     "CGR01": {
-      "notebook_sha256": "80ece64a2e3a0534551edfd2843cd33db9b046728896a837597e795d9d6bc46f",
-      "cells": 5,
+      "notebook_sha256": "4a9ac729eb4d7bf5287470de86b8d90a3c9d79db20872c8235e1a5e03f87effb",
+      "cells": 12,
       "kernel": "ir",
       "plots": [
         {
           "bytes": 24763,
           "sha256": "ff15024868f6944114947797d2e652d00764b8830ba0957c77da493df79f1ea6"
+        },
+        {
+          "bytes": 38012,
+          "sha256": "f60a2c24dc94d1ee610749ad09658398474aed09e629f6b4bf04e45f1fb9cbba"
         }
       ],
       "output": [
@@ -28,17 +32,26 @@
         "  mau dieu_kien\n3 M01       toi\n4 M02       toi\n1 M03      sang\n2 M04      sang\n",
         " dung_khoa sai_vi_tri \n        22        -22 \n",
         "plot without title",
-        "                              thieu                               trung \n\"Hai bảng có tập mã mẫu khác nhau.\"                     \"Mã mẫu trùng.\" \n"
+        "                              thieu                               trung \n\"Hai bảng có tập mã mẫu khác nhau.\"                     \"Mã mẫu trùng.\" \n",
+        "   toi sang sang_tru_toi\nGA  10   32           22\nGB  40   18          -22\n",
+        "plot without title",
+        "  cot hang_metadata nhom GA\n1 M04             2 sang 34\n2 M02             4  toi 12\n3 M01             3  toi  8\n4 M03             1 sang 30\nsang_tru_toi \n          22 \n",
+        "  mau dieu_kien\n1 M03       toi\n2 M03      sang\n ban_sao_dau ban_sao_cuoi \n    17.33333     22.00000 \n[1] \"Mã mẫu trùng.\" \"Mã mẫu trùng.\"\n",
+        "         toi         sang sang_tru_toi \n          10           29           19 \ntong_M03_truoc   tong_M03_sau \n            60             54 \n"
       ]
     },
     "CGR02": {
-      "notebook_sha256": "3e9c50d830949b33a3635479f076109905eb0f8e82eb9d466f55e7b3b2689cb3",
-      "cells": 6,
+      "notebook_sha256": "168bc59eb413717b5a5dfaa6fa87a56eff1f7f41b7338c4dbaded670fbdc0b31",
+      "cells": 13,
       "kernel": "ir",
       "plots": [
         {
           "bytes": 49914,
           "sha256": "d35ee7ec9c0cf0e3de2db2e3f166c8facbd66f9f537c3a3adee677a18fd78861"
+        },
+        {
+          "bytes": 21040,
+          "sha256": "5d28fc6ed23ff946f4b6b252962ac6d8978ae9d85d5683b74cec858fcf7268f1"
         }
       ],
       "output": [
@@ -47,17 +60,26 @@
         "  [-4,-2) [-2,0) [0,2) [2,4)\nA       1      2     7     4\nB       1      2     6     2\n",
         "[-4,-2)  [-2,0)   [0,2)   [2,4) \n    1.0     2.0     6.5     3.0 \n",
         "plot without title",
-        "           [-4,-2) [-2,0) [0,2) [2,4)\nn_TSS            2      2     1     2\nmean_delta       1      2     7     3\n"
+        "           [-4,-2) [-2,0) [0,2) [2,4)\nn_TSS            2      2     1     2\nmean_delta       1      2     7     3\n",
+        "  khoang_cach_bp vi_tri_0_based trong_o\n1             -2            303    TRUE\n2             -1            302    TRUE\n3              0            301   FALSE\n",
+        "   pos chip input hieu\n12 201   10     8    2\n11 200    8     2    6\n      A B    \ntruoc 7 6 6.5\nsau   7 4 5.5\n",
+        "          A  B n  TB\ngoc       7  6 2 6.5\ndien_0    7  3 2 5.0\nthieu_B   7 NA 1 7.0\nthieu_AB NA NA 0  NA\n",
+        "plot without title",
+        "  pos chip input hieu\n5 100   12     2   10\n6 101   12     4    8\n         A          B trung_binh \n       9.0        6.0        7.5 \n"
       ]
     },
     "CGR03": {
-      "notebook_sha256": "07dcb79b2be174df3ebf980a42b41b0b3e226ea8d0a58268bfdafdb2950b9b93",
-      "cells": 5,
+      "notebook_sha256": "64091dd65bab7cd0a97ace0a8a5d1cea47577682866581011bb1edd75c96621a",
+      "cells": 12,
       "kernel": "ir",
       "plots": [
         {
           "bytes": 29745,
           "sha256": "bd265ae2ffb263936ab09dd32e9e3a7582e3e0ed6944ccf8897a0f0ad9aee5b3"
+        },
+        {
+          "bytes": 18731,
+          "sha256": "a65abee47aeed757fb9823bee50c5c3fc685b631bd75fe70b7fdae8a5d1fd692"
         }
       ],
       "output": [
@@ -66,7 +88,12 @@
         "       S1     S2     S3    S4\nG1 -0.866 -0.866  0.866 0.866\nG2 -0.866 -0.866  0.866 0.866\nG3 -0.866  0.866 -0.866 0.866\n",
         "Plot with title “Điểm z theo từng gene”",
         " id dieu_kien lo\n S1         A  X\n S3         B  X\n S2         A  Y\n S4         B  Y\n",
-        "    S1     S3     S2     S4 \n-0.866 -0.866  0.866  0.866 \n"
+        "    S1     S3     S2     S4 \n-0.866 -0.866  0.866  0.866 \n",
+        "                S1 S2 S3 S4\nTPM              3  3 15  7\nlog2_TPM_cong_1  2  2  4  3\ntrung_binh_log \n          2.75 \n",
+        "        n muc_log_S1 trung_binh tong_binh_phuong    SD   z_S1\nbon_mau 4          2          3                4 1.155 -0.866\nnam_mau 5          2          3                4 1.000 -1.000\n",
+        "plot without title",
+        "  mau nhom lo muc_log_G1\n1  S1    A  X          2\n2  S2    A  X          2\n3  S3    B  Y          4\n4  S4    B  Y          4\n         lo\ndieu_kien X Y\n        A 2 0\n        B 0 2\n         lo\ndieu_kien X Y\n        A 1 1\n        B 1 1\n",
+        "      trung_binh tong_binh_phuong           SD_mau             z_S4 \n             3.0             12.0              2.0              1.5 \n"
       ]
     }
   }

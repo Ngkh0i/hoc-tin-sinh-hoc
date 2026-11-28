@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 339" role="img" aria-labelledby="t d">
+<title id="t">So sánh số đếm trung bình theo điều kiện</title><desc id="d">GA tăng từ 10 lên 32 và GB giảm từ 40 xuống 18 fragment mỗi thư viện. Cả hai nhóm có hai thư viện.</desc>
+<rect x="0" y="0" width="360" height="339" rx="10" fill="#fff8ed"/>
+<g font-family="Arial, sans-serif" fill="#312a22">
+<text x="18" y="29" fill="#312a22" font-size="19" font-weight="700" text-anchor="start">Cùng bốn thư viện, hai chiều đổi</text>
+<text x="18" y="53" fill="#655740" font-size="14" font-weight="400" text-anchor="start">Trung bình số fragment mỗi thư viện</text>
+<line x1="54" y1="219.0" x2="307" y2="219.0" stroke="#d6c8b4" stroke-width="1"/>
+<text x="45" y="223.0" fill="#655740" font-size="12" font-weight="400" text-anchor="end">0</text>
+<line x1="54" y1="183.5" x2="307" y2="183.5" stroke="#d6c8b4" stroke-width="1"/>
+<text x="45" y="187.5" fill="#655740" font-size="12" font-weight="400" text-anchor="end">10</text>
+<line x1="54" y1="148.0" x2="307" y2="148.0" stroke="#d6c8b4" stroke-width="1"/>
+<text x="45" y="152.0" fill="#655740" font-size="12" font-weight="400" text-anchor="end">20</text>
+<line x1="54" y1="112.5" x2="307" y2="112.5" stroke="#d6c8b4" stroke-width="1"/>
+<text x="45" y="116.5" fill="#655740" font-size="12" font-weight="400" text-anchor="end">30</text>
+<line x1="54" y1="77.0" x2="307" y2="77.0" stroke="#d6c8b4" stroke-width="1"/>
+<text x="45" y="81.0" fill="#655740" font-size="12" font-weight="400" text-anchor="end">40</text>
+<line x1="88" y1="183.5" x2="253" y2="105.4" stroke="#235c54" stroke-width="3"/>
+<line x1="88" y1="77.0" x2="253" y2="155.1" stroke="#8f4828" stroke-width="3" stroke-dasharray="6 3"/>
+<circle cx="88" cy="183.5" r="5" fill="#235c54"/>
+<text x="88" y="173.5" fill="#235c54" font-size="14" font-weight="700" text-anchor="middle">GA · 10</text>
+<circle cx="253" cy="105.4" r="5" fill="#235c54"/>
+<text x="264" y="110.4" fill="#235c54" font-size="14" font-weight="700" text-anchor="start">GA · 32</text>
+<rect x="83" y="72.0" width="10" height="10" rx="0" fill="#8f4828"/>
+<text x="88" y="67.0" fill="#8f4828" font-size="14" font-weight="700" text-anchor="middle">GB · 40</text>
+<rect x="248" y="150.1" width="10" height="10" rx="0" fill="#8f4828"/>
+<text x="264" y="160.1" fill="#8f4828" font-size="14" font-weight="700" text-anchor="start">GB · 18</text>
+<text x="88" y="241" fill="#312a22" font-size="15" font-weight="700" text-anchor="middle">Tối</text>
+<text x="253" y="241" fill="#312a22" font-size="15" font-weight="700" text-anchor="middle">Sáng</text>
+<text x="88" y="261" fill="#655740" font-size="13" font-weight="400" text-anchor="middle">M01, M02</text>
+<text x="253" y="261" fill="#655740" font-size="13" font-weight="400" text-anchor="middle">M03, M04</text>
+<line x1="18" y1="276" x2="342" y2="276" stroke="#d6c8b4" stroke-width="1"/>
+<text x="18" y="299" fill="#312a22" font-size="15" font-weight="700" text-anchor="start">Hiệu sáng trừ tối</text>
+<text x="18" y="322" fill="#235c54" font-size="15" font-weight="700" text-anchor="start">GA   32 − 10 = +22</text>
+<text x="184" y="322" fill="#8f4828" font-size="15" font-weight="700" text-anchor="start">GB   18 − 40 = −22</text>
+</g></svg>

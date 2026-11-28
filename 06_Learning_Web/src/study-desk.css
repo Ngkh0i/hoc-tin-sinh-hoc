@@ -69,3 +69,13 @@ main:has(.lecture-layout){width:min(calc(100% - 3rem),91rem)}
 .r-check input {width:8rem;max-width:100%}
 @media(max-width:800px){.r-shelf{grid-template-columns:1fr}.r-tile{display:grid;grid-template-columns:minmax(7rem,.55fr) minmax(0,1fr)}.r-tile figure{display:grid;align-items:center}.book-tree{max-height:35vh}.r-tile>div{padding:.7rem}.book-neighbours a{font-size:.83rem}}
 @media print{.copy-tools,.section-permalink,.book-directory,.book-neighbours{display:none}}
+
+.worked-answer { margin:1rem 0; border:1px solid var(--line,#d8bda7); border-left:3px solid #8d5438; border-radius:.3rem; padding:.65rem .85rem; background:var(--paper,#fffbf5); }
+.worked-answer summary,.number-table summary { cursor:pointer; font-weight:650; }
+.worked-answer[open] > summary { margin-bottom:.75rem; }
+.practice-actions { display:flex; align-items:center; gap:.55rem 1rem; flex-wrap:wrap; margin:.75rem 0; }
+.solution-download { font-size:.88rem; text-decoration:underline; }
+.solution-code pre { white-space:pre; max-width:100%; overflow:auto; }
+.worked-body { min-width:0; overflow-wrap:anywhere; }
+.worked-body .study-image img { height:auto; }
+.number-table { margin:.8rem 0; }

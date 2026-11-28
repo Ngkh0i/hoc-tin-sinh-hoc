@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 324" role="img" aria-labelledby="t d">
+<title id="t">Ba trung bình có số đo và một tình huống thiếu dữ liệu</title><desc id="d">Khi đủ dữ liệu, trung bình bằng 6,5 đv. Điền 0 cho 5 đv, n bằng 2. Loại ô thiếu của B cho 7 đv, n bằng 1. Khi thiếu cả hai, kết quả NA, n bằng 0.</desc>
+<rect x="0" y="0" width="360" height="324" rx="10" fill="#fff8ed"/>
+<g font-family="Arial, sans-serif" fill="#312a22">
+<text x="18" y="29" fill="#312a22" font-size="20" font-weight="700" text-anchor="start">Khi track thiếu một base</text>
+<text x="18" y="53" fill="#655740" font-size="14" font-weight="400" text-anchor="start">Tín hiệu trung bình trong ô [0,2) bp</text>
+<text x="18" y="81" fill="#655740" font-size="13" font-weight="700" text-anchor="start">Tình huống</text>
+<text x="164" y="81" fill="#655740" font-size="13" font-weight="700" text-anchor="start">ChIP trừ input (đv)</text>
+<line x1="170" y1="99" x2="170" y2="232" stroke="#d6c8b4" stroke-width="1"/>
+<text x="170" y="247" fill="#655740" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<line x1="208" y1="99" x2="208" y2="232" stroke="#d6c8b4" stroke-width="1"/>
+<text x="208" y="247" fill="#655740" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<line x1="246" y1="99" x2="246" y2="232" stroke="#d6c8b4" stroke-width="1"/>
+<text x="246" y="247" fill="#655740" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<line x1="284" y1="99" x2="284" y2="232" stroke="#d6c8b4" stroke-width="1"/>
+<text x="284" y="247" fill="#655740" font-size="12" font-weight="400" text-anchor="middle">6</text>
+<line x1="322" y1="99" x2="322" y2="232" stroke="#d6c8b4" stroke-width="1"/>
+<text x="322" y="247" fill="#655740" font-size="12" font-weight="400" text-anchor="middle">8</text>
+<text x="18" y="112" fill="#312a22" font-size="14" font-weight="700" text-anchor="start">Dữ liệu đủ</text>
+<text x="18" y="130" fill="#655740" font-size="13" font-weight="400" text-anchor="start">n = 2 TSS</text>
+<line x1="170" y1="112" x2="293.5" y2="112" stroke="#235c54" stroke-width="2"/>
+<circle cx="293.5" cy="112" r="5" fill="#235c54"/>
+<text x="302.5" y="117" fill="#235c54" font-size="14" font-weight="700" text-anchor="start">6,5</text>
+<text x="18" y="166" fill="#312a22" font-size="14" font-weight="700" text-anchor="start">Điền 0 ở base 200</text>
+<text x="18" y="184" fill="#655740" font-size="13" font-weight="400" text-anchor="start">n = 2 TSS</text>
+<line x1="170" y1="166" x2="265" y2="166" stroke="#8f4828" stroke-width="2"/>
+<circle cx="265" cy="166" r="5" fill="#8f4828"/>
+<text x="274" y="171" fill="#8f4828" font-size="14" font-weight="700" text-anchor="start">5</text>
+<text x="18" y="220" fill="#312a22" font-size="14" font-weight="700" text-anchor="start">Loại ô thiếu của B</text>
+<text x="18" y="238" fill="#655740" font-size="13" font-weight="400" text-anchor="start">n = 1 TSS</text>
+<line x1="170" y1="220" x2="303" y2="220" stroke="#235c54" stroke-width="2"/>
+<circle cx="303" cy="220" r="5" fill="#235c54"/>
+<text x="312" y="225" fill="#235c54" font-size="14" font-weight="700" text-anchor="start">7</text>
+<line x1="18" y1="263" x2="342" y2="263" stroke="#d6c8b4" stroke-width="1"/>
+<text x="18" y="286" fill="#312a22" font-size="15" font-weight="700" text-anchor="start">Cả A và B thiếu</text>
+<text x="18" y="306" fill="#655740" font-size="13" font-weight="400" text-anchor="start">n = 0 TSS</text>
+<text x="170" y="286" fill="#312a22" font-size="17" font-weight="700" text-anchor="start">NA</text>
+<text x="170" y="306" fill="#655740" font-size="13" font-weight="400" text-anchor="start">Chưa có trung bình</text>
+</g></svg>

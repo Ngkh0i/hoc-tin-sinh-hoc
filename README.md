@@ -8,6 +8,10 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 
 Để dùng ngoại tuyến, tải và giải nén repository, rồi mở `index.html` trong trình duyệt. Tiến độ và câu trả lời được lưu trong trình duyệt đang dùng. DA01–DA05 tải ZIP có kiểm SHA256. DA06–DA12 nhúng đầu vào cho người học mở trực tiếp trên Colab và sử dụng tệp trong gói khi chạy sau khi giải nén. Chọn môi trường CPU, chạy từng ô và so kết quả với bảng đáp án sau khi đã tự dự đoán.
 
+## Tự luyện và đối chiếu
+
+Trong mỗi bài, làm trên giấy hoặc ô nháp rồi mở Lời giải để xem phép tính và liên kết tới đúng ô Colab. Bài mở có một phương án mẫu và giới hạn diễn giải. Hình trong lời giải có nút phóng to. [Thử một bài chuyển chương](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#drill/HP08/2) · [Ngân hàng B01–B24](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#map/M00) · [Đổi dữ kiện ở DA23](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA23/tu-lam).
+
 ## Chuyên đề đọc cùng Computational Genomics with R
 
 [Mở ba chuyên đề tiếng Việt](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#sach-r). Sau HP05 học ghép khóa mẫu, sau HP28 đọc ChIP-seq theo chiều phiên mã và sau HP40 diễn giải bản đồ nhiệt theo từng gene. Mỗi chuyên đề có hình, mã R, ba mức bài tập và notebook chạy bằng R trên Colab.

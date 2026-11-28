@@ -81,7 +81,79 @@ trung <- bao_loi(rbind(mau, mau[1, , drop = FALSE]))
 print(c(thieu = thieu, trung = trung))
 stopifnot(thieu == "Hai bảng có tập mã mẫu khác nhau.", trung == "Mã mẫu trùng.")
 
-# Tự luyện
+# Cơ bản
 # Đổi sang gene GB. Tính trung bình của từng nhóm và hiệu sáng trừ tối. Trong ô trống cuối notebook, chọn hàng GB của ma trận và tính lại hai trung bình. Giữ ô mẫu GA để đối chiếu kết quả gốc.
+# Dò mã thư viện để gắn M01, M02 vào tối và M03, M04 vào sáng. Với GB, trung bình tối bằng (42 + 38)/2 = 40 và trung bình sáng bằng (20 + 16)/2 = 18. Lấy sáng trừ tối được −22 fragment mỗi thư viện. Cùng bốn thư viện ấy, GA đi từ 10 lên 32, tức +22. Hai gene đổi theo hai chiều trong bộ số đếm mô phỏng.
+local({
+  # Ghép bằng mã thư viện trước khi dùng mặt nạ nhóm.
+  nhom <- ghep_mau(dem, mau)$dieu_kien
+  hai_gene <- dem[c("GA", "GB"), , drop = FALSE]
+  toi <- rowMeans(hai_gene[, nhom == "toi", drop = FALSE])
+  sang <- rowMeans(hai_gene[, nhom == "sang", drop = FALSE])
+  ket_qua <- cbind(toi, sang, sang_tru_toi = sang - toi)
+  print(ket_qua)
+  stopifnot(all(ket_qua["GB", ] == c(40, 18, -22)), sang["GA"] - toi["GA"] == 22)
+
+  # Mỗi đường nối hai trung bình của cùng một gene.
+  matplot(1:2, t(cbind(toi, sang)), type = "b", lty = 1:2, pch = c(16, 15),
+          col = c("#226456", "#964a28"), xaxt = "n", ylim = c(0, 45),
+          xlab = "Điều kiện (hai thư viện mỗi nhóm)", ylab = "Fragment mỗi thư viện")
+  axis(1, 1:2, c("Tối", "Sáng"))
+  text(1:2, c(toi["GA"], sang["GA"]), c(toi["GA"], sang["GA"]), pos = 3)
+  text(1:2, c(toi["GB"], sang["GB"]), c(toi["GB"], sang["GB"]), pos = 3)
+  legend("bottom", c("GA", "GB"), lty = 1:2, pch = c(16, 15),
+         col = c("#226456", "#964a28"), bty = "n", horiz = TRUE)
+})
+
+# Vận dụng
 # Đổi thứ tự cột ma trận thành M04, M02, M01, M03 và giữ metadata ban đầu. Dự đoán chỉ số match, rồi tự chạy lại phép ghép và phép trừ.
+# Dò M04, M02, M01, M03 trong cột mã của metadata ban đầu, ta được các hàng 2, 4, 3, 1. Sau khi ghép, GA ở sáng là 34 và 30, GA ở tối là 12 và 8. Tính (34 + 30)/2 − (12 + 8)/2 = +22 fragment mỗi thư viện. Đổi thứ tự cột bảo toàn kết quả khi nhãn đi theo đúng mã.
+local({
+  # Giữ nguyên bảng mẫu. Chỉ đổi thứ tự bốn cột của bảng đếm.
+  moi <- dem[, c("M04", "M02", "M01", "M03"), drop = FALSE]
+  chi_so <- match(colnames(moi), mau$mau)
+  meta <- ghep_mau(moi, mau)
+  print(data.frame(cot = colnames(moi), hang_metadata = chi_so,
+                   nhom = meta$dieu_kien, GA = as.numeric(moi["GA", ])))
+  hieu <- chenh_ga(moi, meta)
+  print(c(sang_tru_toi = hieu))
+  stopifnot(identical(chi_so, c(2L, 4L, 3L, 1L)), hieu == 22)
+})
+
+# Mở rộng
 # Một bản sao của M03 ghi điều kiện tối, trong khi bản gốc ghi sáng. Nếu chỉ dùng match, chuyện gì xảy ra khi bạn đưa bản sao lên đầu bảng? Bạn cần dữ kiện gì để sửa?
+# match lấy hàng M03 xuất hiện trước. Nếu chỉ có sai khác đó, M03 bị xếp lại vào tối. Sáng chỉ còn M04 với 34, tối có 8, 12, 30 nên trung bình 50/3. Hiệu thành 52/3, khoảng 17,33. ghep_mau chặn cả hai thứ tự. Để sửa, cần đối chiếu mã thư viện M03 với phiếu lấy mẫu hoặc bảng thiết kế gốc có thông tin điều kiện.
+local({
+  # Tạo bản ghi mâu thuẫn và thử cả hai thứ tự để thấy nhược điểm của match.
+  ban_sao <- mau[mau$mau == "M03", , drop = FALSE]
+  ban_sao$dieu_kien <- "toi"
+  dau <- rbind(ban_sao, mau)
+  cuoi <- rbind(mau, ban_sao)
+  ghep_don_gian <- function(meta) {
+    ket <- meta[match(colnames(dem), meta$mau), , drop = FALSE]
+    chenh_ga(dem, ket)
+  }
+  hieu <- c(ban_sao_dau = ghep_don_gian(dau), ban_sao_cuoi = ghep_don_gian(cuoi))
+  print(dau[dau$mau == "M03", , drop = FALSE])
+  print(hieu)
+  loi <- c(bao_loi(dau), bao_loi(cuoi))
+  print(loi)
+  stopifnot(abs(hieu[1] - 52/3) < 1e-10, hieu[2] == 22,
+            all(loi == "Mã mẫu trùng."))
+})
+
+# Tự kiểm cuối bài
+# Giữ nguyên bảng đếm ban đầu và ghép theo khóa. Nếu số fragment GA của M03 được hiệu chỉnh từ 30 xuống 24, chênh lệch trung bình GA theo chiều sáng trừ tối là bao nhiêu fragment mỗi thư viện?
+# M03 thuộc sáng. Trung bình sáng mới là (24 + 34)/2 = 29, trung bình tối vẫn là (8 + 12)/2 = 10, nên chênh lệch còn +19. Sau thay đổi, tổng số đếm của M03 cũng giảm. Chênh lệch trên mô tả các số đếm quan sát; suy luận thay đổi biểu hiện cần xét độ sâu thư viện và biến thiên giữa mẫu.
+local({
+  # Sửa đúng một ô trên bản sao. In kèm tổng thư viện để đọc giới hạn.
+  moi <- dem
+  moi["GA", "M03"] <- 24
+  meta <- ghep_mau(moi, mau)
+  ga <- moi["GA", ]
+  toi <- mean(ga[meta$dieu_kien == "toi"])
+  sang <- mean(ga[meta$dieu_kien == "sang"])
+  print(c(toi = toi, sang = sang, sang_tru_toi = sang - toi))
+  print(c(tong_M03_truoc = sum(dem[, "M03"]), tong_M03_sau = sum(moi[, "M03"])))
+  stopifnot(toi == 10, sang == 29, chenh_ga(moi, meta) == 19)
+})

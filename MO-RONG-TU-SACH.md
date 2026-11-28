@@ -2,6 +2,8 @@
 
 Chọn mục theo học phần đang học. Mỗi bài có một phép tính ngắn để làm trước khi mở lời giải, một đầu vào mới để tự kiểm và một sản phẩm gợi ý nếu triển khai thành bài thực hành. Các số liệu minh họa dưới đây do khóa học đặt. Số trang PDF đếm từ bìa của bản sách trong thư viện.
 
+[Lời giải và ô Colab cho cả bốn bài đọc](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#doc-sau)
+
 ## Sau HP19 · Tìm hai lần xuất hiện của ANA bằng chỉ mục hậu tố
 
 HP19 dùng một đoạn khớp chính xác làm hạt giống rồi kiểm lại vùng ứng viên. Nếu phải tra nhiều hạt giống trên cùng một văn bản, ta có thể sắp xếp các hậu tố một lần. Mọi hậu tố có chung tiền tố sẽ nằm liền nhau trong thứ tự ấy.

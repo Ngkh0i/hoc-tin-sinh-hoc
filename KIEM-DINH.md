@@ -56,3 +56,7 @@ ZIP đồ án chuyên sâu · 12 tệp, 60 ô mã đã chạy trên Colab. [Dấ
 ## Đọc cùng Computational Genomics with R
 
 Ba notebook đã chạy trong các kernel R độc lập trên Google Colab. [Kết quả và dấu vân tay hình theo bài](07_Research_Projects/Kiem-dinh-Colab/Colab-CGR01-CGR03.json)
+
+## Lời giải tự luyện
+
+Google Colab đã chạy 393 ô trong 24 notebook Python của đợt bổ sung lời giải. Các ô xuất 46 hình. [Biên nhận và SHA-256 cho từng notebook](colab/kiem-dinh-tu-luyen.json). Ba notebook R được kiểm riêng ở mục trên.
