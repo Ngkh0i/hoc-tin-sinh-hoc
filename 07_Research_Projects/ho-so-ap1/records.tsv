@@ -1,0 +1,3 @@
+accession	organism	gene	protein_id	cds_start_1	cds_end_1	strand	record_nt	protein_aa
+NM_105581.3	Arabidopsis thaliana	AP1	NP_177074.1	248	1018	+	1300	256
+NM_001334400.1	Arabidopsis thaliana	AP1	NP_001320362.1	248	952	+	1557	234

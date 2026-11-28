@@ -1,0 +1,92 @@
+{
+  "HP01": {
+    "caption": "Trong từng tầng tuổi, A cao hơn B. Cơ cấu tuổi khác nhau làm tỷ lệ gộp ban đầu thành 36% ở A và 74% ở B.",
+    "question": "Nếu chủ động đặt mỗi tầng tuổi chiếm 50% ở cả hai nhóm, kết quả đổi thành bao nhiêu?",
+    "answer": "A = (90% + 30%)/2 = 60%. B = (80% + 20%)/2 = 50%. Chuẩn hóa trọng số đảo chiều của phép so gộp."
+  },
+  "HP02": {
+    "caption": "Exon có tọa độ cao được đọc trước trên transcript âm. Mỗi cột dưới cho thấy cặp tọa độ g. và t. sau khi nối exon.",
+    "question": "Tại sao codon GCG trải ra hai exon, và base cuối của nó có tọa độ g. nào?",
+    "answer": "Codon thứ hai gồm t.4–6, tương ứng g.112,111,104. Hai base đầu ở exon 1 và base cuối ở g.104 thuộc exon 2."
+  },
+  "HP03": {
+    "caption": "Hai khối trong mẫu 1 tạo thành ATATA. Khi phân tích tiếp mẫu AA, cửa sổ của bản ghi trước đã kết thúc.",
+    "question": "Nếu làm mất ký tự cuối ở mỗi ranh khối thì k-mer nào bị thiếu một lần?",
+    "answer": "TA ở vị trí 2–3 của ATATA đi qua ranh khối. Bỏ vị trí này khiến TA chỉ còn một lần; kết quả đúng là AT × 2, TA × 2, AA × 1."
+  },
+  "HP04": {
+    "caption": "Cột số đếm của L1 là 12. Khi khóa L1 có hai hàng metadata, giá trị 12 được lặp lại trong kết quả ghép.",
+    "question": "Tổng sau ghép là 31. Chỉ kiểm đủ hai giá trị ID duy nhất có phát hiện được lỗi không?",
+    "answer": "Không. Hai tập ID đều chứa L1 và L2. Phải kiểm số lần mỗi khóa xuất hiện trước khi nối hoặc kiểm số hàng sau nối."
+  },
+  "HP05": {
+    "caption": "Tổng số fragment luôn là 40. Hai đường cắt nhau tại x = 12 khi cả T1 và T2 đều nhận 20.",
+    "question": "Nếu có 8 fragment chỉ thuộc T1 và 2 chỉ thuộc T2, vì sao chưa thể xếp T1 cao hơn?",
+    "answer": "Có 30 fragment chung. Khi x < 12, 8 + x nhỏ hơn 32 − x và T2 cao hơn. Khi x > 12 thì T1 cao hơn."
+  },
+  "HP06": {
+    "caption": "Sau cộng giả, A ở cột 1 có 4, C ở cột 2 có 4 còn G có 2, T ở cột 3 có 5. Mỗi cột có tổng 8.",
+    "question": "Vì sao điểm ACT gấp đôi AGT dù hai motif có hai base giống nhau?",
+    "answer": "Chỉ cột thứ hai đổi. Điểm nhân theo vị trí là 4×4×5/512 so với 4×2×5/512. Tỷ số bằng 2."
+  },
+  "HP07": {
+    "caption": "Tại tổng 6, lấy đồng lớn nhất trước dẫn tới 4 + 1 + 1. Quy hoạch động tìm được 3 + 3 bằng hai đồng.",
+    "question": "Truy ngược từ dp[6] = 2 thì đồng đầu tiên nào giữ được nghiệm tối ưu?",
+    "answer": "Chọn đồng 3 dẫn về dp[3] = 1 nên cần thêm đúng một đồng 3. Chọn 4 dẫn về dp[2] = 2 và tổng cộng ba đồng."
+  },
+  "HP08": {
+    "caption": "Hai đoạn đầu chồng nhau 10 aa ở [30,40). Hợp là [0,65) và [80,90), tổng 75 aa.",
+    "question": "Vì sao tổng độ dài ba HSP là 85 aa còn query coverage là 75%?",
+    "answer": "Tổng riêng 40+35+10=85 đã đếm [30,40) hai lần. Hợp chỉ có 75 trên 100 aa của query."
+  },
+  "HP09": {
+    "caption": "Ba cột đầu chia A/B với C/D, còn cột 4 chia A/C với B/D. Các phiếu nguồn nằm trên cùng căn chỉnh.",
+    "question": "Nếu chỉ giữ cột 4, cách tách nào còn bằng chứng và có đặt được gốc cây không?",
+    "answer": "Chỉ AC|BD có một cột phù hợp. Cột ký tự này hỗ trợ một cách tách, còn việc đặt gốc cần bằng chứng bổ sung."
+  },
+  "HP10": {
+    "caption": "Hiệu bốn cây là 3,1,4,2. Hai cấu hình ở hai đầu cho |tổng| = 10; khi thêm hiệu 0, mỗi cấu hình có hai bản sao.",
+    "question": "Thêm một hiệu bằng 0 làm p hai phía và hiệu trung bình đổi như thế nào?",
+    "answer": "Trung bình giảm từ 10/4 = 2,5 xuống 10/5 = 2. Số cấu hình và số cực trị cùng gấp đôi nên p = 2/16 = 4/32."
+  },
+  "HP11": {
+    "caption": "Hai read còn đủ dài đóng góp 11 base. Vùng đích có tổng độ sâu 8 nhưng chỉ sáu vị trí nhận ít nhất một read.",
+    "question": "Mức 50% ở bước lọc và độ sâu trung bình 1 ở vùng đích nói được gì về độ bao phủ?",
+    "answer": "50% là 2/4 read, còn số base giữ lại là 11/24. Độ sâu trung bình = 8/8 = 1; bề rộng phủ là 6/8."
+  },
+  "HP12": {
+    "caption": "M4 ở DP9, GQ19 chỉ vượt bộ lọc sau khi hạ GQ. M2 còn ở DP3 nên vẫn bị loại.",
+    "question": "Tại sao sau khi thêm M4 dị hợp, AF mới là 2/6 thay vì 2/3?",
+    "answer": "Ba cá thể lưỡng bội đóng góp sáu allele đã gọi. Hai bản sao ALT đến từ M1 và M4, nên AF = 1/3."
+  },
+  "HP13": {
+    "caption": "Hệ số âm −0,381 của gene 00003 tương ứng 0,768 lần. Gene 00457 có ước lượng hơi dương với khoảng xấp xỉ đi qua 0.",
+    "question": "Vì sao gene 00938 có p hữu hạn nhưng chưa thể được gọi là phát hiện ở ngưỡng padj < 0,05?",
+    "answer": "baseMean dương và p hữu hạn; padj là NA sau lọc độc lập. NA không phải 0. Với gene 00457, padj khoảng 0,904 cũng chưa đủ bằng chứng ở ngưỡng đó."
+  },
+  "HP14": {
+    "caption": "Nhóm A có 25% U và đạt 35% methyl hóa. Nhóm B có 75% U và đạt 65%; khi chuẩn hóa, cả hai về 50%.",
+    "question": "Chênh gộp 30 điểm phần trăm có buộc tỷ lệ methyl hóa bên trong từng loại thay đổi không?",
+    "answer": "Không. Giữ nguyên 80% trong U và 20% trong V, chỉ đổi tỷ trọng U từ 25% lên 75% đã làm 35% thành 65%."
+  },
+  "HP15": {
+    "caption": "467 trong 475 residue được ánh xạ có tọa độ. Ở cặp điểm minh họa, chênh trục 3,4,0 Å cho khoảng cách 5 Å.",
+    "question": "Nếu cùng cặp Cα minh họa có khoảng cách 7 Å trong mô hình thứ hai thì kết luận nào được đo trực tiếp?",
+    "answer": "Khoảng cách tăng 2 Å giữa hai mô hình cho chính cặp nguyên tử đó. Chưa có phép đo chức năng hay hoạt tính."
+  },
+  "HP16": {
+    "caption": "Tập test có 36 vị trí thật sự thuộc lõi. Với mỗi FP giá 1, chi phí hydropathy là 11 + 13w còn mốc luôn surface là 36.",
+    "question": "Ở w = 4, quy tắc nào ít tốn hơn? Có thể suy nó sẽ luôn thắng theo accuracy không?",
+    "answer": "Mốc luôn surface có chi phí 36, thấp hơn 63 của hydropathy. Accuracy và chi phí đánh giá hai tiêu chí khác nhau."
+  },
+  "HP17": {
+    "caption": "Chuỗi phụ thuộc cho biết bảng mẫu, kết quả ghép, tổng hợp và hình cần được kiểm. Số đếm thô có thể giữ nguyên.",
+    "question": "Nếu counts có r1,r2 còn metadata có r1,r1, cần dừng ở đâu và so gì khi chạy lại?",
+    "answer": "Dừng trước khi ghi kết quả ghép, xác minh r1 bị trùng và r2 bị thiếu từ nguồn. Sau sửa, so hash dữ liệu và đầu ra xác định; giữ riêng nhật ký của từng lần."
+  },
+  "HP18": {
+    "caption": "Vụ 1 có mức nền 20 và nhóm khảo sát 24 g/cây; vụ 2 lần lượt 30 và 33. Cùng chiều tăng nhưng hiệu tương đối khác nhau.",
+    "question": "Vì sao hai chênh +20% và +10% chưa đủ để vẽ khoảng tin cậy cho từng vụ?",
+    "answer": "Chỉ có trung bình. Cần số ô thí nghiệm độc lập, thiết kế và độ dao động giữa ô để lượng hóa bất định. Chênh mô tả là +4 và +3 g/cây."
+  }
+}

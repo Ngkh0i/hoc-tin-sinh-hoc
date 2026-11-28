@@ -1,0 +1,6 @@
+id	kmer	count
+T01	CCG	1
+T01	CGT	1
+T02	CGC	1
+T02	GCG	2
+T05	CAT	2

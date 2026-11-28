@@ -1,0 +1,98 @@
+{
+  "DA01/DA01-xuong-thuc-hanh.ipynb": {
+    "figure": {
+      "reference_size": [
+        1080,
+        626
+      ],
+      "observed_size": [
+        1080,
+        626
+      ],
+      "reference_sha256": "dc07eff34d1d7a33024627d80b828af4f9954ef9ea156003840ee4f76d8b4430",
+      "observed_sha256": "dc07eff34d1d7a33024627d80b828af4f9954ef9ea156003840ee4f76d8b4430",
+      "match": "bytes"
+    },
+    "numerical_stdout_match": true
+  },
+  "DA02/DA02-xuong-thuc-hanh.ipynb": {
+    "figure": {
+      "reference_size": [
+        1080,
+        626
+      ],
+      "observed_size": [
+        1080,
+        626
+      ],
+      "reference_sha256": "c424efc62cc1ffa28d1fb40f002060ca6461c7022f9ec23d197eacd7c4e8c115",
+      "observed_sha256": "c424efc62cc1ffa28d1fb40f002060ca6461c7022f9ec23d197eacd7c4e8c115",
+      "match": "bytes"
+    },
+    "numerical_stdout_match": true
+  },
+  "DA03/DA03-xuong-thuc-hanh.ipynb": {
+    "figure": {
+      "reference_size": [
+        1080,
+        626
+      ],
+      "observed_size": [
+        1080,
+        626
+      ],
+      "reference_sha256": "db19c67b656799911c2d84239c1973a521a6089efb88c1571674deff869ab82d",
+      "observed_sha256": "db19c67b656799911c2d84239c1973a521a6089efb88c1571674deff869ab82d",
+      "match": "bytes"
+    },
+    "numerical_stdout_match": true
+  },
+  "DA04/DA04-xuong-thuc-hanh.ipynb": {
+    "figure": {
+      "reference_size": [
+        1080,
+        626
+      ],
+      "observed_size": [
+        1080,
+        626
+      ],
+      "reference_sha256": "9913ef800ef0d4f2600eb4dff7d2ec00a3a62c1f1c00ebf057dbb8305023a043",
+      "observed_sha256": "9913ef800ef0d4f2600eb4dff7d2ec00a3a62c1f1c00ebf057dbb8305023a043",
+      "match": "bytes"
+    },
+    "numerical_stdout_match": true
+  },
+  "DA04/airway-4-cap-mau.ipynb": {
+    "figure": {
+      "reference_size": [
+        913,
+        490
+      ],
+      "observed_size": [
+        913,
+        490
+      ],
+      "reference_sha256": "37f77f5d8d2f4fd8a6275c2c0b160973d226fa4998fedfa6bcb6320f8a527d37",
+      "observed_sha256": "37f77f5d8d2f4fd8a6275c2c0b160973d226fa4998fedfa6bcb6320f8a527d37",
+      "match": "bytes"
+    },
+    "numerical_stdout_match": true
+  },
+  "DA05/DA05-xuong-thuc-hanh.ipynb": {
+    "figure": {
+      "reference_size": [
+        1080,
+        626
+      ],
+      "observed_size": [
+        1080,
+        626
+      ],
+      "reference_sha256": "39b4141bad73d1fd032a8222a360818f3ca648597685bb16953f321638dee8bd",
+      "observed_sha256": "39b4141bad73d1fd032a8222a360818f3ca648597685bb16953f321638dee8bd",
+      "match": "bytes"
+    },
+    "numerical_stdout_match": true
+  }
+}

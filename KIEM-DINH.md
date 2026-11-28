@@ -1,0 +1,24 @@
+# Kiểm định trên Google Colab CPU
+
+Lượt kiểm định ngày 28/11/2026 chạy 36 ô mã trong sáu notebook từ năm gói phát hành. 128 hàng dữ liệu, 24 hàng ghép cặp bổ sung và 16 hình giải mã đều khớp bản đối chiếu. ĐA04 gồm thêm notebook nghiên cứu bốn cặp thư viện RNA-seq.
+
+| Mã | Số hàng độ nhạy | Kết quả đối chiếu | SHA256 của ZIP |
+|---|---:|---|---|
+| DA01 | 8 | CDS AP1 dài 771 và 705 nt. | d60c2d63fc8e3ee06820866387328df5e79146a470e48ceb0036a276c24d8afb |
+| DA02 | 60 | Ở 300 nt, cặp gần nhất NC_000932.1 × NC_040849.1 lệch 6 cột. | 79b43f61f28dc600b49ddf5d9a82e18b869bd60c8a52f79b67fb76c7e22a43aa |
+| DA03 | 12 | Phát hiện dương 2/3 trên vị trí gọi được và 2/4 trên mọi vị trí dương. | 753b99554120ad27897bb8a857f503889ea4948ceffd53d644c88ad61f9c5456 |
+| DA04 | 30 | ENSG00000000003 giảm ở 4/4 cặp; chênh lệch trung bình -10.605331 CPM. | 64ddac6516832a8a327e255254eb412e815f9f1dfc233a53db64e2d116c3fd92 |
+| DA05 | 18 | PF00127 ở 30 Å², quy tắc kỵ nước dự đoán đúng 75/99 residue. | e69eb5c2cab3cbb8cc1dd8b804f98e601fbe19f75d8f5a1958e5dacd3adcab92 |
+
+ĐA04 còn chạy kiểm định R trên 63.677 gene × 8 thư viện, xác nhận 4.028 gene có p hiệu chỉnh dưới 0,05. Mã nguồn R, bảng sáu gene và hướng dẫn Bioconductor nằm trong thư mục đồ án. [Nguồn R của ĐA04](07_Research_Projects/airway/phan-tich-deseq2.R) · [Đối chiếu từng hình và từng gói](07_Research_Projects/Kiem-dinh-Colab/doi-chieu-phat-hanh.json)
+
+## Chạy lại qua terminal
+
+Trên Linux hoặc WSL, dùng Colab CLI đã đăng nhập. Trong thư mục `06_Learning_Web`, chọn tên ZIP đầu ra mới. Khi so hình trên máy, Python cần Pillow. Bước so sánh dùng cả SHA256 của gói và pixel RGBA của hình.
+
+```bash
+python3 chay_5_goi_colab.py --colab colab --auth adc --output ../ket-qua-cua-toi.zip
+python3 doi_chieu_colab.py ../ket-qua-cua-toi.zip --require-colab
+```
+
+Lượt mặc định trên CPU chạy đủ các notebook và ghi trạng thái các thư viện R. Để cài môi trường R trên Colab, xem [hướng dẫn của ĐA04](07_Research_Projects/airway/RNAseq-DESeq2.md). [Colab CLI của Google](https://github.com/googlecolab/google-colab-cli)

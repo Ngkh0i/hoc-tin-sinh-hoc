@@ -1,0 +1,6 @@
+id	length	canonical	n_count	gc_pct
+T01	7	6	1	50.00
+T02	5	5	0	100.00
+T03	2	2	0	0.00
+T04	3	0	3	NA
+T05	7	6	1	33.33

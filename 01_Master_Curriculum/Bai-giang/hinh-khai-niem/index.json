@@ -1,0 +1,82 @@
+{
+  "HP03": {
+    "caption": "Các dòng AT và ATA thuộc cùng L1. Kết quả k = 2 được kiểm lại theo từng vị trí.",
+    "question": "Vì sao bộ đếm đúng có AT × 2 nhưng không có AC ở bất kỳ mẫu nào?",
+    "answer": "Hai từ AT bắt đầu tại vị trí 0 và 2 của L1. AC sẽ chỉ xuất hiện khi nối sai cuối L1 với đầu L2."
+  },
+  "HP04": {
+    "caption": "Một tham số lọc dẫn từ bốn hàng đầu vào tới hai ID. Ba cách đối chiếu kiểm ba loại sai lệch.",
+    "question": "Hai tệp cùng chứa S02 và S04 nhưng hash khác. Kiểm tra nào giúp phân biệt đổi thứ tự với đổi nội dung?",
+    "answer": "Nối theo sample_id rồi so từng cột của hai bảng. Nếu mỗi hàng khớp, xem tiếp thứ tự, mã hóa và ký tự xuống dòng."
+  },
+  "HP05": {
+    "caption": "Hai bản ghi AP1 được ghép với sản phẩm bằng protein_id ghi ở CDS. GeneID chung cho biết chúng cùng locus.",
+    "question": "Vì sao mRNA dài thêm 257 nt nhưng sản phẩm lại ngắn đi 22 aa?",
+    "answer": "Độ dài toàn transcript gồm cả phần ngoài CDS. Hai số đo thuộc hai thực thể; cần kiểm riêng từng CDS và sản phẩm."
+  },
+  "HP06": {
+    "caption": "Vị trí chưa xác định vẫn nằm trên trục trình tự. Bốn phép kiểm dùng cùng GNNCT và GANCA.",
+    "question": "Nếu xóa N trước khi phân tích, số GC và danh sách 2-mer bị hiểu sai thế nào?",
+    "answer": "Tỷ phần 2/3 chỉ mô tả phần đã gọi. Xóa N trước khi cắt làm G và C trở thành hàng xóm giả, sinh thêm GC."
+  },
+  "HP07": {
+    "caption": "Bảng đếm, đường Euler và quy hoạch động trả lời ba câu hỏi riêng. Cùng một đường chỉ hợp lệ khi dùng đủ số lần cạnh.",
+    "question": "Tại sao chọn AT → TC đầu tiên không thu được một lời giải, dù cạnh đó có thật?",
+    "answer": "TC không có cạnh ra, trong khi ATG, TGA và GAT còn chưa dùng. Đi vòng AT → TG → GA → AT trước rồi tới TC."
+  },
+  "HP08": {
+    "caption": "Cộng điểm trên các cột căn chỉnh, rồi kiểm kích thước vùng BLAST so với toàn truy vấn.",
+    "question": "Hit A có identity 100%, B chỉ 80%. Vì sao B phù hợp hơn khi câu hỏi đòi hỏi gần toàn bộ query?",
+    "answer": "A chỉ phủ 18/200 aa; B phủ 180/200 aa. Cần đọc thêm miền và chú giải trước khi gán chức năng."
+  },
+  "HP09": {
+    "caption": "Ma trận, độ dài đường trên cây và mặt nạ cột đều xuất phát từ cùng ba chuỗi A, B, C.",
+    "question": "Tại sao nhánh quan sát OB bằng 0 chưa chứng minh B là tổ tiên của A hay C?",
+    "answer": "Nút O chỉ tái tạo tổng khoảng cách giữa đầu mút của cây không gốc. Dữ liệu bốn vị trí và cách vẽ không đặt được gốc."
+  },
+  "HP10": {
+    "caption": "Các chấm là đơn vị sinh học. Phân bố hoán vị dùng thiết kế có thể đổi nhãn, còn bảng lô cho thấy khi giả định này hỏng.",
+    "question": "Vì sao không thể dùng p = 4/20 để tách riêng ảnh hưởng nhóm trong bố cục phía dưới bên trái?",
+    "answer": "Tất cả A thuộc lô 1 và tất cả B thuộc lô 2. Đổi nhãn giữa mọi cây không phản ánh phép phân bổ phù hợp trong thiết kế ấy."
+  },
+  "HP11": {
+    "caption": "Từ read AGT, điểm Phred được đọc theo từng base; các đường cạnh và vị trí trên tham chiếu trả lời hai bài toán tiếp theo.",
+    "question": "Nếu read ATG có ba Q40, bạn có thể chọn chắc vị trí 1–3 thay vì 5–7 của ATGCATG không?",
+    "answer": "Chưa. Phred đánh giá độ tin cậy gọi base. Hai vị trí cùng khớp với read nên cần thêm thông tin để loại mơ hồ mapping."
+  },
+  "HP12": {
+    "caption": "Mã bản dựng, trục VCF, các ranh BED và mẫu số allele được kiểm trước khi diễn giải biến thể.",
+    "question": "Vì sao AF của nhóm bằng 75% trong khi read ALT ở cay1 chỉ chiếm 40%?",
+    "answer": "Trường hợp đầu đếm ba bản sao ALT trong bốn allele đã gọi. Trường hợp sau đếm tám read ALT trong 20 read của riêng cây 1."
+  },
+  "HP13": {
+    "caption": "Bốn dòng tế bào được ghép theo cell. Bảng N052611 cho thấy phép đổi đơn vị có thể đổi dấu chênh lệch.",
+    "question": "Đếm thô giảm 263 → 164. Tại sao chênh lệch CPM cùng cặp bằng +0,4402?",
+    "answer": "Tổng fragment thư viện xử lý giảm từ 25.348.649 xuống 15.163.415; tỷ phần của gene tăng từ 10,3753 thành 10,8155 CPM."
+  },
+  "HP14": {
+    "caption": "Hai phép tóm tắt dùng đúng bốn mẫu tại một CpG nhưng chọn đơn vị có trọng số khác nhau.",
+    "question": "Vì sao A cao hơn B khi lấy trung bình theo mẫu, nhưng B cao hơn A khi gộp lượt đọc?",
+    "answer": "A2 có độ phủ lớn và tỷ lệ thấp, B1 có độ phủ lớn và tỷ lệ cao. Gộp read làm hai mẫu này có trọng số 100/110 trong nhóm."
+  },
+  "HP15": {
+    "caption": "Hai loại độ phủ ở Rubisco và hai diện tích của cùng loại amino acid trong plastocyanin minh họa các cấp mô tả khác nhau.",
+    "question": "SIFTS ánh xạ được A1 nhưng vì sao không thể đo khoảng cách Cα A1–A201?",
+    "answer": "Ánh xạ nhận diện residue, còn phép đo đòi tọa độ nguyên tử. 8RUC:A thiếu tọa độ residue 1; A9 và A201 có tọa độ."
+  },
+  "HP16": {
+    "caption": "Bốn ô nhầm lẫn từ 99 residue plastocyanin cho phép tính lại các chỉ số; Gly6 và Ile1 minh họa hai hướng sai.",
+    "question": "Vì sao mô hình luôn gọi surface có recall bằng 1 nhưng dự đoán đúng ít residue hơn quy tắc hydropathy?",
+    "answer": "Gọi tất cả là surface tìm đủ 63 surface nhưng gọi sai cả 36 core. Hydropathy trả đúng thêm 25 core và bỏ sót 13 surface."
+  },
+  "HP17": {
+    "caption": "Một phép biến đổi chỉ thứ tự, một phép đổi nhãn và các lỗi khóa cho phép kiểm những thất bại khác nhau của workflow.",
+    "question": "Một phần mềm cho cùng kết quả sau khi đổi chỗ nhãn trt/untrt trong N052611. Bạn kiểm tra điều gì đầu tiên?",
+    "answer": "Xác nhận mã thật sự đọc cột điều kiện và tính trt trừ untrt. Với gene minh họa, đổi nhãn phải đảo dấu chênh lệch."
+  },
+  "HP18": {
+    "caption": "Hai nhánh nghiên cứu dùng các đơn vị khác nhau nhưng cùng cần một phép kiểm tay và phạm vi kết luận rõ.",
+    "question": "Nếu chỉ viết “mô hình đúng 50 vị trí”, chi tiết nào còn thiếu để đồng nghiệp tái lập kết luận protein?",
+    "answer": "Cần cấu trúc/chain và họ giữ riêng, cách gán surface, bốn ô nhầm lẫn và mẫu số. 50/61 là precision, 50/63 là recall."
+  }
+}

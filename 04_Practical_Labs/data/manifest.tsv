@@ -1,0 +1,4 @@
+file	format	data_origin	version	records	use	sha256
+practice.fasta	FASTA	synthetic-teaching	v1	4	training	df56915b40c5d7c45516b0ac0947c229945e696969164ea646b297adf033fd06
+transfer.fasta	FASTA	synthetic-teaching	v1	5	held-out	4551d37dfd039075ed1544cea7f1acb2900e1c55603ad94adcb95f0333bc50e0
+arabidopsis_summary.tsv	TSV	public-derived	NC_000932.1	1	external-check	b028d0623365a2a47a5e7db12257948a305c741254f688540bd9fdb74109f77a

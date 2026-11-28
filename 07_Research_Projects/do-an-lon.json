@@ -1,0 +1,151 @@
+[
+  {
+    "id": "DA01",
+    "title": "Hồ sơ hai transcript AP1",
+    "folder": "ho-so-ap1",
+    "units": [
+      "HP01",
+      "HP02",
+      "HP03",
+      "HP04",
+      "HP05"
+    ],
+    "question": "Vì sao transcript dài thêm 257 nt lại cho protein ngắn đi 22 aa?",
+    "product": "Hồ sơ định danh, tọa độ hai CDS và bảng kiểm độ dài.",
+    "files": [
+      "DE-BAI.md",
+      "records.tsv",
+      "transcripts.fasta",
+      "analyze.py",
+      "prepare.py",
+      "minh-hoa.png",
+      "do_nhay.py",
+      "doi-chieu-do-nhay.tsv",
+      "ve_hinh.py",
+      "quy-trinh.png",
+      "do-nhay.png",
+      "DA01-xuong-thuc-hanh.ipynb"
+    ]
+  },
+  {
+    "id": "DA02",
+    "title": "Bốn lục lạp qua đoạn rbcL",
+    "folder": "so-sanh-rbcl",
+    "units": [
+      "HP06",
+      "HP07",
+      "HP08",
+      "HP09"
+    ],
+    "question": "Cặp cây nào giống nhất ở 300 nt đầu? Kết luận đổi ra sao khi chỉ đọc 90 nt?",
+    "product": "Hai ma trận khoảng cách, một kiểm tra độ nhạy và giới hạn suy luận.",
+    "files": [
+      "DE-BAI.md",
+      "records.tsv",
+      "rbcl_300.fasta",
+      "expected.tsv",
+      "analyze.py",
+      "prepare.py",
+      "minh-hoa.png",
+      "do_nhay.py",
+      "doi-chieu-do-nhay.tsv",
+      "ve_hinh.py",
+      "quy-trinh.png",
+      "do-nhay.png",
+      "DA02-xuong-thuc-hanh.ipynb"
+    ]
+  },
+  {
+    "id": "DA03",
+    "title": "Kiểm định bảng gọi biến thể",
+    "folder": "kiem-dinh-bien-the",
+    "units": [
+      "HP10",
+      "HP11",
+      "HP12",
+      "HP14"
+    ],
+    "question": "Lọc base chất lượng thấp giúp sửa bao nhiêu lỗi và khiến bao nhiêu vị trí mất kết luận?",
+    "product": "Hai bảng nhầm lẫn có nhóm không gọi được và báo cáo lựa chọn ngưỡng.",
+    "files": [
+      "DE-BAI.md",
+      "pileup.tsv",
+      "truth.tsv",
+      "analyze.py",
+      "minh-hoa.png",
+      "do_nhay.py",
+      "doi-chieu-do-nhay.tsv",
+      "ve_hinh.py",
+      "quy-trinh.png",
+      "do-nhay.png",
+      "DA03-xuong-thuc-hanh.ipynb"
+    ]
+  },
+  {
+    "id": "DA04",
+    "title": "Biểu hiện RNA ở bốn cặp mẫu airway",
+    "folder": "airway",
+    "units": [
+      "HP10",
+      "HP11",
+      "HP13",
+      "HP14",
+      "HP17",
+      "HP18"
+    ],
+    "question": "Khi nào số đếm thô, CPM và hiệu ứng ước lượng từ cả thí nghiệm dẫn tới các nhận định khác nhau?",
+    "product": "24 so sánh mô tả, biểu đồ theo cặp và báo cáo mô hình DESeq2.",
+    "files": [
+      "DE-BAI.md",
+      "README.md",
+      "MANIFEST.md",
+      "counts.tsv",
+      "samples.tsv",
+      "expected.tsv",
+      "analyze.py",
+      "paired_report.py",
+      "Ket-qua-ghep-cap.md",
+      "phan-tich-deseq2.R",
+      "RNAseq-DESeq2.md",
+      "DESeq2-doi-chieu.tsv",
+      "airway-4-cap-mau.ipynb",
+      "minh-hoa.png",
+      "do_nhay.py",
+      "doi-chieu-do-nhay.tsv",
+      "ve_hinh.py",
+      "quy-trinh.png",
+      "do-nhay.png",
+      "DA04-xuong-thuc-hanh.ipynb"
+    ]
+  },
+  {
+    "id": "DA05",
+    "title": "Dự đoán bề mặt protein thực vật",
+    "folder": "protein-thuc-vat",
+    "units": [
+      "HP08",
+      "HP09",
+      "HP10",
+      "HP15",
+      "HP16",
+      "HP17",
+      "HP18"
+    ],
+    "question": "Quy tắc dựa vào amino acid còn chính xác đến đâu trên một họ protein chưa gặp?",
+    "product": "Bảng chia họ, ma trận nhầm lẫn và hai ca sai có thể truy về tọa độ.",
+    "files": [
+      "DE-BAI.md",
+      "README.md",
+      "residues.tsv",
+      "analyze.py",
+      "prepare.py",
+      "minh-hoa.png",
+      "do_nhay.py",
+      "doi-chieu-do-nhay.tsv",
+      "ve_hinh.py",
+      "quy-trinh.png",
+      "do-nhay.png",
+      "DA05-xuong-thuc-hanh.ipynb"
+    ]
+  }
+]

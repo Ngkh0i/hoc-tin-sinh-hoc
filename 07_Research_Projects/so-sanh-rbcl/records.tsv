@@ -1,0 +1,5 @@
+accession	organism	gene	protein_id	cds_start_1	cds_end_1	strand	record_nt	protein_aa
+NC_000932.1	Arabidopsis thaliana	rbcL	NP_051067.1	54958	56397	+	154478	479
+NC_040849.1	Brassica rapa	rbcL	YP_009553775.1	53818	55257	+	153483	479
+NC_001320.1	Oryza sativa Japonica Group	rbcL	NP_039391.1	54095	55528	+	134525	477
+NC_001666.2	Zea mays	rbcL	NP_043033.1	56874	58304	+	140384	476

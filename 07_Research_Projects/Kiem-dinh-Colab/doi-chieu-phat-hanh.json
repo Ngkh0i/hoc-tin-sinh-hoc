@@ -1,0 +1,330 @@
+{
+  "runtime": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "colab_release_tag": "release-colab-external-images_20261118-060058_RC00",
+    "colab_backend_version": "next",
+    "content_directory": true,
+    "versions": {
+      "google-colab": "1.0.0",
+      "numpy": "2.4.6",
+      "matplotlib": "3.10.0",
+      "pillow": "11.3.0",
+      "nbclient": "0.10.4",
+      "nbformat": "5.11.1",
+      "ipykernel": "6.17.1",
+      "jupyter_client": "7.4.9",
+      "matplotlib-inline": "0.2.2",
+      "freetype": "2.6.1",
+      "zlib": "1.3"
+    },
+    "font_sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+  },
+  "projects": {
+    "DA01": {
+      "zip_sha256": "d60c2d63fc8e3ee06820866387328df5e79146a470e48ceb0036a276c24d8afb",
+      "figures": {
+        "quy-trinh.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "1ef31af429e526785c4d0b5512141bc9506b973b485108fc49b53918837d73ba",
+          "observed_sha256": "aaff3ae4b72e741aa8846241d1ffdacb6f7ea12f824fe61b278bfa1ddcb41b2b",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "minh-hoa.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "d4c4c9b5683010f8c025ca267173ead107dfe1ed2f0f8e62c9c5c8912dd0b3cb",
+          "observed_sha256": "8d1b27e6a04c51931b84ec4278e36475249d7e9448222dd0aa4097565af39831",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "do-nhay.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "dc07eff34d1d7a33024627d80b828af4f9954ef9ea156003840ee4f76d8b4430",
+          "observed_sha256": "0e67ee9ec856b54836f8ecdce5bb3331cec566a095e9fcf1a45f783a0938b6e5",
+          "changed_pixels": 0,
+          "match": "pixels"
+        }
+      },
+      "notebooks": {
+        "DA01-xuong-thuc-hanh.ipynb": 6
+      },
+      "rows": 8,
+      "scientific_result": "CDS AP1 dài 771 và 705 nt.",
+      "status": "passed"
+    },
+    "DA02": {
+      "zip_sha256": "79b43f61f28dc600b49ddf5d9a82e18b869bd60c8a52f79b67fb76c7e22a43aa",
+      "figures": {
+        "quy-trinh.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "7f09e447d586b027653f4971aabbb5806490a45170bc0273719785334ad1d8d7",
+          "observed_sha256": "e32d31342c3e9f19d72d598024b16f1ed7ee037762d6db9b9f402228aa07fb33",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "minh-hoa.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "d876f75ded4ebb013430b6181606e9a46ca3d763080ef86606342d3ba36e67de",
+          "observed_sha256": "b6ec5825d0f04c46d6c56f5d372f184ff0900370b0be249fe3e616617a4cc6e7",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "do-nhay.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "c424efc62cc1ffa28d1fb40f002060ca6461c7022f9ec23d197eacd7c4e8c115",
+          "observed_sha256": "0b72332c9e3e058d2441f9b7414992bf64bbe2c48c4c44301493aae675f27ef9",
+          "changed_pixels": 0,
+          "match": "pixels"
+        }
+      },
+      "notebooks": {
+        "DA02-xuong-thuc-hanh.ipynb": 6
+      },
+      "rows": 60,
+      "scientific_result": "Ở 300 nt, cặp gần nhất NC_000932.1 × NC_040849.1 lệch 6 cột.",
+      "status": "passed"
+    },
+    "DA03": {
+      "zip_sha256": "753b99554120ad27897bb8a857f503889ea4948ceffd53d644c88ad61f9c5456",
+      "figures": {
+        "quy-trinh.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "84c5a62f29cf9b8d501acd7c1f0a4cd06772bb0221a201184afecff9a099812b",
+          "observed_sha256": "4de5405ff29dfa5b80829f287e097caaf06316ed5b3bdc0d5fb40ca48fd04c37",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "minh-hoa.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "8419b977f0c9c33dc1c771ecef9a9f7d4bc7dd2190d85562a7ee7ddb4a027008",
+          "observed_sha256": "ac78104fcea544432b9acd26759fa09a7790d3de6a8ce700664612dcb813f751",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "do-nhay.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "db19c67b656799911c2d84239c1973a521a6089efb88c1571674deff869ab82d",
+          "observed_sha256": "cb05786686c30fb093195e3fcfde5b9ae230f29ca740f4cbcc816fa4f1cb4f46",
+          "changed_pixels": 0,
+          "match": "pixels"
+        }
+      },
+      "notebooks": {
+        "DA03-xuong-thuc-hanh.ipynb": 6
+      },
+      "rows": 12,
+      "scientific_result": "Phát hiện dương 2/3 trên vị trí gọi được và 2/4 trên mọi vị trí dương.",
+      "status": "passed"
+    },
+    "DA04": {
+      "zip_sha256": "64ddac6516832a8a327e255254eb412e815f9f1dfc233a53db64e2d116c3fd92",
+      "figures": {
+        "quy-trinh.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "f88bd1cf75955dfac45d5d134d4b91d2dafb4a936c9c827befc338edf7da6fc8",
+          "observed_sha256": "62bd71bb284bbf1f3af3707cb48ce322697bf832f3077cbc8a066a1736500790",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "minh-hoa.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "7117874084c9fac8e6b8d99cbd55d540048302e9da2333e8f46ba176ce761e5d",
+          "observed_sha256": "a28c9e2682ae1729eb308d516529d8c8c30d048c9be1369e5ac897b97fe9aebf",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "do-nhay.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "9913ef800ef0d4f2600eb4dff7d2ec00a3a62c1f1c00ebf057dbb8305023a043",
+          "observed_sha256": "6597268531885f822b88b905be562b01dbc991638a910f4f05fb1f3ae90056b9",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "airway-inline.png": {
+          "reference_size": [
+            913,
+            490
+          ],
+          "observed_size": [
+            913,
+            490
+          ],
+          "reference_sha256": "fb1dd0be555820ee67360b8b1df9ff0d70feb6f2340032fe3d2356373fbec93f",
+          "observed_sha256": "37f77f5d8d2f4fd8a6275c2c0b160973d226fa4998fedfa6bcb6320f8a527d37",
+          "changed_pixels": 0,
+          "match": "pixels"
+        }
+      },
+      "notebooks": {
+        "DA04-xuong-thuc-hanh.ipynb": 6,
+        "airway-4-cap-mau.ipynb": 6
+      },
+      "rows": 30,
+      "scientific_result": "ENSG00000000003 giảm ở 4/4 cặp; chênh lệch trung bình -10.605331 CPM.",
+      "paired_rows": 24,
+      "deseq2": {
+        "r_version": "R version 4.4.3 (2025-02-28)",
+        "packages": {
+          "DESeq2": "1.46.0",
+          "airway": "1.30.0",
+          "SummarizedExperiment": "1.36.0"
+        },
+        "status": "passed",
+        "reference_genes": 6,
+        "libraries": 8,
+        "finite_cells": 30,
+        "na_cells": 6,
+        "relative_tolerance": 0.0001,
+        "absolute_tolerance": 1e-08,
+        "max_abs_delta": {
+          "baseMean": 0.0,
+          "log2FoldChange": 1.988131881347499e-13,
+          "lfcSE": 3.66200125778704e-12,
+          "stat": 1.380100478343138e-10,
+          "pvalue": 7.747094632470919e-12,
+          "padj": 2.2085000495053464e-11
+        }
+      },
+      "deseq2_genes": 63677,
+      "status": "passed"
+    },
+    "DA05": {
+      "zip_sha256": "e69eb5c2cab3cbb8cc1dd8b804f98e601fbe19f75d8f5a1958e5dacd3adcab92",
+      "figures": {
+        "quy-trinh.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "5d28284171fb146fcff44fdd59ed47919f1278ebf231edd7b88f64a47435e074",
+          "observed_sha256": "7125bc55d99994cd32862e8c5a61a12fb9110b1c4313dc976c8d32a8d74097c2",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "minh-hoa.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "37846e17a6453eb31c9432d2705d36cadc5add3327d247d567d8161a1af2e928",
+          "observed_sha256": "f09708d2a9356a252829d0b00345fc902e35cf7821011fc9627e458c493836f0",
+          "changed_pixels": 0,
+          "match": "pixels"
+        },
+        "do-nhay.png": {
+          "reference_size": [
+            1080,
+            626
+          ],
+          "observed_size": [
+            1080,
+            626
+          ],
+          "reference_sha256": "39b4141bad73d1fd032a8222a360818f3ca648597685bb16953f321638dee8bd",
+          "observed_sha256": "7f1cd857150f66ea6d2371529e30e93dbdba1fc5633203480d11a4050b2b6573",
+          "changed_pixels": 0,
+          "match": "pixels"
+        }
+      },
+      "notebooks": {
+        "DA05-xuong-thuc-hanh.ipynb": 6
+      },
+      "rows": 18,
+      "scientific_result": "PF00127 ở 30 Å², quy tắc kỵ nước dự đoán đúng 75/99 residue.",
+      "status": "passed"
+    }
+  }
+}
