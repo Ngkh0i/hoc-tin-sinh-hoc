@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 432" width="880" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">Chồng tọa độ bằng Kabsch và ảnh hưởng của một điểm lệch</title>
+  <desc id="desc">Trái, sau khi trừ tâm, các cặp 1 và 2 ban đầu ở hai đầu trục x, cách tâm 2 Å. Một phép quay 90 độ đưa chúng lên hai đầu trục y. Hai điểm trên trục z giữ độ lệch cộng hoặc trừ một nửa Å. Phải, khi hạ riêng điểm 6 ở đích thêm 1 Å và khớp lại sáu điểm, phần dư z bằng cộng một phần sáu Å ở năm điểm đầu và trừ năm phần sáu Å ở điểm cuối.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#54477b"/>
+    </marker>
+  </defs>
+  <style>
+    text {font-family:"Segoe UI",Arial,sans-serif; fill:#1d3440}
+    .heading {font-size:24px; font-weight:650}
+    .section {font-size:18px; font-weight:650}
+    .note {font-size:15px}
+    .tick {font-size:14px}
+    .axis {stroke:#87999d;stroke-width:1.5}
+    .rule {stroke:#d6dedb;stroke-width:1}
+    .start {fill:#a34c28}
+    .finish {fill:#167268}
+  </style>
+  <rect width="880" height="432" fill="#fffdf8"/>
+  <text x="28" y="39" class="heading">Từ phép quay đến sai số của từng cặp điểm</text>
+  <path class="rule" d="M28 58 H852 M427 82 V391"/>
+  <text x="28" y="92" class="section">Hai điểm sau khi trừ tâm</text>
+  <text x="28" y="117" class="note">Nhìn dọc trục z, tọa độ tính bằng Å.</text>
+  <path class="axis" d="M78 239 H344 M208 337 V135"/>
+  <text x="346" y="245" class="tick">x</text>
+  <text x="219" y="136" class="tick">y</text>
+  <circle cx="208" cy="239" r="3.4" fill="#253d47"/>
+  <text x="218" y="257" class="tick">0</text>
+  <circle cx="304" cy="239" r="6" class="start"/>
+  <text x="289" y="266" class="tick">1 (+2)</text>
+  <circle cx="112" cy="239" r="6" class="start"/>
+  <text x="78" y="266" class="tick">2 (−2)</text>
+  <rect x="202" y="137" width="12" height="12" rx="1" class="finish"/>
+  <text x="195" y="147" text-anchor="end" class="tick">1 (+2)</text>
+  <rect x="202" y="329" width="12" height="12" rx="1" class="finish"/>
+  <text x="225" y="339" class="tick">2 (−2)</text>
+  <path d="M294 224 A86 86 0 0 0 222 154" stroke="#54477b" fill="none" stroke-width="2.5" marker-end="url(#head)"/>
+  <circle cx="55" cy="373" r="5.5" class="start"/>
+  <text x="69" y="378" class="note">Điểm ở P</text>
+  <rect x="196" y="367" width="11" height="11" rx="1" class="finish"/>
+  <text x="217" y="378" class="note">Điểm ghép ở Q</text>
+  <text x="28" y="411" class="note">Các điểm 5 và 6 nằm trên z ở +½ và −½ Å.</text>
+  <text x="454" y="92" class="section">Hạ riêng điểm 6 rồi khớp cả sáu</text>
+  <text x="454" y="117" class="note">Phần dư theo z = tọa độ đích − tọa độ đã khớp (Å).</text>
+  <line x1="516" y1="198" x2="833" y2="198" class="axis"/>
+  <line x1="516" y1="174" x2="833" y2="174" class="rule" stroke-dasharray="3 4"/>
+  <line x1="516" y1="318" x2="833" y2="318" class="rule" stroke-dasharray="3 4"/>
+  <text x="503" y="179" text-anchor="end" class="tick">+1/6</text>
+  <text x="503" y="203" text-anchor="end" class="tick">0</text>
+  <text x="503" y="323" text-anchor="end" class="tick">−5/6</text>
+  <g class="finish">
+    <rect x="529" y="174" width="26" height="24"/><rect x="580" y="174" width="26" height="24"/>
+    <rect x="631" y="174" width="26" height="24"/><rect x="682" y="174" width="26" height="24"/>
+    <rect x="733" y="174" width="26" height="24"/>
+  </g>
+  <rect x="784" y="198" width="26" height="120" class="start"/>
+  <g text-anchor="middle" class="tick">
+    <text x="542" y="345">1</text><text x="593" y="345">2</text><text x="644" y="345">3</text>
+    <text x="695" y="345">4</text><text x="746" y="345">5</text><text x="797" y="345">6</text>
+  </g>
+  <text x="668" y="371" text-anchor="middle" class="note">ID của cặp điểm</text>
+  <text x="454" y="411" class="note">Tổng sáu phần dư bằng 0 sau khi khớp trọng tâm.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-labelledby="t d">
+<title id="t">Hai thẻ trùng nhau vẫn là hai cạnh</title><desc id="d">Bốn thẻ là AA→AT, AA→AT, AT→TA và TA→AA. Tổng số lần đi vào các đỉnh bằng tổng số lần đi ra, đều bằng 4. Có thể đi AA→AT→TA→AA→AT. AA có ra − vào = +1 nên là đầu; AT có ra − vào = −1 nên là cuối. Nếu xóa một trong hai thẻ AA→AT thì ba thẻ còn lại tạo vòng khép kín.</desc>
+<rect x="0" y="0" width="820" height="350" rx="0" fill="#faf9f3"/>
+<text x="28" y="46" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="start">Hai thẻ trùng nhau vẫn là hai cạnh</text>
+<text x="28" y="85" fill="#53656c" font-family="system-ui, sans-serif" font-size="21" font-weight="450" text-anchor="start">Đọc các thẻ từ trái sang phải, mỗi thẻ được dùng một lần.</text>
+<rect x="47" y="115" width="87" height="56" rx="8" fill="#fff0de"/>
+<text x="90" y="152" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">AA</text>
+<rect x="202" y="115" width="87" height="56" rx="8" fill="#dcecf0"/>
+<text x="245" y="152" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">AT</text>
+<rect x="357" y="115" width="87" height="56" rx="8" fill="#dcecf0"/>
+<text x="400" y="152" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">TA</text>
+<rect x="512" y="115" width="87" height="56" rx="8" fill="#dcecf0"/>
+<text x="555" y="152" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">AA</text>
+<rect x="667" y="115" width="87" height="56" rx="8" fill="#fff0de"/>
+<text x="710" y="152" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">AT</text>
+<text x="165" y="152" fill="#21677c" font-family="system-ui, sans-serif" font-size="32" font-weight="700" text-anchor="middle">→</text>
+<text x="320" y="152" fill="#21677c" font-family="system-ui, sans-serif" font-size="32" font-weight="700" text-anchor="middle">→</text>
+<text x="475" y="152" fill="#21677c" font-family="system-ui, sans-serif" font-size="32" font-weight="700" text-anchor="middle">→</text>
+<text x="630" y="152" fill="#21677c" font-family="system-ui, sans-serif" font-size="32" font-weight="700" text-anchor="middle">→</text>
+<text x="28" y="211" fill="#a84924" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="start">Thẻ AA→AT xuất hiện ở bước 1 và bước 4.</text>
+<text x="28" y="261" fill="#153747" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="start">AA   2 ra − 1 vào = +1</text>
+<text x="410" y="261" fill="#153747" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="start">AT   1 ra − 2 vào = −1</text>
+<text x="28" y="302" fill="#21677c" font-family="system-ui, sans-serif" font-size="21" font-weight="450" text-anchor="start">Đầu đường đi</text>
+<text x="410" y="302" fill="#21677c" font-family="system-ui, sans-serif" font-size="21" font-weight="450" text-anchor="start">Cuối đường đi</text>
+</svg>

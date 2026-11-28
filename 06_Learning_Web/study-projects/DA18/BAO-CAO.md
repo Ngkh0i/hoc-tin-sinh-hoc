@@ -52,13 +52,13 @@ Lấy trung vị của 5 tỷ số hợp lệ mỗi cột. Tính lại fold củ
 
 ### 4. Phản biện bằng gene trội
 
-Đối chiếu 2 cột của mỗi gene trong hình. Tính g5 sau chuẩn hóa và phân biệt tỷ số với kết luận kiểm định.
+Đối chiếu hai cột của g5 trong hình. Với g6 hãy ghi cả count chuẩn hóa A, B và tình trạng của tỷ số B/A.
 
-**Mốc đối chiếu.** g5 có fold 4,0 theo trung vị và 1,58416 theo tổng. Đường y=1 là mức ngang nhau.
+**Mốc đối chiếu.** g5 có fold 4,0 theo trung vị và 1,58416 theo tổng. Với g6, count sau chia hệ số là 0 và 7,071068. Cả hai fold B/A đều chưa xác định.
 
 ## Kết quả mẫu
 
-g1–g4 đều có fold 1 theo trung vị; chuẩn theo tổng cho 0,39604. Hình chỉ vẽ gene định nghĩa được tỷ số B/A.
+g1–g4 đều có fold 1 theo trung vị và 0,39604 theo tổng. Với g6, cột B còn 10/√2 ≈ 7,071068 sau chuẩn hóa bằng trung vị. Hai ô B/A của g6 hiện null trong JSON và hình ghi A = 0.
 
 ![Kết quả tính từ dữ liệu trong gói](ket-qua.png)
 

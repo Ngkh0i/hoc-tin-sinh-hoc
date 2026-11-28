@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 410" role="img" aria-labelledby="t d">
+<title id="t">Đếm vị trí ở hàng query</title><desc id="d">Toàn cục đi qua 8 vị trí query, có 4 cột giống nhau, điểm 4×2−4×2=0 và phủ 8/8. Cục bộ đi qua 4 vị trí, có 4 cột giống nhau, điểm 8 và phủ 4/8.</desc>
+<rect x="0" y="0" width="820" height="410" rx="0" fill="#faf9f3"/>
+<text x="28" y="46" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="start">Đếm vị trí ở hàng query</text>
+<text x="28" y="82" fill="#53656c" font-family="system-ui, sans-serif" font-size="21" font-weight="450" text-anchor="start">Cùng hit1 và cùng 8 vị trí trên trục query (đánh số từ 0).</text>
+<text x="260" y="120" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">0</text>
+<rect x="239" y="133" width="42" height="42" rx="8" fill="#dcecf0"/>
+<text x="260" y="163" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">T</text>
+<text x="260" y="211" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">-</text>
+<text x="313" y="120" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">1</text>
+<rect x="292" y="133" width="42" height="42" rx="8" fill="#dcecf0"/>
+<text x="313" y="163" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">T</text>
+<text x="313" y="211" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">-</text>
+<text x="366" y="120" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">2</text>
+<rect x="345" y="133" width="42" height="42" rx="8" fill="#dcecf0"/>
+<text x="366" y="163" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">A</text>
+<text x="366" y="211" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">A</text>
+<rect x="345" y="251" width="42" height="42" rx="8" fill="#fff0de"/>
+<text x="366" y="282" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">A</text>
+<text x="366" y="326" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">A</text>
+<text x="419" y="120" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">3</text>
+<rect x="398" y="133" width="42" height="42" rx="8" fill="#dcecf0"/>
+<text x="419" y="163" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">C</text>
+<text x="419" y="211" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">C</text>
+<rect x="398" y="251" width="42" height="42" rx="8" fill="#fff0de"/>
+<text x="419" y="282" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">C</text>
+<text x="419" y="326" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">C</text>
+<text x="472" y="120" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">4</text>
+<rect x="451" y="133" width="42" height="42" rx="8" fill="#dcecf0"/>
+<text x="472" y="163" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">G</text>
+<text x="472" y="211" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">G</text>
+<rect x="451" y="251" width="42" height="42" rx="8" fill="#fff0de"/>
+<text x="472" y="282" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">G</text>
+<text x="472" y="326" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">G</text>
+<text x="525" y="120" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">5</text>
+<rect x="504" y="133" width="42" height="42" rx="8" fill="#dcecf0"/>
+<text x="525" y="163" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">T</text>
+<text x="525" y="211" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">T</text>
+<rect x="504" y="251" width="42" height="42" rx="8" fill="#fff0de"/>
+<text x="525" y="282" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">T</text>
+<text x="525" y="326" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">T</text>
+<text x="578" y="120" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">6</text>
+<rect x="557" y="133" width="42" height="42" rx="8" fill="#dcecf0"/>
+<text x="578" y="163" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">G</text>
+<text x="578" y="211" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">-</text>
+<text x="631" y="120" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">7</text>
+<rect x="610" y="133" width="42" height="42" rx="8" fill="#dcecf0"/>
+<text x="631" y="163" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">G</text>
+<text x="631" y="211" fill="#153747" font-family="system-ui, sans-serif" font-size="25" font-weight="450" text-anchor="middle">-</text>
+<text x="28" y="162" fill="#153747" font-family="system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="start">Toàn cục · query</text>
+<text x="28" y="208" fill="#53656c" font-family="system-ui, sans-serif" font-size="20" font-weight="450" text-anchor="start">Hàng target</text>
+<text x="28" y="281" fill="#153747" font-family="system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="start">Cục bộ · query</text>
+<text x="28" y="324" fill="#53656c" font-family="system-ui, sans-serif" font-size="20" font-weight="450" text-anchor="start">Hàng target</text>
+<text x="28" y="378" fill="#21677c" font-family="system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="start">Toàn cục đi qua 8/8 base (100%). Cục bộ đi qua 4/8 base (50%).</text>
+</svg>

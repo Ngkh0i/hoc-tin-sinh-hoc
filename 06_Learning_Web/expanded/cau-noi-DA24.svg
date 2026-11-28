@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="504pt" height="252pt" viewBox="0 0 504 252" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Các thành phần của Q</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Các thành phần của Q</dc:title>
+    <dc:description>Đóng góp của A, B và C lần lượt là 2,420, 3,160 và 5,975.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 252
+L 504 252
+L 504 0
+L 0 0
+z
+" style="fill: #fffefb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 44.99625 203.28
+L 488.6 203.28
+L 488.6 36.97625
+L 44.99625 36.97625
+z
+" style="fill: #fffefb"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 44.99625 44.535511
+L 192.038927 44.535511
+L 192.038927 87.731291
+L 44.99625 87.731291
+z
+" clip-path="url(#p71ed84fd6a)" style="fill: #20786d"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 44.99625 98.530235
+L 237.051992 98.530235
+L 237.051992 141.726015
+L 44.99625 141.726015
+z
+" clip-path="url(#p71ed84fd6a)" style="fill: #20786d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 44.99625 152.524959
+L 408.101636 152.524959
+L 408.101636 195.720739
+L 44.99625 195.720739
+z
+" clip-path="url(#p71ed84fd6a)" style="fill: #a44c29"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc03ee368f6" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc03ee368f6" x="44.99625" y="203.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="44.99625" y="218.638281" transform="rotate(-0 44.99625 218.638281)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc03ee368f6" x="105.763887" y="203.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="105.763887" y="218.638281" transform="rotate(-0 105.763887 218.638281)">1</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc03ee368f6" x="166.531524" y="203.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="166.531524" y="218.638281" transform="rotate(-0 166.531524 218.638281)">2</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc03ee368f6" x="227.299161" y="203.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="227.299161" y="218.638281" transform="rotate(-0 227.299161 218.638281)">3</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mc03ee368f6" x="288.066798" y="203.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="288.066798" y="218.638281" transform="rotate(-0 288.066798 218.638281)">4</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mc03ee368f6" x="348.834435" y="203.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="348.834435" y="218.638281" transform="rotate(-0 348.834435 218.638281)">5</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mc03ee368f6" x="409.602072" y="203.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="409.602072" y="218.638281" transform="rotate(-0 409.602072 218.638281)">6</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mc03ee368f6" x="470.369709" y="203.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="470.369709" y="218.638281" transform="rotate(-0 470.369709 218.638281)">7</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="fill: #233b48; font: 11px 'DejaVu Sans'; text-anchor: middle" x="266.798125" y="233.724219" transform="rotate(-0 266.798125 233.724219)">Đóng góp (hiệu − hiệu gộp)² / SE²</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <defs>
+       <path id="m5a9f59c5dc" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m5a9f59c5dc" x="44.99625" y="66.133401" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="37.99625" y="70.312542" transform="rotate(-0 37.99625 70.312542)">A</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m5a9f59c5dc" x="44.99625" y="120.128125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="37.99625" y="124.307266" transform="rotate(-0 37.99625 124.307266)">B</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m5a9f59c5dc" x="44.99625" y="174.122849" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="37.99625" y="178.30199" transform="rotate(-0 37.99625 178.30199)">C</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="fill: #233b48; font: 11px 'DejaVu Sans'; text-anchor: middle" x="24.0275" y="120.128125" transform="rotate(-90 24.0275 120.128125)">Đoàn hệ</text>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 44.99625 203.28
+L 44.99625 36.97625
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 44.99625 203.28
+L 488.6 203.28
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="fill: #152f3f; font: 11px 'DejaVu Sans'; text-anchor: start" x="196.038927" y="69.168713" transform="rotate(-0 196.038927 69.168713)">2,420</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #152f3f; font: 11px 'DejaVu Sans'; text-anchor: start" x="241.051992" y="123.163438" transform="rotate(-0 241.051992 123.163438)">3,160</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #152f3f; font: 11px 'DejaVu Sans'; text-anchor: start" x="412.101636" y="177.158162" transform="rotate(-0 412.101636 177.158162)">5,975</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #152f3f; font: 13.2px 'DejaVu Sans'; text-anchor: middle" x="266.798125" y="26.97625" transform="rotate(-0 266.798125 26.97625)">Đoàn hệ C đóng góp khoảng 5,975 vào tổng Q = 11,556</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p71ed84fd6a">
+   <rect x="44.99625" y="36.97625" width="443.60375" height="166.30375"/>
+  </clipPath>
+ </defs>
+</svg>

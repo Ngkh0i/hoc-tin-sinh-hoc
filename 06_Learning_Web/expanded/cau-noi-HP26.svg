@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 345" role="img" aria-labelledby="t d">
+<title id="t">Đọc phân vị 25% của bốn trung bình</title><desc id="d">Theo tuyến tính, h=0,75 nếu đếm chỉ số từ 0. Kết quả là 1+0,75×(3−1)=2,5. Theo nearest-rank, ceil(4×0,25)=1 khi đếm hạng từ 1, nên đọc 1.</desc>
+<rect x="0" y="0" width="820" height="345" rx="0" fill="#faf9f3"/>
+<text x="28" y="46" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="start">Đọc phân vị 25% của bốn trung bình</text>
+<text x="28" y="84" fill="#53656c" font-family="system-ui, sans-serif" font-size="21" font-weight="450" text-anchor="start">Bốn trung bình đã sắp, giữ đủ hai lượt có trung bình 3.</text>
+<rect x="92" y="123" width="101" height="55" rx="8" fill="#dcecf0"/>
+<text x="142" y="160" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">1</text>
+<text x="142" y="208" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">Chỉ số 0</text>
+<rect x="265" y="123" width="101" height="55" rx="8" fill="#dcecf0"/>
+<text x="315" y="160" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">3</text>
+<text x="315" y="208" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">Chỉ số 1</text>
+<rect x="438" y="123" width="101" height="55" rx="8" fill="#dcecf0"/>
+<text x="488" y="160" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">3</text>
+<text x="488" y="208" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">Chỉ số 2</text>
+<rect x="611" y="123" width="101" height="55" rx="8" fill="#dcecf0"/>
+<text x="661" y="160" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle">5</text>
+<text x="661" y="208" fill="#53656c" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="middle">Chỉ số 3</text>
+<line x1="143" y1="106" x2="273" y2="106" stroke="#a84924" stroke-width="4"/>
+<text x="274" y="110" fill="#a84924" font-family="system-ui, sans-serif" font-size="19" font-weight="450" text-anchor="middle">●</text>
+<text x="28" y="260" fill="#153747" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="start">Nội suy tuyến tính</text>
+<text x="306" y="260" fill="#a84924" font-family="system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="start">h = 0,75 → 1 + 0,75 × (3 − 1) = 2,5</text>
+<text x="28" y="309" fill="#153747" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="start">Nearest-rank</text>
+<text x="306" y="309" fill="#21677c" font-family="system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="start">ceil(4 × 0,25) = hạng 1 → 1</text>
+</svg>

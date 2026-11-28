@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="230.4pt" viewBox="0 0 518.4 230.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Nút cô lập sau xóa B</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Nút cô lập sau xóa B</dc:title>
+    <dc:description>Giữ bảng nút thấy A và E cô lập bên cạnh cặp C–D. Chỉ đọc bảng cạnh sẽ mất A và E.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 230.4
+L 518.4 230.4
+L 518.4 0
+L 0 0
+z
+" style="fill: #fffefb"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 277.259259 87.542857
+L 367.555556 87.542857
+" clip-path="url(#pa1f1cc28de)" style="fill: none; stroke: #20786d; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 277.259259 169.773272
+L 367.555556 169.773272
+" clip-path="url(#pa1f1cc28de)" style="fill: none; stroke: #20786d; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="md513004feb" d="M 0 12.4499
+C 3.301752 12.4499 6.468717 11.1381 8.803408 8.803408
+C 11.1381 6.468717 12.4499 3.301752 12.4499 0
+C 12.4499 -3.301752 11.1381 -6.468717 8.803408 -8.803408
+C 6.468717 -11.1381 3.301752 -12.4499 0 -12.4499
+C -3.301752 -12.4499 -6.468717 -11.1381 -8.803408 -8.803408
+C -11.1381 -6.468717 -12.4499 -3.301752 -12.4499 0
+C -12.4499 3.301752 -11.1381 6.468717 -8.803408 8.803408
+C -6.468717 11.1381 -3.301752 12.4499 0 12.4499
+z
+" style="stroke: #a44c29"/>
+    </defs>
+    <g clip-path="url(#pa1f1cc28de)">
+     <use xlink:href="#md513004feb" x="186.962963" y="87.542857" style="fill: #a44c29; stroke: #a44c29"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m5da0fc6d37" d="M 0 12.4499
+C 3.301752 12.4499 6.468717 11.1381 8.803408 8.803408
+C 11.1381 6.468717 12.4499 3.301752 12.4499 0
+C 12.4499 -3.301752 11.1381 -6.468717 8.803408 -8.803408
+C 6.468717 -11.1381 3.301752 -12.4499 0 -12.4499
+C -3.301752 -12.4499 -6.468717 -11.1381 -8.803408 -8.803408
+C -11.1381 -6.468717 -12.4499 -3.301752 -12.4499 0
+C -12.4499 3.301752 -11.1381 6.468717 -8.803408 8.803408
+C -6.468717 11.1381 -3.301752 12.4499 0 12.4499
+z
+" style="stroke: #20786d"/>
+    </defs>
+    <g clip-path="url(#pa1f1cc28de)">
+     <use xlink:href="#m5da0fc6d37" x="277.259259" y="87.542857" style="fill: #20786d; stroke: #20786d"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#pa1f1cc28de)">
+     <use xlink:href="#m5da0fc6d37" x="367.555556" y="87.542857" style="fill: #20786d; stroke: #20786d"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#pa1f1cc28de)">
+     <use xlink:href="#md513004feb" x="457.851852" y="87.542857" style="fill: #a44c29; stroke: #a44c29"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#pa1f1cc28de)">
+     <use xlink:href="#m5da0fc6d37" x="277.259259" y="169.773272" style="fill: #20786d; stroke: #20786d"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#pa1f1cc28de)">
+     <use xlink:href="#m5da0fc6d37" x="367.555556" y="169.773272" style="fill: #20786d; stroke: #20786d"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="fill: #ffffff; font: 700 11px 'DejaVu Sans'; text-anchor: middle" x="186.962963" y="90.57817" transform="rotate(-0 186.962963 90.57817)">A</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #ffffff; font: 700 11px 'DejaVu Sans'; text-anchor: middle" x="277.259259" y="90.57817" transform="rotate(-0 277.259259 90.57817)">C</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #ffffff; font: 700 11px 'DejaVu Sans'; text-anchor: middle" x="367.555556" y="90.57817" transform="rotate(-0 367.555556 90.57817)">D</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #ffffff; font: 700 11px 'DejaVu Sans'; text-anchor: middle" x="457.851852" y="90.57817" transform="rotate(-0 457.851852 90.57817)">E</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #152f3f; font: 10px 'DejaVu Sans'; text-anchor: end" x="140.008889" y="90.302232" transform="rotate(-0 140.008889 90.302232)">Giữ sổ nút</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #ffffff; font: 700 11px 'DejaVu Sans'; text-anchor: middle" x="277.259259" y="172.808584" transform="rotate(-0 277.259259 172.808584)">C</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #ffffff; font: 700 11px 'DejaVu Sans'; text-anchor: middle" x="367.555556" y="172.808584" transform="rotate(-0 367.555556 172.808584)">D</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #152f3f; font: 10px 'DejaVu Sans'; text-anchor: end" x="140.008889" y="172.659209" transform="rotate(-0 140.008889 172.659209)">Chỉ đọc cạnh CD</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #152f3f; font: 13.2px 'DejaVu Sans'; text-anchor: middle" x="259.2" y="26.56" transform="rotate(-0 259.2 26.56)">Xóa B rồi đếm các thành phần còn lại</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa1f1cc28de">
+   <rect x="15.4" y="36.56" width="487.6" height="178.44"/>
+  </clipPath>
+ </defs>
+</svg>

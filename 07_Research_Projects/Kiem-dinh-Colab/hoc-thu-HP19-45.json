@@ -1,0 +1,125 @@
+{
+  "chapters": {
+    "HP19": 8,
+    "HP20": 1.0,
+    "HP21": 2,
+    "HP22": 4,
+    "HP23": 44.44,
+    "HP24": 8,
+    "HP25": 2,
+    "HP26": 2.5,
+    "HP27": 3,
+    "HP28": 4,
+    "HP29": 2.0,
+    "HP30": 75.0,
+    "HP31": 0.6,
+    "HP32": 1.0,
+    "HP33": 0.0,
+    "HP34": 2,
+    "HP35": 3.464,
+    "HP36": 0.1633,
+    "HP37": 0.625,
+    "HP38": 0.6,
+    "HP39": 5.0,
+    "HP40": 80.0,
+    "HP41": 2,
+    "HP42": 3,
+    "HP43": 4,
+    "HP44": 70.0,
+    "HP45": 2.0
+  },
+  "checks_by_project": {
+    "DA13": {
+      "ACA-uniform": true,
+      "ACA-gc": true,
+      "GCG-uniform": true,
+      "GCG-gc": true,
+      "TTA-uniform": true,
+      "TTA-gc": true,
+      "ACC-uniform": true,
+      "ACC-gc": true
+    },
+    "DA14": {
+      "hit1-global-score": true,
+      "hit1-global-coverage": true,
+      "hit1-global-query_range": true,
+      "hit1-local-score": true,
+      "hit1-local-coverage": true,
+      "hit1-local-query_range": true,
+      "hit2-global-score": true,
+      "hit2-global-coverage": true,
+      "hit2-global-query_range": true,
+      "hit2-local-score": true,
+      "hit2-local-coverage": true,
+      "hit2-local-query_range": true
+    },
+    "DA15": {
+      "root height": true,
+      "sites": true,
+      "max ultrametric gap": true
+    },
+    "DA16": {
+      "mean": true,
+      "interval": true,
+      "ordered draws": true
+    },
+    "DA17": {
+      "passed-core": true,
+      "adjusted-core": true,
+      "passed-all": true,
+      "adjusted-all": true
+    },
+    "DA18": {
+      "totals": true,
+      "size factors": true,
+      "median_BA": true,
+      "library_BA": true
+    },
+    "DA19": {
+      "label paths": true,
+      "I/L classes": true
+    },
+    "DA20": {
+      "n": true,
+      "raw_before": true,
+      "fitted_before": true,
+      "fitted_after": true,
+      "residue_max": true,
+      "residual_max": true,
+      "refit_without_last": true
+    },
+    "DA21": {
+      "threshold": true,
+      "validation": true,
+      "holdout": true,
+      "Brier": true
+    },
+    "DA22": {
+      "pooled": true,
+      "centered": true,
+      "within": true,
+      "by_row": true
+    },
+    "DA23": {
+      "n_plants": true,
+      "n_leaves": true,
+      "interaction": true,
+      "loo_range": true,
+      "four means": true
+    },
+    "DA24": {
+      "effect": true,
+      "ci": true,
+      "weights": true,
+      "se": true,
+      "q": true,
+      "omit-one": true
+    }
+  },
+  "abs_tolerance": 5.5e-05,
+  "submission_sha256": {
+    "A": "36dda98c6719cd17919cc02c7cc62484da1d03346a2955d5212134147c046962",
+    "B": "54f7abd32b10c3364f8ce40b690fd9c95c7f6557957bffb664918bae483558f0",
+    "C": "313f23e2e591a45d22dc3377c132ef095cf3d0a3e7805460c9c4ab4ceffb28c7"
+  }
+}

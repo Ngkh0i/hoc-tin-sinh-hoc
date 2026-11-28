@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 388" role="img" aria-labelledby="t d">
+<title id="t">Hai cặp ở 37 sai khác, một cặp ở cực tiểu</title><desc id="d">AB là cực tiểu duy nhất ở 6/300. Sau ghép, so OZ=16/300, AB–O=35,5/300 và AB–Z=36/300. OZ là cực tiểu duy nhất. Vòng cuối còn đúng một cặp cụm.</desc>
+<rect x="0" y="0" width="820" height="388" rx="0" fill="#faf9f3"/>
+<text x="28" y="46" fill="#153747" font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="start">Hai cặp ở 37 sai khác, một cặp ở cực tiểu</text>
+<text x="28" y="84" fill="#53656c" font-family="system-ui, sans-serif" font-size="21" font-weight="450" text-anchor="start">Số vị trí khác nhau trên cùng 300 cột rbcL</text>
+<text x="30" y="127" fill="#153747" font-family="system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="start">AB</text>
+<rect x="91" y="111" width="38.400000000000006" height="19" rx="3" fill="#a84924"/>
+<text x="138.4" y="127" fill="#153747" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="start">6</text>
+<text x="30" y="162" fill="#153747" font-family="system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="start">OZ</text>
+<rect x="91" y="146" width="102.4" height="19" rx="3" fill="#5896a3"/>
+<text x="202.4" y="162" fill="#153747" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="start">16</text>
+<text x="30" y="197" fill="#153747" font-family="system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="start">AO</text>
+<rect x="91" y="181" width="217.60000000000002" height="19" rx="3" fill="#5896a3"/>
+<text x="317.6" y="197" fill="#153747" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="start">34</text>
+<text x="30" y="232" fill="#153747" font-family="system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="start">AZ</text>
+<rect x="91" y="216" width="224.0" height="19" rx="3" fill="#5896a3"/>
+<text x="324.0" y="232" fill="#153747" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="start">35</text>
+<text x="30" y="267" fill="#153747" font-family="system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="start">BO</text>
+<rect x="91" y="251" width="236.8" height="19" rx="3" fill="#5896a3"/>
+<text x="336.8" y="267" fill="#153747" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="start">37</text>
+<text x="30" y="302" fill="#153747" font-family="system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="start">BZ</text>
+<rect x="91" y="286" width="236.8" height="19" rx="3" fill="#5896a3"/>
+<text x="336.8" y="302" fill="#153747" font-family="system-ui, sans-serif" font-size="18" font-weight="450" text-anchor="start">37</text>
+<text x="435" y="130" fill="#153747" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="start">Vòng đầu</text>
+<text x="435" y="172" fill="#153747" font-family="system-ui, sans-serif" font-size="20" font-weight="450" text-anchor="start">6 &lt; 16 &lt; 34 &lt; 35 &lt; 37 = 37</text>
+<text x="435" y="216" fill="#a84924" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="start">1 cặp ở cực tiểu: AB</text>
+<text x="435" y="263" fill="#153747" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="start">Sang vòng có cụm AB</text>
+<text x="435" y="302" fill="#153747" font-family="system-ui, sans-serif" font-size="19" font-weight="450" text-anchor="start">OZ 16 · AB–O 35,5 · AB–Z 36</text>
+<text x="28" y="359" fill="#53656c" font-family="system-ui, sans-serif" font-size="19" font-weight="450" text-anchor="start">A Arabidopsis  ·  B Brassica  ·  O Oryza  ·  Z Zea</text>
+</svg>

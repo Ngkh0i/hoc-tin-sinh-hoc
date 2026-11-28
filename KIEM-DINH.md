@@ -39,10 +39,16 @@ DA01–DA05 có thêm 30 ô mã đã chạy trên Colab, với đầu ra đối 
 
 Đã chạy 35 ô mã từ bảy ZIP DA06–DA12 trên Google Colab CPU. Bảng JSON, kích thước hình và dữ liệu RGB đã được đối chiếu với bản trong ZIP. [Kết quả từng đồ án](07_Research_Projects/Kiem-dinh-Colab/DA06-DA12-Colab.json)
 
+[Học thử HP19–HP45 và tự làm DA13–DA24](HOC-THU-CHUYEN-SAU.md) · [Bốn nhánh học sâu từ sách](MO-RONG-TU-SACH.md)
+
 ## Học thử và tái lập
 
 [Biên bản HP01–HP18 và mười hai đồ án đầu](HOC-THU.md)
 
-Notebook học phần · 45 tệp, 207 ô mã đã chạy trên Colab. [Dấu vân tay và kết quả theo mã](07_Research_Projects/Kiem-dinh-Colab/HP01-HP45-Colab.json)
+Notebook học phần · 45 tệp, 208 ô mã đã chạy trên Colab. [Dấu vân tay và kết quả theo mã](07_Research_Projects/Kiem-dinh-Colab/HP01-HP45-Colab.json)
 
 ZIP đồ án chuyên sâu · 12 tệp, 60 ô mã đã chạy trên Colab. [Dấu vân tay và kết quả theo mã](07_Research_Projects/Kiem-dinh-Colab/DA13-DA24-Colab.json)
+
+## Tự làm từ ZIP trên Colab
+
+Đã chạy 12 sổ tự làm từ đúng ZIP người học, kiểm lần chạy chưa mở mốc, bài thiếu trường, bài khớp và bài sai một trường phụ. [Biên nhận theo đồ án](07_Research_Projects/Kiem-dinh-Colab/DA13-DA24-tu-lam-Colab.json)

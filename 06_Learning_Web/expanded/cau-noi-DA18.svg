@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="590.4pt" height="273.6pt" viewBox="0 0 590.4 273.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<title>Theo g6 qua ba phép tính</title>
+<desc>g6 có count A=0 và B=10. Hai hệ số trung vị của bảng bằng 1/√2 và √2. Toàn thư viện có 200 và 1010 lượt.</desc>
+ <title>Theo g6 qua ba phép tính</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Theo g6 qua ba phép tính</dc:title>
+    <dc:description>g6 có count A=0 và B=10. Hai hệ số trung vị của bảng bằng 1/√2 và √2. Toàn thư viện có 200 và 1010 lượt.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 273.6
+L 590.4 273.6
+L 590.4 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 76.752 213.408
+L 572.688 213.408
+L 572.688 54.72
+L 76.752 54.72
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 99.294545 213.408
+L 194.210526 213.408
+L 194.210526 213.408
+L 99.294545 213.408
+z
+" clip-path="url(#pc237f29d1f)" style="fill: #a4afb5"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 217.939522 213.408
+L 312.855502 213.408
+L 312.855502 213.408
+L 217.939522 213.408
+z
+" clip-path="url(#pc237f29d1f)" style="fill: #a4afb5"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 336.584498 213.408
+L 431.500478 213.408
+L 431.500478 81.168
+L 336.584498 81.168
+z
+" clip-path="url(#pc237f29d1f)" style="fill: #b05636"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 455.229474 213.408
+L 550.145455 213.408
+L 550.145455 119.900199
+L 455.229474 119.900199
+z
+" clip-path="url(#pc237f29d1f)" style="fill: #16746d"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mdbf0cf3431" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mdbf0cf3431" x="146.752536" y="213.408" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="146.752536" y="228.766281" transform="rotate(-0 146.752536 228.766281)">A thô</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mdbf0cf3431" x="265.397512" y="213.408" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="265.397512" y="228.766281" transform="rotate(-0 265.397512 228.766281)">A đã chia</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mdbf0cf3431" x="384.042488" y="213.408" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="384.042488" y="228.766281" transform="rotate(-0 384.042488 228.766281)">B thô</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mdbf0cf3431" x="502.687464" y="213.408" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: middle" x="502.687464" y="228.766281" transform="rotate(-0 502.687464 228.766281)">B đã chia</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <defs>
+       <path id="m7fce280ab0" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7fce280ab0" x="76.752" y="213.408" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="69.752" y="217.587141" transform="rotate(-0 69.752 217.587141)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m7fce280ab0" x="76.752" y="186.96" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="69.752" y="191.139141" transform="rotate(-0 69.752 191.139141)">2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m7fce280ab0" x="76.752" y="160.512" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="69.752" y="164.691141" transform="rotate(-0 69.752 164.691141)">4</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m7fce280ab0" x="76.752" y="134.064" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="69.752" y="138.243141" transform="rotate(-0 69.752 138.243141)">6</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m7fce280ab0" x="76.752" y="107.616" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="69.752" y="111.795141" transform="rotate(-0 69.752 111.795141)">8</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m7fce280ab0" x="76.752" y="81.168" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="69.752" y="85.347141" transform="rotate(-0 69.752 85.347141)">10</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m7fce280ab0" x="76.752" y="54.72" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font: 11px 'DejaVu Sans'; text-anchor: end" x="69.752" y="58.899141" transform="rotate(-0 69.752 58.899141)">12</text>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="fill: #244153; font: 11px 'DejaVu Sans'; text-anchor: middle" x="49.466844" y="134.064" transform="rotate(-90 49.466844 134.064)">Count của g6</text>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 76.752 213.408
+L 76.752 54.72
+" style="fill: none; stroke: #607680; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 76.752 213.408
+L 572.688 213.408
+" style="fill: none; stroke: #607680; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <text style="fill: #19384a; font: 11px 'DejaVu Sans'; text-anchor: middle" x="146.752536" y="208.120344" transform="rotate(-0 146.752536 208.120344)">0</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #19384a; font: 11px 'DejaVu Sans'; text-anchor: middle" x="265.397512" y="208.120344" transform="rotate(-0 265.397512 208.120344)">0</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #19384a; font: 11px 'DejaVu Sans'; text-anchor: middle" x="384.042488" y="75.880344" transform="rotate(-0 384.042488 75.880344)">10</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #19384a; font: 11px 'DejaVu Sans'; text-anchor: middle" x="502.687464" y="114.612543" transform="rotate(-0 502.687464 114.612543)">7,071068</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #365057; font: 11px 'DejaVu Sans'; text-anchor: middle" x="206.075024" y="140.676" transform="rotate(-0 206.075024 140.676)">Mẫu số B/A bằng 0</text>
+   </g>
+  </g>
+  <g id="text_18">
+   <text style="fill: #19384a; font: 700 15px 'DejaVu Sans'; text-anchor: middle" x="295.2" y="21.573656" transform="rotate(-0 295.2 21.573656)">Theo g6 qua ba phép tính</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc237f29d1f">
+   <rect x="76.752" y="54.72" width="495.936" height="158.688"/>
+  </clipPath>
+ </defs>
+</svg>

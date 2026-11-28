@@ -46,9 +46,9 @@ Viết sẵn hai họ trước khi xem kết quả. Đếm m=6 và m=10. Sắp p
 
 ### 3. Tính p hiệu chỉnh
 
-Từ cuối danh sách đi ngược. Ở hạng i lấy số nhỏ nhất của 1 và mọi m×pⱼ/j với j≥i.
+Từ cuối danh sách đi ngược. Ở hạng i lấy số nhỏ nhất của 1 và mọi m×pⱼ/j với j≥i. So q đủ độ chính xác với α trước khi làm tròn để trình bày.
 
-**Mốc đối chiếu.** G3 hiệu chỉnh 0,036 ở họ 6 và 0,060 ở họ 10. G4 họ 6 đạt 0,051.
+**Mốc đối chiếu.** G3 hiệu chỉnh 0,036 ở họ 6 và 0,060 ở họ 10. G4 họ 6 đạt 0,051. Với họ chỉ có p=0,050000004, q vẫn vượt 0,05 dù hiển thị tám chữ số thành 0,05000000.
 
 ### 4. Đọc đường tới hạn
 
