@@ -4,9 +4,17 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 
 [Mở Bàn học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html) · [Vào xưởng đồ án](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects) · [Đọc hướng dẫn và kết quả kiểm định](KIEM-DINH.md)
 
+## Chương trình theo sách
+
+[Bắt đầu từ TS001](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#chuong-trinh/C01/01) hoặc [chọn một trong 24 chương](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#chuong-trinh). Mỗi chương gồm 10 học phần, một notebook và một hình mở đầu. Từng học phần có câu hỏi, thuật ngữ, bảng ví dụ, lời giải từng bước, bài đổi dữ kiện và ô mã tương ứng. Mỗi tuần của lịch tăng cường gồm hai chương. Bộ 45 bài HP và 24 đồ án tiếp tục dùng để thực hành và đào sâu.
+
 ## Học trên máy hoặc trên Colab
 
 Để dùng ngoại tuyến, tải và giải nén repository, rồi mở `index.html` trong trình duyệt. Tiến độ và câu trả lời được lưu trong trình duyệt đang dùng. DA01–DA05 tải ZIP có kiểm SHA256. DA06–DA12 nhúng đầu vào cho người học mở trực tiếp trên Colab và sử dụng tệp trong gói khi chạy sau khi giải nén. Chọn môi trường CPU, chạy từng ô và so kết quả với bảng đáp án sau khi đã tự dự đoán.
+
+## Hiểu ý nghĩa từng đồ án
+
+Trong [xưởng đồ án](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects), mỗi thẻ cho biết bạn sắp học cách đưa ra quyết định gì. Mở đề để xem một tình huống cụ thể, thử giải thích ví dụ mới bằng lời của mình rồi đối chiếu lập luận. Phần cách làm dẫn về những học phần nền. [Mở sổ 24 ví dụ trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA01-DA24-hieu-y-nghia.ipynb).
 
 ## Tự luyện và đối chiếu
 

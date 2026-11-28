@@ -60,3 +60,11 @@ Ba notebook đã chạy trong các kernel R độc lập trên Google Colab. [K�
 ## Lời giải tự luyện
 
 Google Colab đã chạy 393 ô trong 24 notebook Python của đợt bổ sung lời giải. Các ô xuất 46 hình. [Biên nhận và SHA-256 cho từng notebook](colab/kiem-dinh-tu-luyen.json). Ba notebook R được kiểm riêng ở mục trên.
+
+## Hiểu ý nghĩa trước khi làm đồ án
+
+24 ví dụ chuyển giao của DA01–DA24 đã chạy trong phiên Google Colab sạch. [Kiểm định sổ mở đầu đồ án](colab/kiem-dinh-hieu-y-nghia.json)
+
+## Chương trình 24 chương
+
+240 ô thực hành trong 24 notebook đã chạy trên Google Colab, gồm 40 ô R và 200 ô Python. [Xem biên nhận và SHA-256](colab/kiem-dinh-chuong-trinh-240.json).

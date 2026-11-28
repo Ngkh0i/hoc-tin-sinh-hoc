@@ -39,7 +39,7 @@ Phân tích chạy ngoại tuyến bằng Python 3, NumPy và Matplotlib. Giải
 
 Tra accession có hậu tố phiên bản, đối chiếu trường organism. Xác nhận 4 đoạn rbcL dài 300 đều không có gap.
 
-**Mốc đối chiếu.** Bốn lá cho 4×3/2=6 khoảng cách độc lập, đường chéo bằng 0.
+**Mốc đối chiếu.** Bốn loài cho 4 × 3 / 2 = 6 cặp khác nhau. Mỗi loài góp mặt trong ba cặp, nên các khoảng cách dùng chung trình tự. Đường chéo bằng 0 vì mỗi chuỗi được so với chính nó.
 
 ### 2. Tính khoảng cách
 

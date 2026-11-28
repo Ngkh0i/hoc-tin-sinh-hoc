@@ -2,7 +2,7 @@
   "platform": "Google Colab managed CPU",
   "mode": "notebook local + exact ZIP pre-staged on the VM",
   "runner_sha256": "4f1bc35fd6d291d94c1e587d03d0b6bdeaf2e18931300a8a20b112211c4a35aa",
-  "verified_utc": "2026-11-28T11:08:12.795196+00:00",
+  "verified_utc": "2026-11-28T13:14:57.338281+00:00",
   "projects": {
     "DA13": {
       "notebook_sha256": "1bcc37f28007ecac686793dcee8a1ac01c1a3a77360beda8595f51ed50eaec7c",
@@ -55,8 +55,8 @@
       "kernel": "python3"
     },
     "DA15": {
-      "notebook_sha256": "725379f83ee68ae2d475abc98b26c2bf38e686bf571c72b43d8d35e75b8f7999",
-      "zip_sha256": "ed0c2527878b5a39b1c415f26db9b29614d0a92e6ef300d1d287a8876a6897b4",
+      "notebook_sha256": "25a90af670d3adae8b836037fe947b253ee6fd3ee2b64177c68db8572afc9f50",
+      "zip_sha256": "df5af607011020517ef1e7d96c384ce5a60fd34ab725469ea7b14db6e34ed10f",
       "fixture_builder_sha256": "ef1ef9e013f09985854e9e67347529383abd32d14745ead2411b0331a48dd0f1",
       "blind_submission_sha256": "36dda98c6719cd17919cc02c7cc62484da1d03346a2955d5212134147c046962",
       "code_cells": 6,
