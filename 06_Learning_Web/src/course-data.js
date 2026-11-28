@@ -1690,7 +1690,7 @@ window.Data = {
     }
    },
    "hub_activity": "Thực hành đọc nhiều bản ghi, kiểm tra tay GC, giải thích quality string trong FASTQ.",
-   "url": "https://doi.org/10.5399/osu/1140"
+   "url": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/835"
   },
   {
    "id": "BDS",
@@ -3626,7 +3626,7 @@ window.Data = {
   "CGR": "https://compgenomr.github.io/book/",
   "GE": "https://www.sciencedirect.com/book/edited-volume/9780128181409/genome-engineering-via-crispr-cas9-system",
   "PLANT": "https://doi.org/10.1201/9781003247685",
-  "APPLIED": "https://doi.org/10.5399/osu/1140",
+  "APPLIED": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/835",
   "MSMB": "https://www.huber.embl.de/msmb/"
  },
  "lectures": {
@@ -3656,7 +3656,7 @@ window.Data = {
    "title": "Chiều dài và chỉ số của chuỗi",
    "source": "Hendrix · hình 1.1, trang in 3",
    "prompt": "Hãy đếm số ô và đối chiếu với chỉ số cuối; đây là hai đại lượng khác nhau.",
-   "sourceUrl": "https://doi.org/10.5399/osu/1140"
+   "sourceUrl": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/835"
   },
   "HP02": {
    "book": "PFG",
@@ -3672,7 +3672,7 @@ window.Data = {
    "title": "Từ ký tự đến chỉ số",
    "source": "Hendrix · hình 1.1, trang in 3",
    "prompt": "Dùng một chỉ số để lấy đúng ký tự, rồi giải thích vì sao điểm cuối của lát cắt Python bị loại.",
-   "sourceUrl": "https://doi.org/10.5399/osu/1140",
+   "sourceUrl": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/835",
    "card": {
     "caption": "Các dòng AT và ATA thuộc cùng L1. Kết quả k = 2 được kiểm lại theo từng vị trí.",
     "question": "Vì sao bộ đếm đúng có AT × 2 nhưng không có AC ở bất kỳ mẫu nào?",
@@ -3714,7 +3714,7 @@ window.Data = {
    "title": "Ký hiệu base mơ hồ",
    "source": "Hendrix · bảng 2.1, trang in 27",
    "prompt": "Tìm dòng N, so với R và Y. Nếu gộp mọi chữ ngoài A/C/G/T thành N, bạn mất thông tin nào?",
-   "sourceUrl": "https://doi.org/10.5399/osu/1140",
+   "sourceUrl": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/835",
    "card": {
     "caption": "Vị trí chưa xác định vẫn nằm trên trục trình tự. Bốn phép kiểm dùng cùng GNNCT và GANCA.",
     "question": "Nếu xóa N trước khi phân tích, số GC và danh sách 2-mer bị hiểu sai thế nào?",

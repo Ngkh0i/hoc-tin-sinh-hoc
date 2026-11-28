@@ -16,11 +16,13 @@ Các bài giảng dẫn ấn bản, chương và vị trí đối chiếu; phầ
 
 - Anshu Alok, Jitesh Kumar và Mahipal S. Shekhawat (chủ biên), *Basics of CRISPR/Cas Mediated Plant Genome Editing*, Ấn bản 1 (2025). [Tra cứu ấn bản](https://doi.org/10.1201/9781003247685)
 
-- David A. Hendrix, *Applied Bioinformatics of Nucleic Acid Sequences*, Ấn bản 1, ngày 3/10/2019 ghi ở trang tên sách. [Tra cứu ấn bản](https://doi.org/10.5399/osu/1140)
+- David A. Hendrix, *Applied Bioinformatics of Nucleic Acid Sequences*, Ấn bản 1, ngày 3/10/2019 ghi ở trang tên sách. [Tra cứu ấn bản](https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/835)
 
 - Vince Buffalo, *Bioinformatics Data Skills*, Ấn bản 1 (2015). [Tra cứu ấn bản](https://vincebuffalo.com/book/)
 
 - Susan Holmes và Wolfgang Huber, *Modern Statistics for Modern Biology*, Cambridge University Press (2019), kèm bản web của tác giả. [Tra cứu ấn bản](https://www.huber.embl.de/msmb/)
+
+Giáo trình của David A. Hendrix được Oregon State University xuất bản ngày 3/10/2019. Số trang đối chiếu trong khóa học theo ấn bản này. Tác giả cũng cung cấp bản PDF ngày 9/1/2020 với cách phân trang riêng. [Hồ sơ thư viện và các định dạng của ấn bản 2019](https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/835) · [PDF của tác giả năm 2020](https://hendrixlab.cgrb.oregonstate.edu/teaching/ab/AB.pdf) · [DOI của sách](https://doi.org/10.5399/osu/1140)
 
 ## Dữ liệu của năm đồ án
 
