@@ -52,3 +52,7 @@ ZIP đồ án chuyên sâu · 12 tệp, 60 ô mã đã chạy trên Colab. [Dấ
 ## Tự làm từ ZIP trên Colab
 
 Đã chạy 12 sổ tự làm từ đúng ZIP người học, kiểm lần chạy chưa mở mốc, bài thiếu trường, bài khớp và bài sai một trường phụ. [Biên nhận theo đồ án](07_Research_Projects/Kiem-dinh-Colab/DA13-DA24-tu-lam-Colab.json)
+
+## Đọc cùng Computational Genomics with R
+
+Ba notebook đã chạy trong các kernel R độc lập trên Google Colab. [Kết quả và dấu vân tay hình theo bài](07_Research_Projects/Kiem-dinh-Colab/Colab-CGR01-CGR03.json)

@@ -7,7 +7,8 @@ for(const chapter of expansion.chapters){
  D.program.push(chapter);D.concepts[chapter.id]=[];
  D.workshops.push({id:chapter.id,question:chapter.question});
 }
-function loadedChapter(id){return expandedById.has(id)?Boolean(window.courseChapters[id]):typeof D.lectures[id]==="string";}
+const rById=new Map(expansion.rUnits.map(u=>[u.id,u]));
+function loadedChapter(id){return expandedById.has(id)||rById.has(id)?Boolean(window.courseChapters[id]):typeof D.lectures[id]==="string";}
 for(const [book,rows] of Object.entries(expansion.citations)){
  for(const row of D.bookChapters[book]){
   const added=rows[row.chapter]||[];
@@ -18,7 +19,7 @@ for(const [book,rows] of Object.entries(expansion.citations)){
  }
 }
 const main=document.getElementById("main");
-const screenName={"doc-sau":"Đọc sâu từ sách","hoc-thu":"Học thử chuyên sâu",workshop:"Phiếu luyện",calendar:"Lịch học",coverage:'Mục lục đối chiếu',drill:'Bài chuyển chương',terms:"Tra khái niệm",lecture:"Bài giảng chuyên sâu",projects:"Xưởng đồ án",home:"Bàn học",exam:"Tự kiểm tra",course:"Lộ trình",map:"Ngân hàng bài tập",lab:"Phòng thực hành",study:"Sổ học tập",books:"Giáo trình",unit:"Chặng kỹ năng",cases:"Hồ sơ ứng dụng",bridges:"Bài bắc cầu"};
+const screenName={"sach-r":"Thực hành R","doc-sau":"Đọc sâu từ sách","hoc-thu":"Học thử chuyên sâu",workshop:"Phiếu luyện",calendar:"Lịch học",coverage:'Mục lục đối chiếu',drill:'Bài chuyển chương',terms:"Tra khái niệm",lecture:"Bài giảng chuyên sâu",projects:"Xưởng đồ án",home:"Bàn học",exam:"Tự kiểm tra",course:"Lộ trình",map:"Ngân hàng bài tập",lab:"Phòng thực hành",study:"Sổ học tập",books:"Giáo trình",unit:"Chặng kỹ năng",cases:"Hồ sơ ứng dụng",bridges:"Bài bắc cầu"};
 const LKEY="vn-biohub:workspace:2";
 let state={notes:"",last:0,answers:{},evidence:{}};
 try{const v=JSON.parse(localStorage.getItem(LKEY));if(v&&typeof v==="object")state={...state,...v};}catch{}
@@ -418,7 +419,7 @@ function catalogPage(code){
  return page("Mục lục đối chiếu","Chọn một cuốn sách để thấy chương nào đã có dẫn trang trong bài giảng, chương nào dùng để đọc thêm.","Thư viện giáo trình")+
  `<div class="row">${link("#books","Thông tin ấn bản")}${link("#terms","Tra thuật ngữ")}</div><div class="reader-grid"><aside class="reader-rail"><h2>Chọn giáo trình</h2><nav aria-label="Giáo trình đối chiếu">${keys.map(k=>{const names={BA1:"Thuật toán · tập I",BA2:"Thuật toán · tập II",PFG:"Genomics chức năng",BDS:"Kỹ năng dữ liệu",CGR:"Genomics với R",GE:"Nghiên cứu CRISPR",PLANT:"CRISPR ở thực vật",APPLIED:"Tin sinh ứng dụng",MSMB:"Thống kê sinh học"};return `<a href="#coverage/${k}" ${k===chosen?'aria-current="page"':""}>${esc(names[k])}</a>`}).join("")}</nav></aside>
  <section class="catalog paper-card"><p class="eyebrow">${chosen}</p><h2>${esc(book.title)}</h2><p>${esc(book.authors)} · ${esc(book.edition)}</p><label for="catalog-mode">Phạm vi</label> <select id="catalog-mode"><option>Tất cả</option><option>Có dẫn trong bài</option><option>Đọc mở rộng</option><option>Ngoài trục</option></select><p class="muted" id="catalog-count" role="status"></p>
- ${bookLens(chosen)}${expandedBookIndex(chosen)}${D.bookChapters[chosen].map(ch=>`<section class="catalog-row" data-status="${esc(ch.status)}"><div class="chapter-loc">${esc(chosen==="MSMB"&&ch.chapter===0?"Mở đầu":"Ch. "+ch.chapter)}${ch.page&&ch.units.length?`<a href="${esc(D.shelf[chosen])}" target="_blank" rel="noopener">Ấn bản · tr. ${ch.page} ↗</a>`:ch.url?`<a href="${esc(ch.url)}" target="_blank" rel="noopener">Bản tác giả ↗</a>`:""}</div><div><h3>${esc(ch.title)}</h3><p>${esc(ch.question)}</p><p class="muted">${esc(ch.status)}${ch.cited.length?" · "+ch.cited.join(", "):""}</p><div class="row">${ch.units.map(id=>link("#lecture/"+id,id,"pill")).join("")}</div></div></section>`).join("")}</section></div>`;
+ ${chosen==="CGR"?rShelfLink():""}${bookLens(chosen)}${expandedBookIndex(chosen)}${D.bookChapters[chosen].map(ch=>`<section class="catalog-row" data-status="${esc(ch.status)}"><div class="chapter-loc">${esc(chosen==="MSMB"&&ch.chapter===0?"Mở đầu":"Ch. "+ch.chapter)}${ch.page&&ch.units.length?`<a href="${esc(D.shelf[chosen])}" target="_blank" rel="noopener">Ấn bản · tr. ${ch.page} ↗</a>`:ch.url?`<a href="${esc(ch.url)}" target="_blank" rel="noopener">Bản tác giả ↗</a>`:""}</div><div><h3>${esc(ch.title)}</h3><p>${esc(ch.question)}</p><p class="muted">${esc(ch.status)}${ch.cited.length?" · "+ch.cited.join(", "):""}</p><div class="row">${ch.units.map(id=>link("#lecture/"+id,id,"pill")).join("")}</div></div></section>`).join("")}</section></div>`;
 }
 function attachCatalog(){
  const sel=document.getElementById("catalog-mode");if(!sel)return;
@@ -439,18 +440,26 @@ function projectReader(p){
  <div class="reader-grid"><aside class="reader-rail"><h2>Trong đồ án</h2><nav aria-label="Các phần đồ án">${parts.slice(1).map((s,i)=>`<button type="button" data-section="project-part-${i}">${esc(s.title)}</button>`).join("")}<button data-section="guided-project">Thực hiện từng công đoạn</button><button data-section="project-experiment">Đổi điều kiện và kiểm lại</button><button data-section="project-files">Tệp và notebook</button></nav></aside><article class="reader-body">${learnerBridge(p.id)}${guidedProject(p.id)}<div class="reading-intro">${richBody(parts[0].body,p)}</div>${parts.slice(1).map((s,i)=>`<section class="reading-section" id="project-part-${i}"><h2>${esc(s.title)}</h2>${richBody(s.body,p)}</section>`).join("")}${sensitivityPanel(p)}<section class="panel" id="project-files"><h2>Tệp và notebook</h2><p>Tải và giải nén cả gói khi chạy trên máy. Nút chạy trên Colab mở đúng notebook. Chọn Runtime → Run all để tải dữ liệu và kiểm mã SHA256 của gói.</p><div class="row">${files.map(n=>`<a class="pill" href="${path+encodeURIComponent(n)}" download>${esc(n)} ↓</a>`).join("")}</div></section></article></div>`;
 }
 
+matchMedia("(max-width:800px)").addEventListener("change",event=>{
+ const list=main.querySelector(".lecture-layout .rail-fold");
+ if(list)list.open=!event.matches;
+});
+matchMedia("(max-width:1050px)").addEventListener("change",event=>{
+ const side=main.querySelector(".lecture-layout .margin-fold");
+ if(side)side.open=!event.matches;
+});
 let sectionWatcher=null;
 function setupReadingRail(){
  attachFigureReader();
  sectionWatcher?.disconnect();sectionWatcher=null;
  const rail=main.querySelector(".reader-rail"),nav=rail?.querySelector("nav");
  if(!rail||!nav)return;
- if(matchMedia("(max-width:800px)").matches){
+ if(rail.closest(".lecture-layout")||matchMedia("(max-width:800px)").matches){
   const list=document.createElement("details"),summary=document.createElement("summary");
   summary.textContent=rail.querySelector("h2").textContent;list.className="rail-fold";list.append(summary);
-  rail.querySelector("h2").replaceWith(list);list.append(nav);
-  list.open=Boolean(main.querySelector(".drill-grid"));
-  nav.addEventListener("click",e=>{if(e.target.closest("button[data-section]"))list.open=false;});
+  const heading=rail.querySelector("h2");heading.remove();rail.append(list);list.append(nav);
+  list.open=!matchMedia("(max-width:800px)").matches||Boolean(main.querySelector(".drill-grid"));
+  nav.addEventListener("click",e=>{if(matchMedia("(max-width:800px)").matches&&e.target.closest("button[data-section]"))list.open=false;});
  }
  const buttons=[...nav.querySelectorAll("[data-section]")];
  if(!buttons.length||!window.IntersectionObserver)return;
@@ -684,7 +693,7 @@ function lectureHeading(id){
  <p class="eyebrow">${id} · Bài giảng chuyên sâu</p><h1>${esc(titles.get(id))}</h1><p class="opening-question">${esc(workshops.get(id).question)}</p></div><div class="lesson-sequence"><span>Học phần</span><b>${id.slice(2)}<small> / ${D.program.length}</small></b></div></header>`;
 }
 function chapterChooser(id){
- return `<label class="chapter-select">Chuyển học phần<select data-switch-hp>${D.program.map(x=>`<option value="${x.id}" ${x.id===id?"selected":""}>${x.id} · ${esc(x.title)}</option>`).join("")}</select></label>`;
+ return readingDirectory(id)+`<label class="chapter-select">Chuyển học phần<select data-switch-hp>${D.program.map(x=>`<option value="${x.id}" ${x.id===id?"selected":""}>${x.id} · ${esc(x.title)}</option>`).join("")}</select></label>`;
 }
 function hpPills(ids){return (ids||[]).map(k=>link("#lecture/"+k,k+" · "+titles.get(k),"prereq-link")).join("");}
 function sourceChapter(id){
@@ -701,7 +710,7 @@ function referenceRail(id){
  <div class="margin-body"><label for="lookup-word">Khái niệm trong bài</label><select id="lookup-word">${(current?.terms||[]).map((t,i)=>`<option value="${i}">${esc(t.term)}</option>`).join("")}</select>
  <div class="term-slip" id="lookup-explain" aria-live="polite"></div>
  ${current?.diagram?`<details class="side-figure"><summary>Minh họa của bài</summary><img src="${esc(current.diagram.image)}" alt="${esc(current.diagram.alt)}" loading="lazy"><button data-section="bridge-lesson">Đọc chú giải dưới hình</button></details>`:""}
- <h3>Nền cần gọi lại</h3>${hpPills(course.prereq)||'<button class="prereq-link" data-section="bridge-lesson">Bản ghi, trình tự và nguồn</button>'}
+ ${rForCourse(id)}<h3>Nền cần gọi lại</h3>${hpPills(course.prereq)||'<button class="prereq-link" data-section="bridge-lesson">Bản ghi, trình tự và nguồn</button>'}
  ${(course.prerequisiteOptions||[]).map(ids=>`<div class="option-track">Nhánh tự chọn ${hpPills(ids)}</div>`).join("")}
  <details class="side-note"><summary>Ghi chú ${id}</summary><label for="chapter-note">Điều tôi muốn nhớ</label><textarea id="chapter-note" rows="4" placeholder="Ghi một ví dụ hoặc chỗ còn vướng…">${esc(state.chapterNotes?.[id]||"")}</textarea><small id="chapter-save" role="status">Lưu tại trình duyệt này.</small><a href="#study/${id}">Mở sổ và xuất Markdown →</a></details></div></details></aside>`;
 }
@@ -854,13 +863,13 @@ const intensiveBlocks=[
  {ids:["HP18"],projects:["DA04","DA05","DA12"],title:"Viết và bảo vệ kết luận",read:"Chọn một câu hỏi liên kết hai đồ án đã làm. Phân biệt kết quả quan sát, giả thuyết thay thế và kiểm định tiếp theo.",make:"Chốt báo cáo DA04, DA05 và DA12 bằng chú thích hình, giới hạn và rubric. Chọn một báo cáo làm tiểu luận tổng hợp, nối kết quả với ít nhất một đồ án khác và tự chấm theo HP18."}
 ];
 function bookExtensionsPage(){
- return page("Bốn bài đọc mở rộng từ sách","Tính trên dữ kiện ngắn rồi mở lời giải, đổi đầu vào và kiểm điều kiện đi tiếp.","Thực hành đọc sách")+`<div class="row">${link("#calendar","← Lịch học")}${link("#hoc-thu","Biên bản học thử")}</div><article class="reader-body">${expansion.readingUnits.map(u=>`<section class="reading-section"><h2>${esc(u.title)}</h2>${md(u.prompt)}<details class="sheet"><summary>${esc(u.summary)}</summary><div>${md(u.answer)}</div></details>${md(u.follow)}</section>`).join("")}</article>`;
+ return page("Bốn bài đọc mở rộng từ sách","Tính trên dữ kiện ngắn rồi mở lời giải, đổi đầu vào và kiểm điều kiện đi tiếp.","Thực hành đọc sách")+`<div class="row">${link("#calendar","← Lịch học")}${link("#hoc-thu","Biên bản học thử")}${rShelfLink()}</div><article class="reader-body">${expansion.readingUnits.map(u=>`<section class="reading-section"><h2>${esc(u.title)}</h2>${md(u.prompt)}<details class="sheet"><summary>${esc(u.summary)}</summary><div>${md(u.answer)}</div></details>${md(u.follow)}</section>`).join("")}</article>`;
 }
 function peerReviewPage(){
  return page("Học thử HP19–HP45","Biên bản có kết quả từng đồ án. Nếu đang học lần đầu, bạn có thể mở đề tự làm trước.","Lịch tăng cường · Tuần 5–12")+`<div class="row">${link("#calendar","← Lịch học")}${link("#projects","Vào xưởng tự làm")}${link("#doc-sau","Bốn bài đọc mở rộng từ sách")}</div><article class="paper-card">${md(expansion.peerReport)}</article>`;
 }
 function calendarPage(){
- return page("Lịch học 12 hoặc 24 tuần","Mỗi chặng có phần học và một sản phẩm để tự kiểm. Chọn nhịp phù hợp rồi dùng minh chứng trong Sổ học tập để quyết định khi nào đi tiếp.","Lộ trình chuyên sâu")+`<div class="pace-switch" role="group" aria-label="Chọn phạm vi"><button data-track="full">Toàn khóa · 45 học phần</button><button data-track="core">Lộ trình gốc · HP01–HP18</button></div><div class="pace-switch" role="group" aria-label="Chọn nhịp học"><button data-pace="12">12 tuần tăng cường</button><button data-pace="24">24 tuần thông thường</button></div><div class="row">${link("#hoc-thu","Xem biên bản học thử")}${link("#doc-sau","Bốn bài đọc mở rộng từ sách")}</div><p id="pace-description"></p><div id="pace-blocks"></div>`;
+ return page("Lịch học 12 hoặc 24 tuần","Mỗi chặng có phần học và một sản phẩm để tự kiểm. Chọn nhịp phù hợp rồi dùng minh chứng trong Sổ học tập để quyết định khi nào đi tiếp.","Lộ trình chuyên sâu")+`<div class="pace-switch" role="group" aria-label="Chọn phạm vi"><button data-track="full">Toàn khóa · 45 học phần</button><button data-track="core">Lộ trình gốc · HP01–HP18</button></div><div class="pace-switch" role="group" aria-label="Chọn nhịp học"><button data-pace="12">12 tuần tăng cường</button><button data-pace="24">24 tuần thông thường</button></div><div class="row">${link("#hoc-thu","Xem biên bản học thử")}${link("#doc-sau","Bốn bài đọc mở rộng từ sách")}${rShelfLink()}</div><p id="pace-description"></p><div id="pace-blocks"></div>`;
 }
 function attachCalendar(){
  function show(n){
@@ -872,7 +881,7 @@ function attachCalendar(){
   }):intensiveBlocks;
   main.querySelectorAll("[data-track]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.track==="full")===full));
   document.getElementById("pace-description").textContent=full?(n===12?"Ước tính 30–40 giờ mỗi tuần.":"Ước tính 15–20 giờ mỗi tuần.")+" Mỗi khối có tối đa ba đồ án đến hạn. Có thể bắt đầu sớm khi đã học đủ các bài nền trên trang đồ án. Lưu phép tính tay, chạy lại bằng mã và viết báo cáo. Nếu chưa đạt tiêu chí cuối bài, kéo dài khối đang học.":n===12?"Gợi ý 15–20 giờ mỗi tuần. Dành hai buổi đọc và tính tay, hai buổi code, một buổi tái lập và viết. Ôn dữ kiện vào ngày hôm sau và cuối tuần.":"Gợi ý 7,5–10 giờ mỗi tuần. Tuần lẻ đọc và tính tay. Tuần chẵn làm thực nghiệm, đối chiếu hình và viết. Ôn lại dữ kiện sau một ngày và sau một tuần.";
-  document.getElementById("pace-blocks").innerHTML=rows.map((row,i)=>`<section class="calendar-row"><div class="week-label">${n===12?"Tuần "+(i+1):"Tuần "+(2*i+1)+"–"+(2*i+2)}</div><div><h2>${esc(row.title)}</h2><div class="row">${row.ids.map(k=>link("#lecture/"+k,k+" · "+titles.get(k),"pill")).join("")}</div><p><b>${n===12?"Học và kiểm bằng tay":"Tuần "+(2*i+1)+" · Đọc và tính tay"}.</b> ${esc(row.read)}</p><p><b>${n===12?"Sản phẩm trong tuần":"Tuần "+(2*i+2)+" · Thực hành và viết"}.</b> ${esc(row.make)}</p><div class="row">${row.projects.map(k=>link("#projects/"+k+(expansion.practice[k]?"/tu-lam":""),k+" · "+(expansion.practice[k]?.title||allProjects().find(p=>p.id===k)?.title||""),"")).join("")}</div></div></section>`).join("");
+  document.getElementById("pace-blocks").innerHTML=rows.map((row,i)=>`<section class="calendar-row"><div class="week-label">${n===12?"Tuần "+(i+1):"Tuần "+(2*i+1)+"–"+(2*i+2)}</div><div><h2>${esc(row.title)}</h2><div class="row">${row.ids.map(k=>link("#lecture/"+k,k+" · "+titles.get(k),"pill")).join("")}</div><p><b>${n===12?"Học và kiểm bằng tay":"Tuần "+(2*i+1)+" · Đọc và tính tay"}.</b> ${esc(row.read)}</p><p><b>${n===12?"Sản phẩm trong tuần":"Tuần "+(2*i+2)+" · Thực hành và viết"}.</b> ${esc(row.make)}</p><div class="row">${expansion.rUnits.filter(u=>row.ids.includes(u.after)).map(u=>link(bookRoute(u.id),"Thực hành R · "+u.title,"prereq-link")).join("")}${row.projects.map(k=>link("#projects/"+k+(expansion.practice[k]?"/tu-lam":""),k+" · "+(expansion.practice[k]?.title||allProjects().find(p=>p.id===k)?.title||""),"")).join("")}</div></div></section>`).join("");
  }
  main.querySelectorAll("[data-track]").forEach(b=>b.onclick=()=>{state.calendarTrack=b.dataset.track;show(state.pace===24?24:12);});
  main.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>show(Number(b.dataset.pace)));show(state.pace===24?24:12);
@@ -939,6 +948,121 @@ function expandedLecture(c){
  ${followOn(id)}${related.length?`<section class="panel"><h2>Ứng dụng trong đồ án</h2><div class="row">${related.map(p=>link("#projects/"+p.id+(expansion.practice[p.id]?"/tu-lam":""),p.id+" · "+(expansion.practice[p.id]?.title||p.title))).join("")}</div></section>`:""}</article></div>`;
 }
 
+function bookRoute(id) {
+ return (id.startsWith("CGR") ? "#sach-r/" : "#lecture/") + id;
+}
+
+function readingDirectory(id) {
+ return `<details class="book-directory" data-current-book="${esc(id)}"><summary>Tìm trong mục lục toàn khóa</summary><label>Tên bài, mã hoặc từ khóa<input type="search" autocomplete="off" placeholder="Ví dụ: bản đồ nhiệt"></label><small class="book-count" role="status"></small><div class="book-tree"></div></details>`;
+}
+
+function activateDirectory() {
+ const drawer=main.querySelector(".book-directory");if(!drawer)return;
+ let ready=false;
+ function populate(){
+  if(ready||!drawer.open)return;
+  ready=true;
+  const entries=expansion.parts.map(part=>({part,items:[]}));
+  for(const hp of D.program){
+   const part=entries.find(({part})=>+hp.id.slice(2)>=part.start&&+hp.id.slice(2)<=part.end);
+   part.items.push({id:hp.id,title:hp.title,terms:(sourceChapter(hp.id)?.terms||[]).map(x=>x.term)});
+   part.items.push(...expansion.rUnits.filter(u=>u.after===hp.id));
+  }
+  const current=drawer.dataset.currentBook;
+  const fold=s=>String(s).toLocaleLowerCase("vi").normalize("NFD").replace(/\p{Diacritic}/gu,"").replaceAll("đ","d").trim();
+  const target=drawer.querySelector(".book-tree");
+  const query=drawer.querySelector("input");
+  function filter(){
+   const words=fold(query.value).split(/\s+/).filter(Boolean);
+   let hits=0;
+   target.innerHTML=entries.map(({part,items})=>{
+    const found=items.filter(x=>words.every(word=>fold([x.id,x.title,...x.terms].join(" ")).includes(word)));
+    if(!found.length)return "";
+    hits+=found.length;
+    const active=found.some(x=>x.id===current);
+    return `<details class="book-part" ${words.length||active?"open":""}><summary>${esc("Phần "+part.numeral+" · "+part.name)}</summary>${found.map(x=>`<a href="${bookRoute(x.id)}" ${x.id===current?'aria-current="page"':""}><small>${esc(x.id)}</small> ${esc(x.title)}</a>`).join("")}</details>`;
+   }).join("");
+   drawer.querySelector(".book-count").textContent=words.length?(hits?hits+" bài phù hợp":"Chưa tìm thấy bài. Hãy thử một từ ngắn hơn."):"45 học phần · 3 chuyên đề R";
+  }
+  filter();query.oninput=filter;
+ }
+ drawer.ontoggle=populate;populate();
+}
+
+function rShelfLink() {
+ return link("#sach-r","Thực hành với Computational Genomics with R");
+}
+
+function rForCourse(id) {
+ const units=expansion.rUnits.filter(x=>x.after===id||x.next===id);
+ return units.map(u=>`<div class="book-branch"><small>${u.after===id?"Thực hành R sau bài này":"Ôn ví dụ R liên quan"}</small><a href="${bookRoute(u.id)}">${esc(u.title)} →</a></div>`).join("");
+}
+
+function rShelf() {
+ return page("Thực hành với Computational Genomics with R","Ba bài đọc tiếng Việt nối dữ kiện tính tay với mã R. Chọn chuyên đề khi đã đến học phần nền tương ứng.","Đọc cùng giáo trình")+`<div class="row">${link("#calendar","Lịch học")}${externalLink("https://compgenomr.github.io/book/","Đọc sách của tác giả")}</div><div class="r-shelf">${expansion.rUnits.map(u=>`<a class="r-tile" href="${bookRoute(u.id)}"><figure><img src="expanded/${u.id}.svg" alt="" loading="lazy"></figure><div><small>Sau ${u.after} · ${u.minutes} phút</small><h2>${esc(u.title)}</h2><p>${esc(u.question)}</p><span>Đọc và thực hành →</span></div></a>`).join("")}</div>`;
+}
+
+function rReading(unit) {
+ const key=unit.id, toc=[["r-khai-niem","Khái niệm"],...unit.sections.map((s,i)=>["r-buoc-"+(i+1),s.title]),["r-luyen","Tự luyện và kiểm tra"],["r-nguon","Nguồn và điểm đọc"]];
+ const book="colab/"+key+".ipynb";
+ const paragraphs=unit.sections.map((s,i)=>{
+  const n=i+1, mark=key.toLowerCase()+"-r-"+n;
+  const figure=n===(unit.figureAfter||2)?projectImage("expanded/"+key+".svg",unit.figure.alt,unit.figure.caption):"";
+  const code=s.code?`<div class="code-block"><span class="tag">R</span><pre><code>${esc(s.code)}</code></pre><div class="code-action">${colabLink(book,"Mở ô R này trên Colab ↗",mark)}</div></div>`:"";
+  return `<section id="r-buoc-${n}" class="reading-section"><h2>${esc(s.title)}</h2>${richBody(s.body)}${figure}${code}${s.output?`<div class="r-output"><b>Đọc đầu ra</b>${richBody(s.output)}</div>`:""}</section>`;
+ }).join("");
+ return `<header class="lesson-heading"><div><div class="breadcrumbs"><a href="#sach-r">Computational Genomics with R</a> / ${key}</div><h1>${esc(unit.title)}</h1><p class="opening-question">${esc(unit.question)}</p></div></header><div class="lesson-actions">${colabLink(book,"Chạy notebook R trên Colab ↗")}<a class="secondary" href="${notebookRoot}${book}" download>Tải notebook ↓</a><a class="secondary" href="expanded/${key}.R" download>Tải mã .R ↓</a></div>
+ <div class="reader-grid lecture-layout r-layout"><aside class="reader-rail"><h2>Trong chuyên đề</h2>${readingDirectory(key)}<nav aria-label="Mục lục chuyên đề">${toc.map(([s,t])=>`<button data-section="${s}">${esc(t)}</button>`).join("")}</nav></aside>
+ <aside class="margin-rail"><details class="margin-fold r-rail"><summary>Học phần liên quan</summary><div class="margin-body"><h3>Kiến thức nền</h3>${hpPills([unit.after])}<h3>Dùng lại ở</h3>${hpPills([unit.next])}<h3>Sổ thực hành</h3><p>Chạy các ô R từ đầu theo thứ tự. Ghi dự đoán trước khi đổi dữ liệu.</p>${colabLink(book,"Mở Colab ↗")}</div></details></aside>
+ <article class="reader-body"><section id="r-khai-niem" class="r-concepts"><h2>Trước khi chạy R</h2><p>Đọc dữ kiện và thử tính bằng tay. Dùng mục tra sau khi gặp một thuật ngữ mới.</p><details class="r-definitions"><summary>Tra ${unit.concepts.length} khái niệm của bài</summary><dl>${unit.concepts.map(c=>`<dt>${esc(c.term)}</dt><dd>${richInline(c.meaning)}</dd>`).join("")}</dl></details></section>${paragraphs}
+ <section id="r-luyen" class="reading-section"><h2>Tự luyện và kiểm tra</h2>${unit.exercises.map((x,i)=>`<div class="r-exercise"><h3>${esc(x.level)}</h3>${richBody(x.q)}<details><summary>Gợi ý</summary>${richBody(x.hint)}</details><details><summary>Đối chiếu bài ${i+1}</summary>${richBody(x.answer)}</details></div>`).join("")}<form class="r-check"><label for="r-value"><b>${esc(unit.check.q)}</b></label><div class="row"><input id="r-value" required type="text" inputmode="decimal" autocomplete="off"><button class="btn">Kiểm kết quả</button></div><p role="status"></p></form></section>
+ <section id="r-nguon" class="source-guide"><h2>Nguồn và điểm đọc</h2>${unit.sources.map(s=>`<p>${externalLink(s.url,s.label)} · ${esc(s.use)}</p>`).join("")}</section><nav class="book-neighbours" aria-label="Đọc tiếp"><a href="#lecture/${unit.after}">← Ôn ${unit.after}</a><a href="#lecture/${unit.next}">Ứng dụng ở ${unit.next} →</a></nav></article></div>`;
+}
+
+function attachBookReader(screen,id) {
+ activateDirectory();
+ if(screen!=="lecture"&&screen!=="sach-r")return;
+ const unit=window.courseChapters[id];
+ const rail=main.querySelector(".r-rail");if(rail)rail.open=!matchMedia("(max-width:1050px)").matches;
+ const check=main.querySelector(".r-check");
+ if(check)check.onsubmit=event=>{
+  event.preventDefault();
+  const v=check.querySelector("input").value.trim().replace("−","-").replace(",",".");
+  const yes=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)&&Math.abs(Number(v)-unit.check.value)<=(unit.check.tolerance??1e-5);
+  check.querySelector("[role=status]").textContent=yes?"Đúng. "+unit.check.why:"Chưa khớp. Kiểm lại dữ kiện, thứ tự phép tính và đơn vị.";
+ };
+ for(const block of main.querySelectorAll(".reader-body .code-block")){
+  const snippet=block.querySelector("pre code");if(!snippet)continue;
+  const control=document.createElement("button");control.type="button";control.className="copy-code";control.textContent="Chép mã";control.setAttribute("aria-label","Chép đoạn mã");
+  const report=document.createElement("span");report.className="copy-feedback";report.setAttribute("role","status");
+  control.onclick=async()=>{
+   const raw=snippet.textContent;
+   try {
+    if(!navigator.clipboard?.writeText)throw Error("clipboard");
+    await navigator.clipboard.writeText(raw);
+    report.textContent="Đã chép";
+   } catch {
+    const range=document.createRange();range.selectNodeContents(snippet);
+    const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+    report.textContent="Đã chọn mã. Dùng lệnh Sao chép của trình duyệt.";
+   }
+  };
+  const tools=document.createElement("div");tools.className="copy-tools";tools.append(report,control);block.prepend(tools);
+ }
+ const body=main.querySelector(".reader-body");if(!body)return;
+ for(const section of body.querySelectorAll("section[id]")){
+  const heading=section.querySelector(":scope > h2");if(!heading)continue;
+  if(!/^r-(?:buoc-\d+|khai-niem|luyen|nguon)$|^(?:reading-\d+|bridge-lesson|sources-guide|lab-companion|chapter-checkpoint|recall-deck|learner-bridge)$/.test(section.id))continue;
+  const label=heading.textContent;
+  const anchor=document.createElement("a");anchor.className="section-permalink";anchor.href=bookRoute(id)+"/"+section.id;anchor.setAttribute("aria-label","Liên kết đến "+label);anchor.title="Mở liên kết đến mục này";anchor.textContent="¶";heading.append(anchor);
+ }
+ if(screen==="lecture"){
+  const find=D.program.findIndex(x=>x.id===id);
+  const prev=D.program[find-1],after=D.program[find+1];
+  body.insertAdjacentHTML("beforeend",`<nav class="book-neighbours" aria-label="Chuyển học phần">${prev?link(bookRoute(prev.id),"← "+prev.id+" · "+prev.title,""):"<span></span>"}${after?link(bookRoute(after.id),after.id+" · "+after.title+" →",""):link("#calendar","Trở về lịch học →","")}</nav>`);
+ }
+}
+
 function modRow(m,open){
  const unitLinks=m.units.map(id=>{const u=D.units.find(u=>u.id===id);return `<a href="#unit/${id}">${id} · ${esc(u.title)}</a>`;}).join("<br>");
  return `<details class="sheet" id="mod-${m.id}" ${open?"open":""}><summary><span class="level">${m.id}</span><strong>${esc(m.title)}</strong></summary><div><p><b>Chặng kỹ năng hỗ trợ</b><br>${unitLinks}</p>${m.exercises.map(ex=>`<article class="panel"><span class="tag">${esc(ex.id)}</span><h3>${esc(ex.title)}</h3><div>${md(ex.body)}</div>${ex.input?`<div class="note"><b>Dữ kiện</b>${md(ex.input)}</div>`:""}${ex.answer?`<details><summary>Đối chiếu sau khi tự làm</summary><div>${md(ex.answer)}</div></details>`:""}</article>`).join("")}<div class="row">${link("#study","Ghi nhật ký hoặc minh chứng")}${m.online!==null?link("#lab/"+m.online,"Vào buổi tương tác"):""}</div></div></details>`;
@@ -951,7 +1075,7 @@ function units(id){
  return page(u.title,u.stage+" · "+u.hours+" giờ ước tính",u.id)+`<div class="row">${link("#unit","← Tất cả chặng")}${link("#map","Bài B01–B24")}</div><section class="panel"><b>Kiến thức đi trước</b><div class="tabs">${u.prereq.length?ulinks(u.prereq):"Có thể bắt đầu ngay."}</div>${u.prerequisiteOptions?`<p>Thêm một trong hai nhánh ${u.prerequisiteOptions.map(ids=>ulinks(ids)).join(" hoặc ")}.</p>`:""}<h3>Mục tiêu</h3>${ul(u.goals)}<h3>Ba bài học</h3>${ul(u.lessons)}<h3>Việc cần làm</h3><p>${esc(u.task)}</p><div class="note"><b>Điều kiện để đi tiếp</b><p>${esc(u.gate)}</p></div><h3>Khi còn vướng</h3><p>${esc(u.repair)}</p><h3>Kết quả dùng ở đâu?</h3><p>${esc(u.bridge)}</p><h3>Đọc có chọn lọc</h3>${ul(u.reading||[])}<div class="row">${u.sources.map(k=>link("#books/"+k,k,"pill")).join("")}${u.dataUrl?link(u.dataUrl,"Dữ liệu công khai ↗"):""}${u.methodUrl?link(u.methodUrl,"Phương pháp ↗"):""}</div></section>`;
 }
 function books(id){return page("Giáo trình và điểm đọc","Danh mục dùng tám nhan đề, gồm hai tập của bộ Bioinformatics Algorithms. Tra theo chương, trang in hoặc mục trực tuyến. Các bộ số liệu thực tế ghi xuất xứ trong hồ sơ ứng dụng.","Thư mục học tập")+
- `<div class="panel"><h2>Đọc theo mục lục từng sách</h2><p>Tra chương, trang PDF và học phần dùng nguồn đó.</p>${link("#coverage","Mở mục lục đối chiếu","btn")}</div>`+D.books.map(b=>`<details id="book-${b.id}" class="book" ${id===b.id?"open":""}><summary><span class="sourceid">${esc(b.id)}</span><span><b>${esc(b.title)}</b><small>${esc(b.authors)} · ${esc(b.edition)}</small></span></summary><div>${b.topics.map(row=>`<p><b>${esc(row[0])}.</b> ${esc(row[1])}</p>`).join("")}<p class="muted">${esc(b.pdf)} ${b.url?link(b.url,"Mở nguồn chính thức ↗"):""}</p></div></details>`).join("");
+ `<div class="panel"><h2>Đọc theo mục lục từng sách</h2><p>Tra chương, trang PDF và học phần dùng nguồn đó.</p>${link("#coverage","Mở mục lục đối chiếu","btn")} ${rShelfLink()}</div>`+D.books.map(b=>`<details id="book-${b.id}" class="book" ${id===b.id?"open":""}><summary><span class="sourceid">${esc(b.id)}</span><span><b>${esc(b.title)}</b><small>${esc(b.authors)} · ${esc(b.edition)}</small></span></summary><div>${b.topics.map(row=>`<p><b>${esc(row[0])}.</b> ${esc(row[1])}</p>`).join("")}${b.id==="CGR"?rShelfLink():""}<p class="muted">${esc(b.pdf)} ${b.url?link(b.url,"Mở nguồn chính thức ↗"):""}</p></div></details>`).join("");
 }
 function listingFiles(files,prefix){return `<div class="row">${Object.keys(files).filter(x=>!x.startsWith(".")&&!x.includes("__pycache__")).map(x=>`<button class="secondary" data-file="${esc(prefix+"|"+x)}">${esc(x)}</button>`).join("")}</div>`;}
 function study(selected){
@@ -976,7 +1100,7 @@ const loadingLectures=new Map();
 function loadLecture(id){
  if(!loadingLectures.has(id)){
   const job=new Promise((resolve,reject)=>{
-   const tag=document.createElement("script");const extra=expandedById.get(id), rev=extra?.version||D.chapterVersions?.[id];tag.src=(extra?"expanded/":"src/chapters/")+id+".js"+(rev?"?v="+rev:"");
+   const tag=document.createElement("script");const extra=expandedById.get(id)||rById.get(id), rev=extra?.version||D.chapterVersions?.[id];tag.src=(extra?"expanded/":"src/chapters/")+id+".js"+(rev?"?v="+rev:"");
    tag.onload=()=>{tag.remove();loadedChapter(id)?resolve():reject(new Error(id));};
    tag.onerror=()=>{tag.remove();reject(new Error(id));};
    document.head.append(tag);
@@ -997,20 +1121,21 @@ async function render(initial=false){
  if(expandedById.has(arg)&&["drill","workshop"].includes(raw)){anchor=raw==="drill"?"chapter-checkpoint":"lab-companion";raw="lecture";history.replaceState(null,"","#lecture/"+arg+"/"+anchor);}
  const screen=screenName[raw]?raw:"home";
  document.title=screenName[screen]+" · Bioinformatics Learning Hub";
- document.querySelectorAll("nav a").forEach(n=>{if(n.dataset.screen===({"doc-sau":"books","hoc-thu":"course",calendar:"course",workshop:"course",coverage:"books",drill:"course",terms:"course",lecture:"lecture",map:"course",exam:"course",unit:"course",bridges:"course",cases:"lab"}[screen]||screen))n.setAttribute("aria-current","page");else n.removeAttribute("aria-current");});
- if(screen==="lecture" && !loadedChapter(arg)){
+ document.querySelectorAll("nav a").forEach(n=>{if(n.dataset.screen===({"sach-r":"books","doc-sau":"books","hoc-thu":"course",calendar:"course",workshop:"course",coverage:"books",drill:"course",terms:"course",lecture:"lecture",map:"course",exam:"course",unit:"course",bridges:"course",cases:"lab"}[screen]||screen))n.setAttribute("aria-current","page");else n.removeAttribute("aria-current");});
+ if((screen==="lecture" || (screen==="sach-r"&&rById.has(arg))) && !loadedChapter(arg)){
   main.innerHTML='<p role="status">Đang mở bài giảng '+esc(arg)+'…</p>';
   try{await loadLecture(arg);}
   catch{if(visit===navigation){main.innerHTML='<p>Chưa mở được bài '+esc(arg)+'.</p><button id="retry-lecture">Thử mở lại</button>';main.querySelector("button").onclick=()=>render();}return;}
   if(visit!==navigation)return;
  }
  const idx=/^[012]$/.test(arg||"")?+arg:0;
- const view={"doc-sau":bookExtensionsPage,"hoc-thu":peerReviewPage,calendar:()=>calendarPage(),workshop:()=>coursePage(arg),coverage:()=>catalogPage(arg),drill:()=>drillPage(arg),home:desk,terms:glossaryPage,lecture:()=>lecturePage(arg),projects:()=>anchor==="tu-lam"&&expansion.practice[arg]?studentProjectPage(allProjects().find(p=>p.id===arg)):projectsPage(arg),exam:()=>examPage(arg),course:()=>coursePage(arg),map:()=>map(arg),unit:()=>units(arg),books:()=>books(arg),study:()=>study(arg),lab:()=>`<div class="row" style="margin-bottom:1rem">${link("#cases","Hồ sơ dữ liệu thật →")}</div>`+window.HubLab.render(idx),cases:()=>casePage(arg),bridges:()=>page("Bài bắc cầu","Sáu bài ngắn để sửa một khoảng trống trước khi quay lại học phần đang học.")+`<div class="panel">${md(D.bridges)}</div>`};
+ const view={"sach-r":()=>rById.has(arg)?rReading(window.courseChapters[arg]):rShelf(),"doc-sau":bookExtensionsPage,"hoc-thu":peerReviewPage,calendar:()=>calendarPage(),workshop:()=>coursePage(arg),coverage:()=>catalogPage(arg),drill:()=>drillPage(arg),home:desk,terms:glossaryPage,lecture:()=>lecturePage(arg),projects:()=>anchor==="tu-lam"&&expansion.practice[arg]?studentProjectPage(allProjects().find(p=>p.id===arg)):projectsPage(arg),exam:()=>examPage(arg),course:()=>coursePage(arg),map:()=>map(arg),unit:()=>units(arg),books:()=>books(arg),study:()=>study(arg),lab:()=>`<div class="row" style="margin-bottom:1rem">${link("#cases","Hồ sơ dữ liệu thật →")}</div>`+window.HubLab.render(idx),cases:()=>casePage(arg),bridges:()=>page("Bài bắc cầu","Sáu bài ngắn để sửa một khoảng trống trước khi quay lại học phần đang học.")+`<div class="panel">${md(D.bridges)}</div>`};
  if((screen==="workshop"||screen==="lecture")&&titles.has(arg)){state.lastCourse=arg;save();}
  main.innerHTML=view[screen]();
  attachStudio();
  attachLecture();
  attachStudyDesk(screen,arg);
+ attachBookReader(screen,arg);
  if(screen==="drill")attachDrill(arg);
  if(screen==="projects")attachExperiment(arg);
  if(screen==="coverage")attachCatalog();
@@ -1023,6 +1148,7 @@ async function render(initial=false){
  if(screen==="lecture" && /^(definition-\d+-\d+|recall-[A-Za-z0-9-]+|lab-companion|sources-guide|bridge-lesson|learner-bridge|calendar-panel|chapter-checkpoint|recall-deck|chapter-note|concept-new-\d+|reading-\d+)$/.test(anchor||"")){
   requestAnimationFrame(()=>{const term=document.getElementById(location.hash.split("/")[2]);if(term){if(term.matches("details.recall-card"))term.open=true;if(term.id.startsWith("concept-new-"))term.closest("details").open=true;if(term.id==="chapter-note"){term.closest(".margin-fold").open=true;term.closest(".side-note").open=true;term.focus({preventScroll:true});}(term.closest("p,li,td,th,h3")||term).scrollIntoView({block:"center"});term.querySelector("summary,button")?.focus({preventScroll:true});}});
  }
+ if(screen==="sach-r" && /^r-(?:buoc-\d+|khai-niem|luyen|nguon)$/.test(anchor||""))requestAnimationFrame(()=>{const el=document.getElementById(anchor);if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:"start"});}});
  if(screen==="books"&&arg)document.getElementById("book-"+arg)?.scrollIntoView();
 }
 document.querySelector(".skip").addEventListener("click",event=>{event.preventDefault();main.focus();});

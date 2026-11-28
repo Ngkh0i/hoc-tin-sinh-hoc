@@ -1,0 +1,73 @@
+{
+  "platform": "Google Colab managed CPU",
+  "utc": "2026-11-28T11:31:50.221273+00:00",
+  "environment": {
+    "kernels": [
+      "ir",
+      "julia",
+      "python3"
+    ],
+    "R": "/usr/local/bin/R",
+    "rpy2": true
+  },
+  "lessons": {
+    "CGR01": {
+      "notebook_sha256": "80ece64a2e3a0534551edfd2843cd33db9b046728896a837597e795d9d6bc46f",
+      "cells": 5,
+      "kernel": "ir",
+      "plots": [
+        {
+          "bytes": 24763,
+          "sha256": "ff15024868f6944114947797d2e652d00764b8830ba0957c77da493df79f1ea6"
+        }
+      ],
+      "output": [
+        "   M01 M02 M03 M04\nGA   8  12  30  34\nGB  42  38  20  16\nGC  10  10  10  10\n",
+        "  mau dieu_kien\n1 M03      sang\n2 M04      sang\n3 M01       toi\n4 M02       toi\n",
+        "[1] 3 4 1 2\n",
+        "  mau dieu_kien\n3 M01       toi\n4 M02       toi\n1 M03      sang\n2 M04      sang\n",
+        " dung_khoa sai_vi_tri \n        22        -22 \n",
+        "plot without title",
+        "                              thieu                               trung \n\"Hai bảng có tập mã mẫu khác nhau.\"                     \"Mã mẫu trùng.\" \n"
+      ]
+    },
+    "CGR02": {
+      "notebook_sha256": "3e9c50d830949b33a3635479f076109905eb0f8e82eb9d466f55e7b3b2689cb3",
+      "cells": 6,
+      "kernel": "ir",
+      "plots": [
+        {
+          "bytes": 49914,
+          "sha256": "d35ee7ec9c0cf0e3de2db2e3f166c8facbd66f9f537c3a3adee677a18fd78861"
+        }
+      ],
+      "output": [
+        "   pos chip input\n5  100    8     2\n6  101   12     4\n11 200    8     2\n12 201   10     4\n",
+        "  [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]\nr   -4   -3   -2   -1    0    1    2    3\nA   96   97   98   99  100  101  102  103\nB  205  204  203  202  201  200  199  198\n",
+        "  [-4,-2) [-2,0) [0,2) [2,4)\nA       1      2     7     4\nB       1      2     6     2\n",
+        "[-4,-2)  [-2,0)   [0,2)   [2,4) \n    1.0     2.0     6.5     3.0 \n",
+        "plot without title",
+        "           [-4,-2) [-2,0) [0,2) [2,4)\nn_TSS            2      2     1     2\nmean_delta       1      2     7     3\n"
+      ]
+    },
+    "CGR03": {
+      "notebook_sha256": "07dcb79b2be174df3ebf980a42b41b0b3e226ea8d0a58268bfdafdb2950b9b93",
+      "cells": 5,
+      "kernel": "ir",
+      "plots": [
+        {
+          "bytes": 29745,
+          "sha256": "bd265ae2ffb263936ab09dd32e9e3a7582e3e0ed6944ccf8897a0f0ad9aee5b3"
+        }
+      ],
+      "output": [
+        "   S1 S2 S3 S4\nG1  2  2  4  4\nG2  6  6  8  8\nG3  3  5  3  5\nG4  4  4  4  4\n",
+        "Gene có SD = 0: G4 \n",
+        "       S1     S2     S3    S4\nG1 -0.866 -0.866  0.866 0.866\nG2 -0.866 -0.866  0.866 0.866\nG3 -0.866  0.866 -0.866 0.866\n",
+        "Plot with title “Điểm z theo từng gene”",
+        " id dieu_kien lo\n S1         A  X\n S3         B  X\n S2         A  Y\n S4         B  Y\n",
+        "    S1     S3     S2     S4 \n-0.866 -0.866  0.866  0.866 \n"
+      ]
+    }
+  }
+}
