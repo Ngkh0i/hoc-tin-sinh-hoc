@@ -1,191 +1,191 @@
 {
   "Tu-sach-C01": {
     "notebook": "Tu-sach-C01",
-    "sha256": "af7ebb9de13617a9c3acd56196c10199d514ef9073d6b005b9f7d4cf33484e6f",
+    "sha256": "93f281768bbf6668317d80d7e449493dec9f1013923bc5db7ae1c1247f13c75a",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:23.537407+00:00",
+    "utc": "2026-11-28T14:22:38.886594+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C02": {
     "notebook": "Tu-sach-C02",
-    "sha256": "1fe5ac3a933a7d18287f6588455a1a8dea7e6c2fa76797485f517490e6373129",
+    "sha256": "01687aa8b4445e7d84572f67c57f919107d644b62e2725423278d553ebe80df1",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:25.618409+00:00",
+    "utc": "2026-11-28T14:22:40.958471+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C03": {
     "notebook": "Tu-sach-C03",
-    "sha256": "1eb6d46f17706478b15a41b93e9dfa177975e9478f9297c688c2beebd45a88c3",
+    "sha256": "e66b85719961a6a9693972ae09026f5a4667d05db08ce6b78f7a162c4556f70b",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:27.696665+00:00",
+    "utc": "2026-11-28T14:22:43.148465+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C04": {
-    "sha256": "4ddc5bf95ed8aa8ad932f702eacf113463228ba7c3e23da0ff3c7f767f7944a0",
+    "notebook": "Tu-sach-C04",
+    "sha256": "51873c923484e79575811e2dadfee86140cbf485e81b0d38b39c27e76a32a8a0",
     "cells": 10,
     "plots": [],
-    "notebook": "Tu-sach-C04",
-    "platform": "Google Colab managed CPU",
-    "utc": "2026-11-28T13:41:59.374556+00:00"
+    "utc": "2026-11-28T14:22:45.438567+00:00",
+    "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C05": {
-    "sha256": "49639133da46ae1384b761582696801018095c17d83503ee65024780cd95e169",
+    "notebook": "Tu-sach-C05",
+    "sha256": "60dfcf3c70e1e22a089d8f49716562583ea635d2c3b2e50b7f3de8c5de55dd75",
     "cells": 10,
     "plots": [],
-    "notebook": "Tu-sach-C05",
-    "platform": "Google Colab managed CPU",
-    "utc": "2026-11-28T13:42:09.649914+00:00"
+    "utc": "2026-11-28T14:22:47.494933+00:00",
+    "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C06": {
-    "sha256": "d38af9411ef7a5f116166cbbec956c8a0118ce87eaf7e04ce0c3cbbd9fcbfe0c",
+    "notebook": "Tu-sach-C06",
+    "sha256": "aabb6a2a7207cdaff7daa4e76b3986c3d3d60fba7762b3d63be201a93e058f3b",
     "cells": 10,
     "plots": [],
-    "notebook": "Tu-sach-C06",
-    "platform": "Google Colab managed CPU",
-    "utc": "2026-11-28T13:42:17.125075+00:00"
+    "utc": "2026-11-28T14:22:50.119926+00:00",
+    "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C07": {
-    "sha256": "0212b8eb2aca961136c9f057dd4edb8831e0ad8e4f5d9938f7fa7f9aadc75580",
+    "notebook": "Tu-sach-C07",
+    "sha256": "68fa0805d145057507575d72e49220e4e5b09d7ab1e49de756193bb0c07a2cd9",
     "cells": 10,
     "plots": [],
-    "notebook": "Tu-sach-C07",
-    "platform": "Google Colab managed CPU",
-    "utc": "2026-11-28T13:42:23.341848+00:00"
+    "utc": "2026-11-28T14:22:53.164222+00:00",
+    "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C08": {
-    "sha256": "6c33e986c183c5c61f05cf81331869b48adec622ceba366ac18fe08fc2d70b3c",
+    "notebook": "Tu-sach-C08",
+    "sha256": "52d5bab60eaef015f1f479522d3a68b663a5d047ba9947d5937c017b155a525a",
     "cells": 10,
     "plots": [],
-    "notebook": "Tu-sach-C08",
-    "platform": "Google Colab managed CPU",
-    "utc": "2026-11-28T13:42:29.517850+00:00"
+    "utc": "2026-11-28T14:22:55.559024+00:00",
+    "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C09": {
     "notebook": "Tu-sach-C09",
-    "sha256": "505f87f90cd7320eef203354c01d98b86478720df1baa50f59c71a2c46e3d24d",
+    "sha256": "0286919682920a4919db20e9d10a4f0b2686ff3eb9cef949573ba1b61b3f4682",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:29.920558+00:00",
+    "utc": "2026-11-28T14:24:57.264448+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C10": {
     "notebook": "Tu-sach-C10",
-    "sha256": "9c9d450f135ec1dc95938b31a13e5858824dc6aaa369ba1063dc58f248477224",
+    "sha256": "2f1202ef26df118ebc33e03b8cca943b7784782270ef310e06aa1bf8ea9da80d",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:31.854135+00:00",
+    "utc": "2026-11-28T14:24:58.866070+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C11": {
     "notebook": "Tu-sach-C11",
-    "sha256": "301bbeb137553b19165ebc91cdc69c95f2981d6dbe32f94e4669221284c1fc5a",
+    "sha256": "b30d9f05a538bdd8469e475bd5c0c6505a126a7f9d8ac9307da25ba5556a7190",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:33.719417+00:00",
+    "utc": "2026-11-28T14:25:00.468328+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C12": {
     "notebook": "Tu-sach-C12",
-    "sha256": "3745986b4c1201af31c7be788304a68e9b918c33f0dcc767e02b8316cfa67d56",
+    "sha256": "82b2bb1333c388a9b2091f645285183aa2f6589fab06d55166fd9a492590468c",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:12.971219+00:00",
+    "utc": "2026-11-28T14:25:02.511390+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C13": {
     "notebook": "Tu-sach-C13",
-    "sha256": "a024d5fb5641049c0a1359ee1261eb359cbd83bb74dc668f86e351d1f8cffce2",
+    "sha256": "96967a68033b0f87a3c874d6396f98b8dae22788c5651576e052f781d9e670ac",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:15.584099+00:00",
+    "utc": "2026-11-28T14:25:04.505377+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C14": {
     "notebook": "Tu-sach-C14",
-    "sha256": "b24f5b1961e30651b64c907ab1a3632363e9a3857f55e6932303116e578006ae",
+    "sha256": "be2a43bbc9f893f9baa012b2f70ed41d677d41e3d5cd42d374d0227c160c0128",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:17.590642+00:00",
+    "utc": "2026-11-28T14:25:06.499827+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C15": {
     "notebook": "Tu-sach-C15",
-    "sha256": "4aca1fe77490791d0137fac06e097c313d625c126e214dedc67bc7c9d070cb8c",
+    "sha256": "250cc7f50bf5a9f2de40203e956a47f9c5e7f16148b6539904119b1d56dd0810",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:19.420615+00:00",
+    "utc": "2026-11-28T14:25:08.960637+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C16": {
     "notebook": "Tu-sach-C16",
-    "sha256": "7259d3754e0fc8efeafc480c12a546d4e33845688232cd84d994af8c6bcf2db0",
+    "sha256": "3ccb6b388edbd0718b747646c490243e2adc91582cff22e6ca6aefedcca2025f",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:21.238747+00:00",
+    "utc": "2026-11-28T14:25:11.199647+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C17": {
     "notebook": "Tu-sach-C17",
-    "sha256": "1a49bd71dff1b13dde102031b7637a58c26c8ea4ec4d2b6d3b638159dec3895a",
+    "sha256": "638a833022ad1b40dcdc7be772c2f2ca79de791aaccf8f8b0d5f1c1ba5ea6150",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:23.208681+00:00",
+    "utc": "2026-11-28T14:25:13.191607+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C18": {
     "notebook": "Tu-sach-C18",
-    "sha256": "36a7d65b7a3fc51e513d5dc5afc5d824fd55a3c603333f2b3fe5c1c8096e7a27",
+    "sha256": "502470d44e8a479012b956d1503283ec92c1708dc8fe73a4c5acdf17c88cbb9c",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:25.092384+00:00",
+    "utc": "2026-11-28T14:25:15.169338+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C19": {
     "notebook": "Tu-sach-C19",
-    "sha256": "ebd95ac2c1d8bb39d7e49f9d9fcd1907cd6cc30fe9d3493ef45c892e6e58ccb8",
+    "sha256": "89fb1470eedbf61f56fb92165d3270d8cc410de7e04ab49b603cb2ac203bd169",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:30.118430+00:00",
+    "utc": "2026-11-28T14:25:17.165389+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C20": {
     "notebook": "Tu-sach-C20",
-    "sha256": "20d3c34e74b108a30c8c209cf0d9ef08573e307a3423ccda6da4b34a5e0057ce",
+    "sha256": "87775a8f97bbf99a9c9a7aeba8ab646bbf9211480a895e6c69fe3873d6e24d3c",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:32.071300+00:00",
+    "utc": "2026-11-28T14:25:19.132934+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C21": {
     "notebook": "Tu-sach-C21",
-    "sha256": "5047a7e062441006eb9aed76db1042c3a84269cf08512ca2a7a965fecabe2e19",
+    "sha256": "5a6d20bf4df5817474c425c067920ce98cfcae9fbf07afb9c763bf8702dfeb20",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:36.762906+00:00",
+    "utc": "2026-11-28T14:25:43.068264+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C22": {
     "notebook": "Tu-sach-C22",
-    "sha256": "4dd06498d9f51cf3cac9bc8e3f388656514d631684f1a8ddf0db165e9f7a1674",
+    "sha256": "0d28908c8874be7ad0895b8705ac667b65eb17b2aa62204574b22c77a11c9025",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:38.838415+00:00",
+    "utc": "2026-11-28T14:25:23.928033+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C23": {
     "notebook": "Tu-sach-C23",
-    "sha256": "306e1ae4f7982dbc5c2701fa13b3a38c16cda86289473df73a91e84e03edae98",
+    "sha256": "2fe643bac5e66e2efcfe5a3c2362af3da31e0b7a3f4667dc836702620e012caa",
     "cells": 10,
     "plots": [],
-    "utc": "2026-11-28T13:49:41.028530+00:00",
+    "utc": "2026-11-28T14:25:26.094428+00:00",
     "platform": "Google Colab managed CPU"
   },
   "Tu-sach-C24": {
     "notebook": "Tu-sach-C24",
-    "sha256": "146b83d4830991fd117b08599f341006e57d1ef3a1c76403f70d77414ae3280f",
+    "sha256": "a8ff748b42bc3d743aeebe68dab5494f9c75ec9404d5bea6a8fa9c32db63d3f6",
     "cells": 10,
     "plots": [
       {
@@ -201,7 +201,7 @@
         "bytes": 13216
       }
     ],
-    "utc": "2026-11-28T13:49:43.647547+00:00",
+    "utc": "2026-11-28T14:25:28.517516+00:00",
     "platform": "Google Colab managed CPU"
   }
 }

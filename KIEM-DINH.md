@@ -68,3 +68,7 @@ Google Colab đã chạy 393 ô trong 24 notebook Python của đợt bổ sung 
 ## Chương trình 24 chương
 
 240 ô thực hành trong 24 notebook đã chạy trên Google Colab, gồm 40 ô R và 200 ô Python. [Xem biên nhận và SHA-256](colab/kiem-dinh-chuong-trinh-240.json).
+
+## Học thử trước khi mở lời giải
+
+Ba agent tự làm 240 bài theo ba nhóm liên tiếp. Mỗi nhóm lưu lập luận cho 80 bài trước khi mở lời giải, rồi đối chiếu từng bài. Đợt rà soát đã thêm hình và các bước giải thích ở 82 học phần. [Thử đọc bảng trọng số ở TS028](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#chuong-trinh/C03/08) · [Xem cách chấm căn chỉnh ở TS042](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#chuong-trinh/C05/02). Đây là kiểm tra khả năng tự theo bài bằng agent; thời gian học và khả năng nhớ sau 12 tuần cần đánh giá riêng với học viên.
