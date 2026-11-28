@@ -22,3 +22,7 @@ python3 doi_chieu_colab.py ../ket-qua-cua-toi.zip --require-colab
 ```
 
 Lượt mặc định trên CPU chạy đủ các notebook và ghi trạng thái các thư viện R. Để cài môi trường R trên Colab, xem [hướng dẫn của ĐA04](07_Research_Projects/airway/RNAseq-DESeq2.md). [Colab CLI của Google](https://github.com/googlecolab/google-colab-cli)
+
+## Chạy trực tiếp từ liên kết Colab công khai
+
+Ở [phiên bản đã kiểm](https://github.com/Ngkh0i/hoc-tin-sinh-hoc/tree/a02d1900496dbb56cfefe1299a8b2c4d8c2eb15e), Google Colab đã chạy 35 ô từ 5 notebook đồ án. Mỗi notebook tải ZIP công khai, xác minh SHA256, chạy sáu ô thực hành và xuất hình. [Xem dấu vân tay từng notebook, ZIP và hình](colab/kiem-dinh.json)

@@ -1,0 +1,43 @@
+{
+  "repo": "Ngkh0i/hoc-tin-sinh-hoc",
+  "commit": "a02d1900496dbb56cfefe1299a8b2c4d8c2eb15e",
+  "started_utc": "2026-11-28T07:15:11.603748+00:00",
+  "projects": {
+    "DA01": {
+      "url": "https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA01.ipynb",
+      "notebook_sha256": "6aea04159da8c50bf40d8ca716174298b4b9590c6a906ba3c0edbe3bbe23ddc2",
+      "zip_sha256": "d60c2d63fc8e3ee06820866387328df5e79146a470e48ceb0036a276c24d8afb",
+      "figure_sha256": "dc07eff34d1d7a33024627d80b828af4f9954ef9ea156003840ee4f76d8b4430",
+      "code_cells": 7
+    },
+    "DA02": {
+      "url": "https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA02.ipynb",
+      "notebook_sha256": "c71beb779814e6663fa1a5a08bc8862b79d33e0a6eebcdeb8db89a663b9f0abe",
+      "zip_sha256": "79b43f61f28dc600b49ddf5d9a82e18b869bd60c8a52f79b67fb76c7e22a43aa",
+      "figure_sha256": "c424efc62cc1ffa28d1fb40f002060ca6461c7022f9ec23d197eacd7c4e8c115",
+      "code_cells": 7
+    },
+    "DA03": {
+      "url": "https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA03.ipynb",
+      "notebook_sha256": "7794205adec3e061aa4c5da46bdd1beb35d2868cba45d2234332e452ef009ced",
+      "zip_sha256": "753b99554120ad27897bb8a857f503889ea4948ceffd53d644c88ad61f9c5456",
+      "figure_sha256": "db19c67b656799911c2d84239c1973a521a6089efb88c1571674deff869ab82d",
+      "code_cells": 7
+    },
+    "DA04": {
+      "url": "https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA04.ipynb",
+      "notebook_sha256": "34e7952929e326addcdbc1104c09c163b12e6b5f250b2dcf3930c25d5ee70575",
+      "zip_sha256": "64ddac6516832a8a327e255254eb412e815f9f1dfc233a53db64e2d116c3fd92",
+      "figure_sha256": "9913ef800ef0d4f2600eb4dff7d2ec00a3a62c1f1c00ebf057dbb8305023a043",
+      "code_cells": 7
+    },
+    "DA05": {
+      "url": "https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA05.ipynb",
+      "notebook_sha256": "fb617305957c19ec400a3c2a5056545bb876d9b6532d405bc33ecc680b21d13b",
+      "zip_sha256": "e69eb5c2cab3cbb8cc1dd8b804f98e601fbe19f75d8f5a1958e5dacd3adcab92",
+      "figure_sha256": "39b4141bad73d1fd032a8222a360818f3ca648597685bb16953f321638dee8bd",
+      "code_cells": 7
+    }
+  },
+  "finished_utc": "2026-11-28T07:17:09.401653+00:00"
+}
