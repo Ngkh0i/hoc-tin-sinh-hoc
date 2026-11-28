@@ -880,7 +880,7 @@ const loadingLectures=new Map();
 function loadLecture(id){
  if(!loadingLectures.has(id)){
   const job=new Promise((resolve,reject)=>{
-   const tag=document.createElement("script");tag.src="src/chapters/"+id+".js";
+   const tag=document.createElement("script");tag.src="src/chapters/"+id+".js"+(D.chapterVersions?.[id]?"?v="+D.chapterVersions[id]:"");
    tag.onload=()=>{tag.remove();typeof D.lectures[id]==="string"?resolve():reject(new Error(id));};
    tag.onerror=()=>{tag.remove();reject(new Error(id));};
    document.head.append(tag);
