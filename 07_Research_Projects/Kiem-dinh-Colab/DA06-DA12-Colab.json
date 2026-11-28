@@ -1,0 +1,263 @@
+{
+  "platform": "Google Colab CPU",
+  "finished_utc": "2026-11-28T09:24:21.534133+00:00",
+  "projects": {
+    "DA06": {
+      "cells": 5,
+      "zip_sha256": "235fb8abbaf1a82a6ca0ab71a7c3449cbb8818f814b5f81368ebaedee8353603",
+      "notebook_sha256": "acfb903ee40116ec189283501d2a0269fe438f37b9095d81009af5f04008df53",
+      "result": {
+        "median_Q_by_cycle": [
+          40.0,
+          40.0,
+          40.0,
+          40.0,
+          15.0,
+          15.0
+        ],
+        "expected_errors": {
+          "@A": 0.0204,
+          "@B": 0.2004,
+          "@C": 2.0004,
+          "@D": 0.2103,
+          "@E": 0.0402,
+          "@F": 0.0006
+        },
+        "limits": [
+          0.01,
+          0.1,
+          0.25,
+          1.0
+        ],
+        "reads_kept": [
+          1,
+          3,
+          5,
+          5
+        ]
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1232,
+        490
+      ],
+      "figure_sha256": "3409c1af67565a9da001ae2f4f7c53b7db37ba75f6860981938fb7983abb555b",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA07": {
+      "cells": 5,
+      "zip_sha256": "a0e932e2ed21e16508a92e930e353d2527fa02fa81d78bd65b042839d6483059",
+      "notebook_sha256": "79f33eac036afd0e6001900282060aa9c882ff73ad7ec83f62bb9b77285f1d6c",
+      "result": {
+        "start": "AT",
+        "candidate_sequences": [
+          "ATCATGATT",
+          "ATGATCATT"
+        ],
+        "extra_observation": "GATC",
+        "compatible": [
+          "ATGATCATT"
+        ]
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        980,
+        602
+      ],
+      "figure_sha256": "b1c0ba83f6469b1dc15a6d69d009586dd486a062d7d30ad656e30501369a5f3e",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA08": {
+      "cells": 5,
+      "zip_sha256": "26dda08bfb5c188869724374bb53bb257b33314afb9a25f3d2d90b34796ec989",
+      "notebook_sha256": "966747c309dc7b248a9061d34eb3b3589c6c9d89eb63e970e7723e5cd489030e",
+      "result": {
+        "A": {
+          "hits": 3,
+          "pair_bp": 13,
+          "unique_bp": 10,
+          "width_bp": 10
+        },
+        "B": {
+          "hits": 1,
+          "pair_bp": 3,
+          "unique_bp": 3,
+          "width_bp": 8
+        },
+        "C": {
+          "hits": 0,
+          "pair_bp": 0,
+          "unique_bp": 0,
+          "width_bp": 6
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1120,
+        532
+      ],
+      "figure_sha256": "62e135edc1bae4064f08a8446ea6f83d401c3e3c2bee91838fe161340d586442",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA09": {
+      "cells": 5,
+      "zip_sha256": "9ce0fb5dbd793a50cffd6f839f655e329e426a865873bd4d683ac2abd5815684",
+      "notebook_sha256": "fcd0658fb9c967ed16b13ce5a7c7bdfc1117041c6108407f51c5c0c37b49b57c",
+      "result": {
+        "site_votes": {
+          "other": 276,
+          "AB|CD": 24
+        },
+        "boot_300": {
+          "AB|CD": 1000,
+          "AC|BD": 0,
+          "AD|BC": 0,
+          "tie": 0
+        },
+        "boot_60": {
+          "AB|CD": 982,
+          "AC|BD": 0,
+          "AD|BC": 0,
+          "tie": 18
+        },
+        "replicates": 1000,
+        "seed": 2711
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1204,
+        770
+      ],
+      "figure_sha256": "636d80aed24dd3891ceb803d507b197a70b8b70df6d1e90b2a4f129fb105a6c4",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA10": {
+      "cells": 5,
+      "zip_sha256": "5b761827162eab44e8ec5c7a10e94f7d52f3a64cde3f93e0042b9edea04732aa",
+      "notebook_sha256": "fdffe9620eb8d62b4e791dfbf0d059f3453f0c7b82600739dd13e0db3be4568a",
+      "result": {
+        "measured": {
+          "N": 20,
+          "K": 7,
+          "n": 6,
+          "k": 4,
+          "expected": 2.1,
+          "fold": 1.9048,
+          "p_upper": 0.07765738
+        },
+        "catalogue": {
+          "N": 40,
+          "K": 7,
+          "n": 6,
+          "k": 4,
+          "expected": 1.05,
+          "fold": 3.8095,
+          "p_upper": 0.0049969
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1064,
+        518
+      ],
+      "figure_sha256": "6b3e69832c75c2b7639f098db44ac64930001242983e29621f58455ab020b2b9",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA11": {
+      "cells": 5,
+      "zip_sha256": "34d3cfb382e4a5002463ccf5a36ce4d74c161e2489600c191aee958977889e94",
+      "notebook_sha256": "fe03033e925ef7870981e82791369d50df0b9ce1a3a94936d19e3ce3fff6f0c2",
+      "result": {
+        "1": {
+          "sites": [
+            "CpG1",
+            "CpG2",
+            "CpG3"
+          ],
+          "A": {
+            "site_mean": 0.633333,
+            "pooled": 0.833333
+          },
+          "B": {
+            "site_mean": 0.6,
+            "pooled": 0.6
+          }
+        },
+        "10": {
+          "sites": [
+            "CpG1",
+            "CpG2",
+            "CpG3"
+          ],
+          "A": {
+            "site_mean": 0.633333,
+            "pooled": 0.833333
+          },
+          "B": {
+            "site_mean": 0.6,
+            "pooled": 0.6
+          }
+        },
+        "11": {
+          "sites": [],
+          "A": {
+            "site_mean": null,
+            "pooled": null
+          },
+          "B": {
+            "site_mean": null,
+            "pooled": null
+          }
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1008,
+        518
+      ],
+      "figure_sha256": "b7a0cc5de1d1f961fa82c7af118fa072cd80de15cb42e9c84274e20313532e81",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA12": {
+      "cells": 5,
+      "zip_sha256": "7d07b8647ca582a22da06b4b7a7f28916e199e878b30e30e16aa6eed281628a3",
+      "notebook_sha256": "42ef3f817c22f80be22cffbfcacea55c09c3a6b189a9622e9b4eb7be60c540ca",
+      "result": {
+        "ca_atoms": 46,
+        "eligible_pairs": 861,
+        "contacts_by_A": {
+          "6": 23,
+          "8": 67,
+          "10": 180
+        },
+        "longest_sequence_gap_at_8A": {
+          "i": 3,
+          "j": 46,
+          "gap": 43,
+          "distance_A": 6.148
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1204,
+        560
+      ],
+      "figure_sha256": "08016d69c402a380434608c14ab3c0465e78833cfdd900d55f2ecab7a9cfbca9",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    }
+  }
+}

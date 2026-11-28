@@ -1,0 +1,96 @@
+{
+  "utc": "2026-11-28T09:20:11.319783+00:00",
+  "environment": "Google Colab managed CPU via CLI",
+  "notebooks": {
+    "HP01": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP02": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP03": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP04": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP05": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP06": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP07": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP08": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP09": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP10": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP11": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP12": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP13": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP14": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP15": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP16": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP17": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    },
+    "HP18": {
+      "cells": 4,
+      "table": true,
+      "two_cases": true
+    }
+  }
+}

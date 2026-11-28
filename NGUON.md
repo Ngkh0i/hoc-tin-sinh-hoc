@@ -35,3 +35,21 @@ Giáo trình của David A. Hendrix được Oregon State University xuất bả
 - ĐA05 sử dụng các bản ghi tọa độ PDB; dữ liệu lõi trong kho PDB được phát hành theo CC0. Bảng SASA do mã của bài tính và có hướng dẫn cách chia tập theo họ. [RCSB PDB](https://www.rcsb.org/pages/policies) · [Quy trình chuẩn bị](07_Research_Projects/protein-thuc-vat/README.md)
 
 Bảng FASTA dùng trong bài nhập môn có manifest riêng. [Hồ sơ dữ liệu thực hành](04_Practical_Labs/data/manifest.tsv)
+
+## Dữ liệu của bảy đồ án mở rộng
+
+DA09 dùng trình tự lục lạp có accession NCBI RefSeq. DA12 dùng cấu trúc crambin 1CRN của RCSB PDB. DA06, DA07, DA08, DA10 và DA11 dùng dữ liệu mô phỏng ghi rõ trong gói. Từng báo cáo giải thích nguồn, quy ước và giới hạn.
+
+- [DA06 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA06/BAO-CAO.md)
+
+- [DA07 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA07/BAO-CAO.md)
+
+- [DA08 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA08/BAO-CAO.md)
+
+- [DA09 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA09/BAO-CAO.md)
+
+- [DA10 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA10/BAO-CAO.md)
+
+- [DA11 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA11/BAO-CAO.md)
+
+- [DA12 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA12/BAO-CAO.md)

@@ -26,3 +26,15 @@ Lượt mặc định trên CPU chạy đủ các notebook và ghi trạng thái
 ## Chạy trực tiếp từ liên kết Colab công khai
 
 Ở [phiên bản đã kiểm](https://github.com/Ngkh0i/hoc-tin-sinh-hoc/tree/a02d1900496dbb56cfefe1299a8b2c4d8c2eb15e), Google Colab đã chạy 35 ô từ 5 notebook đồ án. Mỗi notebook tải ZIP công khai, xác minh SHA256, chạy sáu ô thực hành và xuất hình. [Xem dấu vân tay từng notebook, ZIP và hình](colab/kiem-dinh.json)
+
+## Notebook ngắn của 18 học phần
+
+Đã chạy 72 ô mã trên Google Colab CPU, kiểm bảng đầu ra và hai tình huống mỗi học phần. [Biên bản HP01–HP18](colab/kiem-dinh-HP01-HP18.json)
+
+## Năm notebook hướng dẫn từng bước
+
+DA01–DA05 có thêm 30 ô mã đã chạy trên Colab, với đầu ra đối chiếu từ ZIP và hình SVG đối chiếu từ web. [Biên bản năm hướng dẫn](colab/kiem-dinh-5-huong-dan.json)
+
+## Bảy đồ án mở rộng
+
+Đã chạy 35 ô mã từ bảy ZIP DA06–DA12 trên Google Colab CPU. Bảng JSON, kích thước hình và dữ liệu RGB đã được đối chiếu với bản trong ZIP. [Kết quả từng đồ án](07_Research_Projects/Kiem-dinh-Colab/DA06-DA12-Colab.json)

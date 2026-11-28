@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-28T09:29:08.309087+00:00",
+  "environment": "Google Colab managed CPU via CLI",
+  "notebooks": {
+    "DA01-tung-buoc": {
+      "cells": 6,
+      "stdout_matches_zip": true,
+      "svg_matches_web": true
+    },
+    "DA02-tung-buoc": {
+      "cells": 6,
+      "stdout_matches_zip": true,
+      "svg_matches_web": true
+    },
+    "DA03-tung-buoc": {
+      "cells": 6,
+      "stdout_matches_zip": true,
+      "svg_matches_web": true
+    },
+    "DA04-tung-buoc": {
+      "cells": 6,
+      "stdout_matches_zip": true,
+      "svg_matches_web": true
+    },
+    "DA05-tung-buoc": {
+      "cells": 6,
+      "stdout_matches_zip": true,
+      "svg_matches_web": true
+    }
+  }
+}

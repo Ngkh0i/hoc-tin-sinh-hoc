@@ -1,6 +1,6 @@
-# Năm đồ án thực hành trên Google Colab
+# Notebook thực hành trên Google Colab
 
-Mở một đồ án và chọn **Runtime → Run all**. Ô đầu tải đúng gói học, kiểm SHA256 rồi mở dữ liệu. Sáu ô thực hành tiếp theo giữ nguyên mã từ notebook trong ZIP.
+Với DA01–DA05 trong bảng đầu, chọn **Runtime → Run all** để tải gói có kiểm SHA256. DA06–DA12 có sẵn bản dữ liệu nhỏ trong notebook. Mỗi học phần cũng có một notebook ngắn để thay đầu vào và đọc kết quả.
 
 | Đồ án | Câu hỏi | Mở và chạy |
 |---|---|---|
@@ -9,3 +9,38 @@ Mở một đồ án và chọn **Runtime → Run all**. Ô đầu tải đúng 
 | DA03 · Kiểm định bảng gọi biến thể | Lọc base chất lượng thấp giúp sửa bao nhiêu lỗi và khiến bao nhiêu vị trí mất kết luận? | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA03.ipynb) |
 | DA04 · Biểu hiện RNA ở bốn cặp mẫu airway | Khi nào số đếm thô, CPM và hiệu ứng ước lượng từ cả thí nghiệm dẫn tới các nhận định khác nhau? | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA04.ipynb) |
 | DA05 · Dự đoán bề mặt protein thực vật | Quy tắc dựa vào amino acid còn chính xác đến đâu trên một họ protein chưa gặp? | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA05.ipynb) |
+
+## Đồ án mở rộng
+
+| Mã | Hướng dẫn | Notebook |
+|---|---|---|
+| DA06 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA06) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA06.ipynb) |
+| DA07 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA07) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA07.ipynb) |
+| DA08 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA08) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA08.ipynb) |
+| DA09 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA09) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA09.ipynb) |
+| DA10 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA10) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA10.ipynb) |
+| DA11 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA11) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA11.ipynb) |
+| DA12 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA12) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA12.ipynb) |
+
+## 18 bài thực hành theo học phần
+
+Mở notebook của bài đang đọc, ghi dự đoán trước khi chạy, rồi đổi một đầu vào để kiểm lại.
+
+- [HP01 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP01.ipynb)
+- [HP02 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP02.ipynb)
+- [HP03 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP03.ipynb)
+- [HP04 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP04.ipynb)
+- [HP05 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP05.ipynb)
+- [HP06 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP06.ipynb)
+- [HP07 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP07.ipynb)
+- [HP08 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP08.ipynb)
+- [HP09 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP09.ipynb)
+- [HP10 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP10.ipynb)
+- [HP11 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP11.ipynb)
+- [HP12 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP12.ipynb)
+- [HP13 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP13.ipynb)
+- [HP14 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP14.ipynb)
+- [HP15 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP15.ipynb)
+- [HP16 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP16.ipynb)
+- [HP17 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP17.ipynb)
+- [HP18 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP18.ipynb)
