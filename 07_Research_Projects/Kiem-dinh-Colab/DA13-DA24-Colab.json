@@ -1,0 +1,473 @@
+{
+  "platform": "Google Colab managed CPU",
+  "verified_utc": "2026-11-28T10:26:28.081559+00:00",
+  "projects": {
+    "DA13": {
+      "cells": 5,
+      "zip_sha256": "149959659efe12bc6a95efe22665458ae6e69931487193f1f204f2a013ac3966",
+      "notebook_sha256": "fbe72a760cb654a7cecec4c53945a36e32f7a49cdcab7cd5c14a15658f16b217",
+      "result": {
+        "training": 4,
+        "alpha": 1,
+        "words": [
+          "ACA",
+          "GCG",
+          "TTA",
+          "ACC"
+        ],
+        "first_A": 0.5,
+        "log2_odds": {
+          "đều": [
+            2.9069,
+            1.3219,
+            -1.415,
+            2.3219
+          ],
+          "giàu GC": [
+            4.8727,
+            -0.7123,
+            2.5507,
+            2.2877
+          ]
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        875,
+        450
+      ],
+      "figure_sha256": "869828a32607a2d7940c3b4ce703de6011fa46194251c03076393b59aea1c80c",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA14": {
+      "cells": 5,
+      "zip_sha256": "ad8be4469ee2baadde623e99b3d0d2628520a51d137e0b216e75bbdc4c461a8a",
+      "notebook_sha256": "7c627d119e7b69c6184750ce81e9e8e734143edea4ecd66eb328eeafca475aa2",
+      "result": {
+        "gap": -2,
+        "query_length": 8,
+        "hits": {
+          "hit1": {
+            "global": {
+              "score": 0,
+              "query_interval": [
+                0,
+                8
+              ],
+              "query_coverage": 1.0,
+              "alignment": [
+                "TTACGTGG",
+                "--ACGT--"
+              ]
+            },
+            "local": {
+              "score": 8,
+              "query_interval": [
+                2,
+                6
+              ],
+              "query_coverage": 0.5,
+              "alignment": [
+                "ACGT",
+                "ACGT"
+              ]
+            }
+          },
+          "hit2": {
+            "global": {
+              "score": 13,
+              "query_interval": [
+                0,
+                8
+              ],
+              "query_coverage": 1.0,
+              "alignment": [
+                "TTACGTGG",
+                "TTACATGG"
+              ]
+            },
+            "local": {
+              "score": 13,
+              "query_interval": [
+                0,
+                8
+              ],
+              "query_coverage": 1.0,
+              "alignment": [
+                "TTACGTGG",
+                "TTACATGG"
+              ]
+            }
+          }
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1050,
+        450
+      ],
+      "figure_sha256": "07b93e725c154876d771528d6aae7ec13869f12fd4d482c2c34fd1cff1635e14",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA15": {
+      "cells": 5,
+      "zip_sha256": "ed0c2527878b5a39b1c415f26db9b29614d0a92e6ef300d1d287a8876a6897b4",
+      "notebook_sha256": "cd5f4547c94682e5436d946a3e14c5655817a4a573d617c94fbfcb8c536ae814",
+      "result": {
+        "length": 300,
+        "merges": [
+          {
+            "left": [
+              "NC_000932.1"
+            ],
+            "right": [
+              "NC_040849.1"
+            ],
+            "p": 0.02,
+            "height": 0.01,
+            "ties": 1
+          },
+          {
+            "left": [
+              "NC_001320.1"
+            ],
+            "right": [
+              "NC_001666.2"
+            ],
+            "p": 0.053333,
+            "height": 0.026667,
+            "ties": 1
+          },
+          {
+            "left": [
+              "NC_000932.1",
+              "NC_040849.1"
+            ],
+            "right": [
+              "NC_001320.1",
+              "NC_001666.2"
+            ],
+            "p": 0.119167,
+            "height": 0.059583,
+            "ties": 1
+          }
+        ],
+        "max_ultrametric_gap": 0.01
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        912,
+        500
+      ],
+      "figure_sha256": "ac421542c3324bb328878c209acdab30ceb5d848f13b0f1dcba37c65d016f862",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA16": {
+      "cells": 5,
+      "zip_sha256": "5fb5d99ff896ab0d1c843a99522fbd279c064e825d53e4e95b5b548812ab5ec0",
+      "notebook_sha256": "39f3ef67bad4bdf92c1f68b481909909f69a9ca26ba1458b49bbf1bfdc419c12",
+      "result": {
+        "log2_ratio": {
+          "N61311": -0.46607,
+          "N052611": -0.3561,
+          "N080611": -0.45428,
+          "N061011": -0.57492
+        },
+        "mean": -0.46284,
+        "interval": [
+          -0.54476,
+          -0.38359
+        ],
+        "resamples": 256
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1125,
+        500
+      ],
+      "figure_sha256": "de6b892cc85d13ca03d166c9ee2c58f396cbe33340d3974428d8e916f2eeadfc",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA17": {
+      "cells": 5,
+      "zip_sha256": "d049520dfa0faf91ea5530296ef43d2a24ea10d30707e8808909d558cde4fec2",
+      "notebook_sha256": "831e8fe9d19ce2261f40d5a811ed34f0b7cdb516419ab509bdc1eaecbd88d72b",
+      "result": {
+        "alpha": 0.05,
+        "passed": {
+          "core": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "full": [
+            "G1"
+          ]
+        },
+        "core_adjusted": {
+          "G6": 0.8,
+          "G5": 0.24,
+          "G4": 0.051,
+          "G3": 0.036,
+          "G2": 0.036,
+          "G1": 0.018
+        },
+        "full_adjusted": {
+          "G10": 0.99,
+          "G9": 0.99,
+          "G8": 0.99,
+          "G7": 0.99,
+          "G6": 0.99,
+          "G5": 0.4,
+          "G4": 0.085,
+          "G3": 0.06,
+          "G2": 0.06,
+          "G1": 0.03
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1075,
+        475
+      ],
+      "figure_sha256": "e9956d0285d7fec328cecc8362dc348d2ca0bf111a204a25fedb85272e50effe",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA18": {
+      "cells": 5,
+      "zip_sha256": "2017f312e69f9e3a9365e5b23ade2be55cf779a721c19be1d54ba66b7bfdb779",
+      "notebook_sha256": "65e0ccf508e09b353234f03f7913bc1ed9fdbf1c143a880ed4c79410e7935b95",
+      "result": {
+        "totals": [
+          200,
+          1010
+        ],
+        "factors": [
+          0.707107,
+          1.414214
+        ],
+        "reference_genes": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5"
+        ],
+        "normalized_fold": {
+          "g1": 1.0,
+          "g2": 1.0,
+          "g3": 1.0,
+          "g4": 1.0,
+          "g5": 4.0
+        },
+        "sum_fold": {
+          "g1": 0.39604,
+          "g2": 0.39604,
+          "g3": 0.39604,
+          "g4": 0.39604,
+          "g5": 1.58416
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1000,
+        475
+      ],
+      "figure_sha256": "dbf3b560dc5454194b4b75261bb16b6f3d382147193b8f37f0d5e4cacd56f2b9",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA19": {
+      "cells": 5,
+      "zip_sha256": "fa2abbfad70d55bd155910404f87e6c7521649b340d6331715dc7ac793b99269",
+      "notebook_sha256": "01204c0dee874f872747a009ad1726743d2d52aac2def4419d9bdd5587677b39",
+      "result": {
+        "parent": 241,
+        "candidates": [
+          "AGI",
+          "AGL",
+          "AIG",
+          "ALG",
+          "GAI",
+          "GAL",
+          "IAG",
+          "LAG"
+        ],
+        "after_merging_IL": [
+          "AGI",
+          "AIG",
+          "GAI",
+          "IAG"
+        ],
+        "incoming_paths": {
+          "0": 1,
+          "57": 1,
+          "71": 1,
+          "113": 2,
+          "128": 2,
+          "184": 4,
+          "241": 8
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1000,
+        475
+      ],
+      "figure_sha256": "bb253a25063d0ce0d3fb8a93195aeceaf97a7a94286424b342a1f813209b8b0d",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA20": {
+      "cells": 5,
+      "zip_sha256": "cfaf9c9b14affa35c24f128e0b6230861398c7372785660c0d0c678a51cbc25a",
+      "notebook_sha256": "e6b38fa1e4cdc2dcbdd30329d43be326e4876abf725c8e5940ce0120d813ba15",
+      "result": {
+        "n": 46,
+        "raw_rmsd": 31.236223,
+        "rigid_fitted": 0.0,
+        "perturbed_fitted": 0.578666,
+        "max_residue": 46,
+        "max_distance": 3.85161,
+        "without_last": 0.0
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1000,
+        462
+      ],
+      "figure_sha256": "10845a2d7b09e43c36beb4a8d36caa4bf82740b4088e429615c0a69a124c0140",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA21": {
+      "cells": 5,
+      "zip_sha256": "18b42e90cea972cd5677556b0e2796e28024f2d4a55add6b4b6520cec8368188",
+      "notebook_sha256": "a7fb71994de004d47d240f648da71a0bb9ec43efe3a97ee7c7fa40b4acdf76e8",
+      "result": {
+        "chosen": 0.5,
+        "validation": {
+          "0.4": 0.875,
+          "0.5": 1.0,
+          "0.6": 0.875,
+          "0.7": 0.75
+        },
+        "held": {
+          "TP": 3,
+          "FP": 2,
+          "FN": 0,
+          "TN": 1,
+          "balanced_accuracy": 0.666667
+        },
+        "brier_held": 0.210783
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1100,
+        462
+      ],
+      "figure_sha256": "169ef037cf35e398e9b5b74733f6f83be066b2afdc2d4c9a1605d06e23bfc454",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA22": {
+      "cells": 5,
+      "zip_sha256": "d1ae66104832efcc2df4aad931496b30134d8f32f2787998b8d3d047ef38d04b",
+      "notebook_sha256": "e9aa82b30a823b523ab2408785ad41e7f2e5a8418614b87693fdf9826dda2c12",
+      "result": {
+        "pooled": 0.909524,
+        "centered": -0.9,
+        "by_group": {
+          "A": -0.8,
+          "B": -1.0
+        },
+        "incorrect_row_join": -0.119048
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        1050,
+        475
+      ],
+      "figure_sha256": "98ad6665070b358bbfded5745b6cc4938c7e1010cccb39fa8dabc49d86585181",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA23": {
+      "cells": 5,
+      "zip_sha256": "559a3016fdcbcfea8d85a449f51c0a8e206f6e544684adfc18871f878d89b0ee",
+      "notebook_sha256": "c57e272f98a616288a9abb628ec104c71f435ed7c9aff7f5e76dfcbca7261d3c",
+      "result": {
+        "plants": 12,
+        "leaves": 24,
+        "means": {
+          "C/0": 12.0,
+          "C/1": 14.0,
+          "T/0": 13.0,
+          "T/1": 19.0
+        },
+        "interaction": 4.0,
+        "omit_plant_range": [
+          3.0,
+          5.0
+        ]
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        962,
+        487
+      ],
+      "figure_sha256": "0e83caa7f9b32b0e55f2e8781e43eb5fab821ba975188865bda53808d3936833",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    },
+    "DA24": {
+      "cells": 5,
+      "zip_sha256": "4c3fee6ccd8dafe1ddb3208662b30817498b2039736129ed90b1777a9507bdce",
+      "notebook_sha256": "5f6634f75ffa1d207c51ea5130b2a08f544eab9f98c0d094c861a8303d45462d",
+      "result": {
+        "weights": {
+          "A": 4.0,
+          "B": 1.0,
+          "C": 4.0
+        },
+        "pooled": 0.222222,
+        "se": 0.333333,
+        "ci": [
+          -0.431111,
+          0.875556
+        ],
+        "q": 11.555556,
+        "leave_one_out": {
+          "A": -0.4,
+          "B": 0.0,
+          "C": 1.2
+        }
+      },
+      "pixels_different": 0,
+      "rgb_mae": 0.0,
+      "size_px": [
+        975,
+        500
+      ],
+      "figure_sha256": "63b8e8cfb219e967e3c75be1cba9947941b56cfa57d5f1a3555693b9c6613673",
+      "matplotlib": "3.10.0",
+      "python": "3.13.18"
+    }
+  }
+}

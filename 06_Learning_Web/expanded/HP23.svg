@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="604.8pt" height="280.8pt" viewBox="0 0 604.8 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Căn chỉnh cục bộ, điểm dừng và độ phủ</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Căn chỉnh cục bộ, điểm dừng và độ phủ</dc:title>
+    <dc:description>Trong hai xâu tám ký tự, bốn cột ACGT khớp liên tiếp tạo điểm 8, độ phủ mỗi xâu là 4/8. Hình do khóa học vẽ từ dữ kiện ví dụ.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.8 
+L 604.8 280.8 
+L 604.8 0 
+L 0 0 
+z
+" style="fill: #fff9f3"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 80.264694 94.60008 
+L 138.856905 94.60008 
+L 138.856905 32.312189 
+L 80.264694 32.312189 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 144.651739 94.60008 
+L 203.24395 94.60008 
+L 203.24395 32.312189 
+L 144.651739 32.312189 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 209.038785 94.60008 
+L 267.630996 94.60008 
+L 267.630996 32.312189 
+L 209.038785 32.312189 
+z
+" clip-path="url(#pa809430a83)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 273.42583 94.60008 
+L 332.018041 94.60008 
+L 332.018041 32.312189 
+L 273.42583 32.312189 
+z
+" clip-path="url(#pa809430a83)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 337.812875 94.60008 
+L 396.405086 94.60008 
+L 396.405086 32.312189 
+L 337.812875 32.312189 
+z
+" clip-path="url(#pa809430a83)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 402.19992 94.60008 
+L 460.792131 94.60008 
+L 460.792131 32.312189 
+L 402.19992 32.312189 
+z
+" clip-path="url(#pa809430a83)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 466.586965 94.60008 
+L 525.179176 94.60008 
+L 525.179176 32.312189 
+L 466.586965 32.312189 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 530.97401 94.60008 
+L 589.566221 94.60008 
+L 589.566221 32.312189 
+L 530.97401 32.312189 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 80.264694 186.19992 
+L 138.856905 186.19992 
+L 138.856905 123.912029 
+L 80.264694 123.912029 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 144.651739 186.19992 
+L 203.24395 186.19992 
+L 203.24395 123.912029 
+L 144.651739 123.912029 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 209.038785 186.19992 
+L 267.630996 186.19992 
+L 267.630996 123.912029 
+L 209.038785 123.912029 
+z
+" clip-path="url(#pa809430a83)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 273.42583 186.19992 
+L 332.018041 186.19992 
+L 332.018041 123.912029 
+L 273.42583 123.912029 
+z
+" clip-path="url(#pa809430a83)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 337.812875 186.19992 
+L 396.405086 186.19992 
+L 396.405086 123.912029 
+L 337.812875 123.912029 
+z
+" clip-path="url(#pa809430a83)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 402.19992 186.19992 
+L 460.792131 186.19992 
+L 460.792131 123.912029 
+L 402.19992 123.912029 
+z
+" clip-path="url(#pa809430a83)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 466.586965 186.19992 
+L 525.179176 186.19992 
+L 525.179176 123.912029 
+L 466.586965 123.912029 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 530.97401 186.19992 
+L 589.566221 186.19992 
+L 589.566221 123.912029 
+L 530.97401 123.912029 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 209.038785 207.267883 
+L 460.792131 207.267883 
+" clip-path="url(#pa809430a83)" style="fill: none; stroke: #23685d; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #382c23; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="109.882735" y="67.043322" transform="rotate(-0 109.882735 67.043322)">T</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #382c23; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="174.26978" y="67.043322" transform="rotate(-0 174.26978 67.043322)">T</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="238.656825" y="67.043322" transform="rotate(-0 238.656825 67.043322)">A</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="303.04387" y="67.043322" transform="rotate(-0 303.04387 67.043322)">C</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="367.430916" y="67.043322" transform="rotate(-0 367.430916 67.043322)">G</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="431.817961" y="67.043322" transform="rotate(-0 431.817961 67.043322)">T</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #382c23; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="496.205006" y="67.043322" transform="rotate(-0 496.205006 67.043322)">A</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #382c23; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="560.592051" y="67.043322" transform="rotate(-0 560.592051 67.043322)">A</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 10px 'DejaVu Sans'; text-anchor: end" x="70.606637" y="66.215509" transform="rotate(-0 70.606637 66.215509)">Query</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #382c23; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="109.882735" y="158.643162" transform="rotate(-0 109.882735 158.643162)">C</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #382c23; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="174.26978" y="158.643162" transform="rotate(-0 174.26978 158.643162)">C</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="238.656825" y="158.643162" transform="rotate(-0 238.656825 158.643162)">A</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="303.04387" y="158.643162" transform="rotate(-0 303.04387 158.643162)">C</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="367.430916" y="158.643162" transform="rotate(-0 367.430916 158.643162)">G</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #ffffff; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="431.817961" y="158.643162" transform="rotate(-0 431.817961 158.643162)">T</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #382c23; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="496.205006" y="158.643162" transform="rotate(-0 496.205006 158.643162)">C</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #382c23; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="560.592051" y="158.643162" transform="rotate(-0 560.592051 158.643162)">C</text>
+   </g>
+   <g id="text_18">
+    <text style="font: 10px 'DejaVu Sans'; text-anchor: end" x="70.606637" y="157.815349" transform="rotate(-0 70.606637 157.815349)">Target</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #23685d; font: 700 10px 'DejaVu Sans'; text-anchor: middle" x="335.237393" y="242.991821" transform="rotate(-0 335.237393 242.991821)">4 cột khớp / 8 ký tự query</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa809430a83">
+   <rect x="3.00024" y="3.00024" width="598.79952" height="274.79952"/>
+  </clipPath>
+ </defs>
+</svg>

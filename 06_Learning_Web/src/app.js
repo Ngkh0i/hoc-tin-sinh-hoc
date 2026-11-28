@@ -1,6 +1,22 @@
 (function makeApp(){
 "use strict";
-const D=window.Data;
+const D=window.Data, expansion=window.courseExpansion;
+D.exams.push(...expansion.exams);
+const expandedById=new Map(expansion.chapters.map(c=>[c.id,c]));
+for(const chapter of expansion.chapters){
+ D.program.push(chapter);D.concepts[chapter.id]=[];
+ D.workshops.push({id:chapter.id,question:chapter.question});
+}
+function loadedChapter(id){return expandedById.has(id)?Boolean(window.courseChapters[id]):typeof D.lectures[id]==="string";}
+for(const [book,rows] of Object.entries(expansion.citations)){
+ for(const row of D.bookChapters[book]){
+  const added=rows[row.chapter]||[];
+  if(added.length){
+   row.cited=[...new Set([...row.cited,...added])].sort();
+   row.units=[...new Set([...row.units,...added])].sort();row.status="Có dẫn trong bài";
+  }
+ }
+}
 const main=document.getElementById("main");
 const screenName={workshop:"Phiếu luyện",calendar:"Lịch học",coverage:'Mục lục đối chiếu',drill:'Bài chuyển chương',terms:"Tra khái niệm",lecture:"Bài giảng chuyên sâu",projects:"Xưởng đồ án",home:"Bàn học",exam:"Tự kiểm tra",course:"Lộ trình",map:"Ngân hàng bài tập",lab:"Phòng thực hành",study:"Sổ học tập",books:"Giáo trình",unit:"Chặng kỹ năng",cases:"Hồ sơ ứng dụng",bridges:"Bài bắc cầu"};
 const LKEY="vn-biohub:workspace:2";
@@ -34,11 +50,7 @@ function md(raw){
 }
 const workshops=new Map(D.workshops.map(work=>[work.id,work]));
 const titles=new Map(D.program.map(course=>[course.id,course.title]));
-const stages=[
- {name:"Nền tảng",range:"HP01–HP05",start:"HP01",goal:"Theo dấu một bản ghi từ câu hỏi sinh học đến một tệp có nguồn và phiên bản."},
- {name:"Trình tự và hệ gene",range:"HP06–HP12",start:"HP06",goal:"Từ cửa sổ k-mer đến căn chỉnh, cây, chất lượng đọc và tọa độ biến thể."},
- {name:"Omics và nghiên cứu",range:"HP13–HP18",start:"HP13",goal:"Đọc dữ liệu theo thiết kế lấy mẫu, đánh giá mô hình và tái lập một kết quả."}
-];
+const stages=expansion.parts.map(p=>({...p,first:p.start,start:"HP"+String(p.start).padStart(2,"0"),range:"HP"+String(p.start).padStart(2,"0")+"–HP"+String(p.end).padStart(2,"0"),name:"Phần "+p.numeral+" · "+p.level+" · "+p.name}));
 function plate(){
  const strand=(seq)=>`<div class="strand" aria-label="${seq}">${Array.from(seq,b=>`<span class="nt-${b}">${b}</span>`).join("")}</div>`;
  return `<figure class="plate"><figcaption><b>HÌNH 01</b><span>DNA · RNA</span></figcaption><h3>Đọc theo chiều nào?</h3><div class="direction">Mạch khuôn DNA &nbsp; 3′ → 5′</div>${strand("TACCGT")}<div class="direction">RNA được tổng hợp &nbsp; 5′ → 3′</div>${strand("AUGGCA")}<div class="plate-foot"><span>Bắt cặp bổ sung</span><a href="#lecture/HP02">Xem HP02 →</a></div></figure>`;
@@ -50,10 +62,10 @@ function desk(){
  const last=state.evidence[previous]&&nextOpen?nextOpen.id:previous,current=titles.get(last);
  const done=D.program.filter(x=>state.evidence[x.id]).length;
  return `<section class="hero"><div class="hero-copy"><p class="eyebrow">Bioinformatics Learning Hub</p><h1>Bàn học <span class="keep">Tin sinh học</span></h1><p>Đi từ một bản ghi DNA đến một kết luận có thể kiểm tra. Mỗi học phần có một phép tính tay, một bài đổi dữ liệu và mã để chạy lại.</p><div class="row">${link("#lecture/"+last,(state.evidence[previous]&&nextOpen?"Học phần kế · ":state.lastCourse?"Học tiếp ":"Bắt đầu ")+last+" →","btn")}${link("#course","Xem lộ trình")}${link("#calendar","Lịch học 12 / 24 tuần")}</div></div>${plate()}</section>
- <div class="strip"><span><b>${D.program.length}</b> học phần</span><span><b>24</b> bài ứng dụng</span><span><a href="#projects">12 đồ án lớn</a></span><span><b>${done}/18</b> học phần đã ghi minh chứng</span></div>
+ <div class="strip"><span><b>${D.program.length}</b> học phần</span><span><b>24</b> bài ứng dụng</span><span><a href="#projects">24 đồ án lớn</a></span><span><b>${done}/${D.program.length}</b> học phần đã ghi minh chứng</span></div>
  <section class="desk-tools"><a href="#drill/${last}/1"><b>Luyện theo bước</b><span>Đối chiếu dự đoán và dữ kiện của ${last} →</span></a><a href="#projects"><b>Xưởng đồ án</b><span>Từ câu hỏi đến báo cáo tái lập →</span></a><a href="#coverage"><b>Tra theo mục lục sách</b><span>Tìm chương và điểm đọc ở từng giáo trình →</span></a></section>
- ${sec("Ba chặng của lộ trình","#course","Xem các học phần")}<div class="cards">${stages.map(s=>`<a class="card" href="#lecture/${s.start}"><b class="tag">${s.range}</b><h3>${esc(s.name)}</h3><p>${esc(s.goal)}</p><span class="more">Vào ${s.start} →</span></a>`).join("")}</div>
- ${sec("Hôm nay học gì?","#study","Mở sổ câu sai")}<div class="grid2"><section class="panel"><span class="tag">${last} · ${workshops.get(last).minutes} phút gợi ý</span><h3>${esc(current)}</h3><p>${esc(workshops.get(last).question)}</p>${link("#lecture/"+last,"Vào bài học","btn")}</section><section class="panel"><span class="tag">Dữ liệu thực · GSE52778</span><h3>Khi số đếm giảm mà CPM tăng</h3><p>Ghép mẫu theo dòng tế bào. Tìm một gene đảo chiều sau khi tính lại theo độ sâu thư viện.</p>${link("#cases/airway","Xem dữ liệu và mã")}</section></div>
+ ${sec("Sáu phần của lộ trình","#course","Xem các học phần")}<div class="cards">${stages.map(s=>`<a class="card" href="#lecture/${s.start}"><b class="tag">${s.range}</b><h3>${esc(s.name)}</h3><p>${esc(s.goal)}</p><span class="more">Vào ${s.start} →</span></a>`).join("")}</div>
+ ${sec("Hôm nay học gì?","#study","Mở sổ câu sai")}<div class="grid2"><section class="panel"><span class="tag">${last} · ${workshops.get(last).minutes?workshops.get(last).minutes+" phút gợi ý":"Chuyên đề thực hành"}</span><h3>${esc(current)}</h3><p>${esc(workshops.get(last).question)}</p>${link("#lecture/"+last,"Vào bài học","btn")}</section><section class="panel"><span class="tag">Dữ liệu thực · GSE52778</span><h3>Khi số đếm giảm mà CPM tăng</h3><p>Ghép mẫu theo dòng tế bào. Tìm một gene đảo chiều sau khi tính lại theo độ sâu thư viện.</p>${link("#cases/airway","Xem dữ liệu và mã")}</section></div>
  ${sec("Tự kiểm tra theo chặng")}<div class="row">${D.exams.map((e,i)=>link("#exam/"+(i+1),e.title)).join("")}</div>`;
 }
 function prerequisites(c){
@@ -108,11 +120,11 @@ function coursePage(id){
  <section class="panel"><p class="eyebrow">Thực hành có mã</p><h2>Chạy và kiểm lại kết quả</h2><p>Ghi dự đoán trước khi chạy. Đổi một đầu vào, giữ lại ô kiểm tra của ví dụ gốc và thêm một phép kiểm cho kết quả mới.</p><details class="lesson-code"><summary>Xem mã Python của ví dụ</summary><pre><code>${esc(w.code)}</code></pre></details><div class="row"><button class="btn" data-notebook="${id}">Tải notebook ${id} ↓</button><button data-python="${id}">Tải mã .py</button>${colabLink("04_Practical_Labs/"+notebooks,"Chạy "+id+" trên Colab ↗")}${id==="HP10"?`<button data-r-script>Tải bài R ↓</button>`:""}</div><p class="legend">Trên Colab, chọn Runtime → Run all để chạy từ đầu. Tệp <code>${notebooks}</code> cũng mở được bằng Jupyter trên máy.</p></section>
  <section class="panel"><h2>Điều kiện đi tiếp</h2><p><b>Sản phẩm cần nộp.</b> ${esc(c.task)}</p><div class="note"><b>Tự đối chiếu</b><p>${esc(c.gate)}</p></div><p><b>Nếu còn vướng.</b> ${esc(c.repair)}</p><p>${esc(w.next)}</p><div class="row">${link("#study/"+id,"Ghi minh chứng","btn")}${id==="HP01"?link("#lab/0","Mở lab FASTA"):id==="HP13"||id==="HP18"||id==="HP15"||id==="HP16"?link((id==="HP15"||id==="HP16")?"#cases/protein":id==="HP13"?"#cases/airway":"#cases","Mở dữ liệu thật"):""}</div></section>
  <details class="sheet"><summary>Bài luyện, nguồn đọc và học phần dùng kết quả này</summary><div><p><b>Bài luyện</b></p><div class="row">${exerciseLinks}${c.units.map(k=>link("#unit/"+k,k,"pill")).join("")}</div><p><b>Nguồn học</b></p><p>${inline(w.reading)}</p><div class="row">${c.sources.map(k=>link("#books/"+k,k,"pill")).join("")}</div><p><b>Học phần dùng kết quả</b></p><div class="row">${later.length?later.map(x=>link("#course/"+x.id,x.id,"pill")).join(""):"Dùng bộ hồ sơ để tái lập dự án tổng hợp."}</div></div></details>
- <div class="next"><div class="row">${link("#course","← Lộ trình")}${idx<17?link("#course/"+D.program[idx+1].id,"Tiếp theo · "+D.program[idx+1].id+" →"):link("#study/HP18","Hoàn tất hồ sơ")}</div></div>`;
+ <div class="next"><div class="row">${link("#course","← Lộ trình")}${idx<D.program.length-1?link("#course/"+D.program[idx+1].id,"Tiếp theo · "+D.program[idx+1].id+" →"):link("#study/HP18","Hoàn tất hồ sơ")}</div></div>`;
 }
 function courseIndex(){
- return page("Lộ trình 18 học phần","Đi theo thứ tự gợi ý hoặc mở một học phần để xem kiến thức đầu vào, bài chuyển giao và tiêu chí đạt.","Chương trình Tin sinh học")+`<div class="tabs">${link("#calendar","Lịch 12 hoặc 24 tuần","btn")}${link("#coverage","Mục lục đối chiếu")}${link("#terms","Tra khái niệm")}${link("#projects","12 đồ án lớn")}${link("#map","24 bài ứng dụng")}${link("#unit","14 chặng kỹ năng")}${link("#bridges","6 bài bắc cầu")}</div><details class="sheet"><summary>Chọn đường đi đến đồ án cuối khóa</summary><div><p><b>Điểm gặp nhau.</b> Cả hai nhánh cần HP10 để nhận ra đơn vị lặp và HP17 để một người khác chạy lại kết quả.</p><p><b>Nhánh RNA-seq.</b> Đi qua HP07–HP08 rồi HP10–HP11. Sau HP13, mang bảng đếm cùng metadata bốn cặp mẫu sang HP17 và HP18. Đầu ra gồm bảng kết quả theo contrast, đồ thị và một giới hạn do thiết kế lấy mẫu.</p><p><b>Nhánh protein.</b> Từ HP05 và HP08 đi đến HP09 và HP15. Kết hợp với thống kê HP10 để làm HP16. Bàn giao phép chia theo họ, dự đoán từng trường hợp và hai lỗi giải thích được ở HP18.</p><div class="row">${link("#course/HP13","HP13 · RNA-seq")}${link("#course/HP16","HP16 · Mô hình protein")}${link("#course/HP18","Rubric HP18")}</div></div></details>`+
- stages.map((s,i)=>`<section>${sec(s.name,"#exam/"+(i+1),"Tự kiểm tra chặng")}<p class="muted">${s.goal}</p>${D.program.slice([0,5,12][i],[5,12,18][i]).map(c=>`<a class="course-row" href="#lecture/${c.id}"><span class="tag">${c.id}</span><strong>${esc(c.title)}</strong><small>${state.evidence[c.id]?"Đã có minh chứng":workshops.get(c.id).minutes+" phút"} →</small></a>`).join("")}</section>`).join("");
+ return page("Lộ trình 45 học phần","Đi theo thứ tự gợi ý hoặc mở một học phần để xem kiến thức đầu vào, bài chuyển giao và tiêu chí đạt.","Chương trình Tin sinh học")+`<div class="tabs">${link("#calendar","Lịch 12 hoặc 24 tuần","btn")}${link("#coverage","Mục lục đối chiếu")}${link("#terms","Tra khái niệm")}${link("#projects","24 đồ án lớn")}${link("#map","24 bài ứng dụng")}${link("#unit","14 chặng kỹ năng")}${link("#bridges","6 bài bắc cầu")}</div><details class="sheet"><summary>Chọn nhánh cho báo cáo tổng hợp HP18</summary><div><p><b>Điểm gặp nhau.</b> Cả hai nhánh cần HP10 để nhận ra đơn vị lặp và HP17 để một người khác chạy lại kết quả.</p><p><b>Nhánh RNA-seq.</b> Đi qua HP07–HP08 rồi HP10–HP11. Sau HP13, mang bảng đếm cùng metadata bốn cặp mẫu sang HP17 và HP18. Đầu ra gồm bảng kết quả theo contrast, đồ thị và một giới hạn do thiết kế lấy mẫu.</p><p><b>Nhánh protein.</b> Từ HP05 và HP08 đi đến HP09 và HP15. Kết hợp với thống kê HP10 để làm HP16. Bàn giao phép chia theo họ, dự đoán từng trường hợp và hai lỗi giải thích được ở HP18.</p><div class="row">${link("#course/HP13","HP13 · RNA-seq")}${link("#course/HP16","HP16 · Mô hình protein")}${link("#course/HP18","Rubric HP18")}</div></div></details>`+
+ stages.map((s,i)=>`<section>${sec(s.name,"#exam/"+(i+1),"Tự kiểm tra phần "+s.numeral)}<p class="muted">${s.goal}</p>${D.program.slice(s.first-1,s.end).map(c=>`<a class="course-row" href="#lecture/${c.id}"><span class="tag">${c.id}</span><strong>${esc(c.title)}</strong><small>${state.evidence[c.id]?"Đã có minh chứng":workshops.get(c.id).minutes?workshops.get(c.id).minutes+" phút":"Mở chuyên đề"} →</small></a>`).join("")}</section>`).join("");
 }
  function fileMarkdown(source,files,set){
   return md(source||"").replace(/\[([^\]\n]+)\]\(([\w. /-]+\.(?:md|py|R|csv|tsv|json))\)/gi,(full,label,path)=>{
@@ -142,6 +154,8 @@ function courseIndex(){
   <section class="card"><span class="tag">PDB · HP15–HP16</span><h3>Bề mặt protein thực vật</h3><p>Theo nguyên tử và residue trong các cấu trúc thực nghiệm. Đánh giá dự đoán trên họ giữ riêng.</p>${link("#cases/protein","Vào hồ sơ protein")}</section></div>`;
  }
 function reviewTarget(key){
+ const numeric=/^numeric-(HP\d{2})$/.exec(key);
+ if(numeric&&expandedById.has(numeric[1]))return {label:numeric[1]+" · Phép tính chuyển bài",url:"#lecture/"+numeric[1]+"/chapter-checkpoint"};
  const recall=/^recall-(HP\d{2})-(\d+)$/.exec(key);
  if(recall)return {label:recall[1]+" · "+(recallItems(recall[1])[Number(recall[2])]?.q||"Ôn lại dữ kiện"),url:"#lecture/"+recall[1]+"/"+key};
  const drill=/^drill-(HP\d{2})-([123])$/.exec(key);
@@ -154,9 +168,9 @@ function reviewTarget(key){
  return {label:key,url:"#course"};
 }
 function examPage(arg){
- const slot=Number(arg);const idx=[1,2,3].includes(slot)?slot:1;
+ const slot=Number(arg);const idx=Number.isInteger(slot)&&slot>=1&&slot<=D.exams.length?slot:1;
  const e=D.exams[idx-1];
- return page(e.title,e.instruction,"Tự kiểm tra · chặng "+idx+"/3")+`<div class="tabs">${D.exams.map((v,i)=>link("#exam/"+(i+1),v.title,i+1===idx?"pill active":"pill")).join("")}</div><form id="exam-form" data-exam="${idx}">${e.questions.map((q,j)=>`<section class="panel"><fieldset class="quizbox"><legend>${j+1}. ${esc(q.prompt)}</legend><div class="answer-choices">${q.options.map((s,k)=>`<label><input type="radio" name="${q.key}" value="${k}" required>${esc(s)}</label>`).join("")}</div><p class="exam-result" data-result="${q.key}"></p></fieldset></section>`).join("")}<button class="btn">Chấm đề</button> <span role="status" id="exam-score"></span></form>`;
+ return page(e.title,e.instruction,"Tự kiểm tra · phần "+idx+"/"+D.exams.length)+`<div class="tabs">${D.exams.map((v,i)=>link("#exam/"+(i+1),v.title,i+1===idx?"pill active":"pill")).join("")}</div><form id="exam-form" data-exam="${idx}">${e.questions.map((q,j)=>`<section class="panel"><fieldset class="quizbox"><legend>${j+1}. ${esc(q.prompt)}</legend><div class="answer-choices">${q.options.map((s,k)=>`<label><input type="radio" name="${q.key}" value="${k}" required>${esc(s)}</label>`).join("")}</div><p class="exam-result" data-result="${q.key}"></p></fieldset></section>`).join("")}<button class="btn">Chấm đề</button> <span role="status" id="exam-score"></span></form>`;
 }
 function attachStudio(){
  const airwayDownload=main.querySelector("[data-airway-notebook]");if(airwayDownload)airwayDownload.onclick=()=>download("airway-4-cap-mau.ipynb",JSON.stringify(D.airwayNotebook,null,1),"application/x-ipynb+json");
@@ -264,6 +278,7 @@ function conceptCard(id){
 }
 function lecturePage(arg){
  const id=titles.has(arg)?arg:"HP01";
+ if(expandedById.has(id))return expandedLecture(window.courseChapters[id]);
  const parts=splitChapter(D.lectures[id]),ctx={id,pythonIndex:0};
  const project=allProjects().filter(p=>p.units.includes(id));
  const f=D.illustrations[id],bookTag="(book:"+f.book+":"+f.page+")";
@@ -272,17 +287,17 @@ function lecturePage(arg){
  const toc=parts.slice(1).map((part,i)=>`<button type="button" data-section="reading-${i+1}">${esc(part.title)}</button>`).join("");
  return lectureHeading(id)+
  `<div class="lesson-actions"><button class="btn" data-section="lab-companion">Thực hành có hướng dẫn</button>${link("#workshop/"+id,"Phiếu luyện và chấm bài")}${link("#calendar","Lịch học")}<details class="how-to"><summary>Cách học bài này</summary><div><ol><li>Đọc hình dẫn nhập, rồi chọn một mục bên trái. Tra thuật ngữ và mở chương nền ở lề bài.</li><li>Dự đoán bằng tay trước khi mở ô mã. Chạy ô đó trên Colab, đổi một đầu vào và giải thích kết quả mới.</li><li>Ôn lại dữ kiện, hoàn thành bài chuyển chương và lưu một minh chứng. Quay lại câu còn vướng vào ngày hôm sau.</li></ol></div></details></div>
- <div class="reader-grid lecture-layout"><aside class="reader-rail"><h2>Mục lục</h2>${chapterChooser(id)}<nav aria-label="Mục lục học phần"><button data-section="bridge-lesson">Kiến thức nền và hình dẫn nhập</button><button data-section="sources-guide">Dữ liệu và công cụ</button>${toc}<button data-section="lab-companion">Thực hành cùng code</button><button data-section="recall-deck">Ôn lại dữ kiện</button><button data-section="chapter-checkpoint">Tự kiểm cuối bài</button></nav></aside>${referenceRail(id)}<div class="reader-body">${bridgeLesson(id)}${sourceGuide(id)}<div class="reading-intro">${richBody(parts[0].body,ctx)}</div>
+ <div class="reader-grid lecture-layout"><aside class="reader-rail"><h2>Mục lục</h2>${chapterChooser(id)}<nav aria-label="Mục lục học phần"><button data-section="bridge-lesson">Kiến thức nền và hình dẫn nhập</button><button data-section="sources-guide">Dữ liệu và công cụ</button>${toc}<button data-section="lab-companion">Thực hành cùng code</button><button data-section="recall-deck">Ôn lại dữ kiện</button><button data-section="chapter-checkpoint">Tự kiểm cuối bài</button></nav></aside>${referenceRail(id)}<div class="reader-body">${bridgeLesson(id)}${learnerBridge(id)}${sourceGuide(id)}<div class="reading-intro">${richBody(parts[0].body,ctx)}</div>
  <details class="sheet"><summary>Tra từ khóa ngay trong bài</summary><div class="toc" id="terms-list"></div><div>${link("#terms","Tra thuật ngữ của toàn khóa")}</div></details>
  ${parts.slice(1).map((part,i)=>{const n=i+1,html=richBody(part.body,ctx),figure=figPos===n?bookFigure(id):"";
  return /^(Lời giải|Đáp án|Gợi ý giải)/i.test(part.title)?`<details class="sheet" id="reading-${n}"><summary>${esc(part.title)} · mở sau khi tự làm</summary><div>${html}</div></details>`:`<section id="reading-${n}" class="reading-section"><h2>${esc(part.title)}</h2>${html}${figure}</section>`;}).join("")}
  ${conceptCard(id)}${additionalFigure(id)}${lessonSources(id)}${labCompanion(id)}${recallDeck(id)}<div id="chapter-checkpoint">${chapterDoor(id)}</div><div class="panel"><h2>Dùng kết quả ở đồ án lớn</h2><div class="row">${project.map(p=>link("#projects/"+p.id,p.id+" · "+p.title)).join("")}</div></div>
- <div class="next"><div class="row">${link("#workshop/"+id,"Làm bài và chấm kết quả","btn")}${next?link("#lecture/"+next.id,"Đọc tiếp "+next.id+" →"):link("#projects","Xem 12 đồ án lớn")}</div></div>
+ <div class="next"><div class="row">${link("#workshop/"+id,"Làm bài và chấm kết quả","btn")}${next?link("#lecture/"+next.id,"Đọc tiếp "+next.id+" →"):link("#projects","Xem 24 đồ án lớn")}</div></div>
  </div></div>`;
 }
 function projectsPage(id){
  const project=D.majorProjects.find(p=>p.id===id);
- const extension=(window.studyProjects||[]).find(p=>p.id===id);
+ const extension=allProjects().find(p=>p.id===id);
  return project?projectReader(project):extension?extensionProjectPage(extension):projectShelf();
 }
 function attachLecture(){
@@ -372,7 +387,7 @@ function drillPage(arg){
  return page(titles.get(id),"Đọc dữ kiện, ghi dự đoán rồi chấm từng bước. Câu cần ôn sẽ trở lại trong Sổ học tập.",id+" · Bài chuyển chương")+
  `<div class="row">${link("#lecture/"+id,"← Bài giảng")}${link("#study/"+id,"Sổ học tập")}</div><div class="reader-grid drill-grid"><aside class="reader-rail"><h2>Ba bước tự kiểm</h2><nav aria-label="Các bước bài tập">${packet.steps.map((s,n)=>`<a href="#drill/${id}/${n+1}" ${n===i?'aria-current="step"':""}><span>${n+1}</span>${esc(s.title)}${answers[n]===s.correct?' <b aria-label="đã đúng">✓</b>':""}</a>`).join("")}</nav><p class="muted">${correctCount}/${packet.steps.length} bước đúng ở lần chấm gần nhất.</p></aside>
  <section class="drill-main paper-card"><p class="eyebrow">Bước ${i+1} / ${packet.steps.length}</p><h2>${esc(step.title)}</h2>${datum}<form id="chapter-drill"><fieldset class="quizbox"><legend>${esc(step.question)}</legend><div class="answer-choices">${step.options.map((option,n)=>`<label><input type="radio" name="choice" value="${n}" ${last===n?"checked":""} required> ${esc(option)}</label>`).join("")}</div></fieldset><button class="btn">Chấm bước này</button></form>
- <details class="sheet"><summary>Gợi ý khi còn vướng</summary><div><p>${esc(step.hint)}</p></div></details><div id="drill-response" role="status" aria-live="polite"></div>
+ ${learnerBridge(id)}<details class="sheet"><summary>Gợi ý khi còn vướng</summary><div><p>${esc(step.hint)}</p></div></details><div id="drill-response" role="status" aria-live="polite"></div>
  <dialog id="drill-datum"><h3>Dữ kiện · ${esc(step.title)}</h3><p>${esc(step.datum)}</p><button id="back-to-work">Trở lại lời giải</button></dialog>
  <div class="row page-turn">${i>0?link("#drill/"+id+"/"+i,"← Bước trước"):""}${i+1<packet.steps.length?link("#drill/"+id+"/"+(i+2),"Bước kế →"):link("#study/"+id,"Ghi minh chứng chuyển chương →")}</div>
  <p class="muted">Minh chứng cần lưu · ${esc(packet.handoff)}</p></section></div>`;
@@ -403,7 +418,7 @@ function catalogPage(code){
  return page("Mục lục đối chiếu","Chọn một cuốn sách để thấy chương nào đã có dẫn trang trong bài giảng, chương nào dùng để đọc thêm.","Thư viện giáo trình")+
  `<div class="row">${link("#books","Thông tin ấn bản")}${link("#terms","Tra thuật ngữ")}</div><div class="reader-grid"><aside class="reader-rail"><h2>Chọn giáo trình</h2><nav aria-label="Giáo trình đối chiếu">${keys.map(k=>{const names={BA1:"Thuật toán · tập I",BA2:"Thuật toán · tập II",PFG:"Genomics chức năng",BDS:"Kỹ năng dữ liệu",CGR:"Genomics với R",GE:"Nghiên cứu CRISPR",PLANT:"CRISPR ở thực vật",APPLIED:"Tin sinh ứng dụng",MSMB:"Thống kê sinh học"};return `<a href="#coverage/${k}" ${k===chosen?'aria-current="page"':""}>${esc(names[k])}</a>`}).join("")}</nav></aside>
  <section class="catalog paper-card"><p class="eyebrow">${chosen}</p><h2>${esc(book.title)}</h2><p>${esc(book.authors)} · ${esc(book.edition)}</p><label for="catalog-mode">Phạm vi</label> <select id="catalog-mode"><option>Tất cả</option><option>Có dẫn trong bài</option><option>Đọc mở rộng</option><option>Ngoài trục</option></select><p class="muted" id="catalog-count" role="status"></p>
- ${bookLens(chosen)}${D.bookChapters[chosen].map(ch=>`<section class="catalog-row" data-status="${esc(ch.status)}"><div class="chapter-loc">${esc(chosen==="MSMB"&&ch.chapter===0?"Mở đầu":"Ch. "+ch.chapter)}${ch.page&&ch.units.length?`<a href="${esc(D.shelf[chosen])}" target="_blank" rel="noopener">Ấn bản · tr. ${ch.page} ↗</a>`:ch.url?`<a href="${esc(ch.url)}" target="_blank" rel="noopener">Bản tác giả ↗</a>`:""}</div><div><h3>${esc(ch.title)}</h3><p>${esc(ch.question)}</p><p class="muted">${esc(ch.status)}${ch.cited.length?" · "+ch.cited.join(", "):""}</p><div class="row">${ch.units.map(id=>link("#lecture/"+id,id,"pill")).join("")}</div></div></section>`).join("")}</section></div>`;
+ ${bookLens(chosen)}${expandedBookIndex(chosen)}${D.bookChapters[chosen].map(ch=>`<section class="catalog-row" data-status="${esc(ch.status)}"><div class="chapter-loc">${esc(chosen==="MSMB"&&ch.chapter===0?"Mở đầu":"Ch. "+ch.chapter)}${ch.page&&ch.units.length?`<a href="${esc(D.shelf[chosen])}" target="_blank" rel="noopener">Ấn bản · tr. ${ch.page} ↗</a>`:ch.url?`<a href="${esc(ch.url)}" target="_blank" rel="noopener">Bản tác giả ↗</a>`:""}</div><div><h3>${esc(ch.title)}</h3><p>${esc(ch.question)}</p><p class="muted">${esc(ch.status)}${ch.cited.length?" · "+ch.cited.join(", "):""}</p><div class="row">${ch.units.map(id=>link("#lecture/"+id,id,"pill")).join("")}</div></div></section>`).join("")}</section></div>`;
 }
 function attachCatalog(){
  const sel=document.getElementById("catalog-mode");if(!sel)return;
@@ -411,7 +426,7 @@ function attachCatalog(){
  sel.onchange=filter;filter();
 }
 function projectShelf(){
- return page("Xưởng đồ án","Chọn một câu hỏi nghiên cứu. Mỗi đồ án dẫn từ dữ kiện và giả thuyết đến phép tính, hình kết quả và bản thảo báo cáo.","12 đồ án nghiên cứu")+
+ return page("Xưởng đồ án","Chọn một câu hỏi nghiên cứu. Mỗi đồ án dẫn từ dữ kiện và giả thuyết đến phép tính, hình kết quả và bản thảo báo cáo.","24 đồ án nghiên cứu")+
  `<div class="shelf-search"><label>Tìm theo câu hỏi hoặc mã đồ án<input type="search" id="project-query" placeholder="Ví dụ: FASTQ, rbcL, DA09"></label><label>Kiến thức liên quan<select id="project-hp"><option value="">Tất cả học phần</option>${D.program.map(c=>`<option value="${c.id}">${c.id} · ${esc(c.title)}</option>`).join("")}</select></label><span id="project-count" role="status"></span></div><div class="project-shelf">${allProjects().map(p=>`<a class="project-tile" data-project-card="${p.id}" href="#projects/${p.id}"><figure><img src="${esc(p.figure)}" alt="${esc(p.title)}" loading="lazy"></figure><div><p class="eyebrow">${p.id}</p><h2>${esc(p.title)}</h2><p>${esc(p.question)}</p><span class="project-read">Đọc đề và xem dữ liệu →</span></div></a>`).join("")}</div>`;
 }
 function projectReader(p){
@@ -421,7 +436,7 @@ function projectReader(p){
  return page(p.title,p.question,p.id+" · Đồ án nghiên cứu")+
  `<div class="row">${link("#projects","← Xưởng đồ án")}${colabLink("colab/"+p.id+".ipynb","Chạy "+p.id+" trên Colab ↗")}<a class="btn" href="${esc(p.zip)}" download>Tải dữ liệu và mã (.zip) ↓</a>${nb?`<a class="secondary" href="${path+encodeURIComponent(nb)}" download>Tải notebook ↓</a>`:""}</div>
  <div class="project-cover"><div><p class="eyebrow">Sản phẩm bàn giao</p><h2>${esc(p.product)}</h2><div class="row">${p.units.map(id=>link("#lecture/"+id,id,"pill")).join("")}</div></div><img src="${path}quy-trinh.png" alt="Sơ đồ phương pháp của ${esc(p.title)}"></div>
- <div class="reader-grid"><aside class="reader-rail"><h2>Trong đồ án</h2><nav aria-label="Các phần đồ án">${parts.slice(1).map((s,i)=>`<button type="button" data-section="project-part-${i}">${esc(s.title)}</button>`).join("")}<button data-section="guided-project">Thực hiện từng công đoạn</button><button data-section="project-experiment">Đổi điều kiện và kiểm lại</button><button data-section="project-files">Tệp và notebook</button></nav></aside><article class="reader-body">${guidedProject(p.id)}<div class="reading-intro">${richBody(parts[0].body,p)}</div>${parts.slice(1).map((s,i)=>`<section class="reading-section" id="project-part-${i}"><h2>${esc(s.title)}</h2>${richBody(s.body,p)}</section>`).join("")}${sensitivityPanel(p)}<section class="panel" id="project-files"><h2>Tệp và notebook</h2><p>Tải và giải nén cả gói khi chạy trên máy. Nút chạy trên Colab mở đúng notebook. Chọn Runtime → Run all để tải dữ liệu và kiểm mã SHA256 của gói.</p><div class="row">${files.map(n=>`<a class="pill" href="${path+encodeURIComponent(n)}" download>${esc(n)} ↓</a>`).join("")}</div></section></article></div>`;
+ <div class="reader-grid"><aside class="reader-rail"><h2>Trong đồ án</h2><nav aria-label="Các phần đồ án">${parts.slice(1).map((s,i)=>`<button type="button" data-section="project-part-${i}">${esc(s.title)}</button>`).join("")}<button data-section="guided-project">Thực hiện từng công đoạn</button><button data-section="project-experiment">Đổi điều kiện và kiểm lại</button><button data-section="project-files">Tệp và notebook</button></nav></aside><article class="reader-body">${learnerBridge(p.id)}${guidedProject(p.id)}<div class="reading-intro">${richBody(parts[0].body,p)}</div>${parts.slice(1).map((s,i)=>`<section class="reading-section" id="project-part-${i}"><h2>${esc(s.title)}</h2>${richBody(s.body,p)}</section>`).join("")}${sensitivityPanel(p)}<section class="panel" id="project-files"><h2>Tệp và notebook</h2><p>Tải và giải nén cả gói khi chạy trên máy. Nút chạy trên Colab mở đúng notebook. Chọn Runtime → Run all để tải dữ liệu và kiểm mã SHA256 của gói.</p><div class="row">${files.map(n=>`<a class="pill" href="${path+encodeURIComponent(n)}" download>${esc(n)} ↓</a>`).join("")}</div></section></article></div>`;
 }
 
 let sectionWatcher=null;
@@ -661,18 +676,20 @@ function attachFigureReader() {
 
 const notebookRoot="../";
 function allProjects(){
- return [...D.majorProjects,...(window.studyProjects||[])];
+ return [...D.majorProjects,...(window.studyProjects||[]),...expansion.projects];
 }
 function lectureHeading(id){
  const n=Number(id.slice(2));
- return `<header class="lesson-heading"><div><div class="breadcrumbs"><a href="#course">Lộ trình</a><span aria-hidden="true">/</span>${esc(stages[n<=5?0:n<=12?1:2].name)}</div>
- <p class="eyebrow">${id} · Bài giảng chuyên sâu</p><h1>${esc(titles.get(id))}</h1><p class="opening-question">${esc(workshops.get(id).question)}</p></div><div class="lesson-sequence"><span>Học phần</span><b>${id.slice(2)}<small> / 18</small></b></div></header>`;
+ return `<header class="lesson-heading"><div><div class="breadcrumbs"><a href="#course">Lộ trình</a><span aria-hidden="true">/</span>${esc(stages.find(s=>s.first<=n&&n<=s.end).name)}</div>
+ <p class="eyebrow">${id} · Bài giảng chuyên sâu</p><h1>${esc(titles.get(id))}</h1><p class="opening-question">${esc(workshops.get(id).question)}</p></div><div class="lesson-sequence"><span>Học phần</span><b>${id.slice(2)}<small> / ${D.program.length}</small></b></div></header>`;
 }
 function chapterChooser(id){
  return `<label class="chapter-select">Chuyển học phần<select data-switch-hp>${D.program.map(x=>`<option value="${x.id}" ${x.id===id?"selected":""}>${x.id} · ${esc(x.title)}</option>`).join("")}</select></label>`;
 }
 function hpPills(ids){return (ids||[]).map(k=>link("#lecture/"+k,k+" · "+titles.get(k),"prereq-link")).join("");}
-function sourceChapter(id){return window.studySources?.chapters?.[id];}
+function sourceChapter(id){
+ const c=expandedById.get(id);return c?{terms:c.concepts,recall:c.recall.map(x=>({question:x.q,answer:x.a})),diagram:{image:"expanded/"+id+".svg",alt:c.figure.alt||c.figure.caption}}:window.studySources?.chapters?.[id];
+}
 function chapterNoteIndex(){
  const notes=Object.entries(state.chapterNotes||{}).filter(([k,v])=>titles.has(k)&&v.trim()).sort(([a],[b])=>a.localeCompare(b));
  if(!notes.length)return "";
@@ -720,6 +737,10 @@ function bookLens(id){
  return `<section class="source-guide book-lens"><h3>Đọc sách này để làm gì?</h3><p>${esc(b.focus)}</p><p><b>Điểm đọc.</b> ${esc(b.locator)}</p><p>${esc(b.question)}</p><p>${esc(b.application)}</p><details><summary>Đọc hình và tự phản biện</summary><div><p>${esc(b.figurePrompt)}</p><details><summary>Đối chiếu cách đọc</summary><p>${esc(b.figureAnswer)}</p></details><p><b>Giới hạn.</b> ${esc(b.limitation)}</p><p><b>Đổi dữ liệu.</b> ${esc(b.transfer)}</p></div></details></section>`;
 }
 function codeCellLink(id,index){
+ if(expandedById.has(id)){
+  const cell=window.courseChapters[id]?.codeAnchors?.[index];
+  return '<div class="code-action">'+colabLink("colab/"+id+".ipynb",cell?"Mở Colab tại ô đầu của ví dụ ↗":"Mở notebook và lời giải thích trên Colab ↗",cell)+'</div>';
+ }
  const cell=D.notebooks[id].codeCells?.[index];
  return '<div class="code-action">'+colabLink("04_Practical_Labs/"+D.notebooks[id].name,"Mở ô mã này và phần giải thích trên Colab ↗",cell)+'</div>';
 }
@@ -755,15 +776,24 @@ function extensionProjectPage(p){
  const sections=[
  ["Câu hỏi và giả thuyết",`<p>${esc(p.abstract)}</p><blockquote>${esc(p.hypothesis)}</blockquote>`],
  ["Kiến thức nền",`<dl>${p.background.map(b=>`<dt><strong>${esc(b.term)}</strong></dt><dd>${esc(b.text)} ${link("#lecture/"+b.hp,b.hp,"")}</dd>`).join("")}</dl>`],
- ["Dữ liệu và nguồn",`<h3>${esc(p.source.name)}</h3><p>${esc(p.source.description)}</p>${externalLink(p.source.url,"Tra nguồn và phương pháp")}`],
+ ["Dữ liệu và nguồn",`<h3>${esc(p.source.name)}</h3><p>${esc(p.source.description)}</p>${externalLink(p.source.url,"Tra nguồn và phương pháp")}${(p.source.extra||[]).map(s=>externalLink(s[1],s[0])).join(" ")}`],
  ["Phương pháp",projectImage(p.workflow,"Quy trình của "+p.title,"Lần theo dữ liệu đầu vào, phép biến đổi và bước kiểm tra trước khi đọc kết quả.")+p.steps.map((s,i)=>`<details ${i===0?"open":""}><summary>${i+1}. ${esc(s.title)}</summary><div><p>${esc(s.action)}</p><p><b>Kiểm lại.</b> ${esc(s.check)}</p></div></details>`).join("")],
- ["Đổi điều kiện",`<p>Dự đoán trước khi đổi tham số, sau đó đối chiếu tử số và mẫu số của kết quả.</p>${link(p.lab||"study-projects/thu-nghiem.html#"+p.id,"Mở mô phỏng "+p.id+" →","btn")}`],
+ ["Đổi điều kiện",`<p>${esc(Number(p.id.slice(2))>=13?p.challenge+" Chạy từ đầu notebook ở lần đầu. Khi đã đổi tham số, chạy lại từ ô đó xuống cuối.":"Dự đoán trước khi đổi tham số, sau đó đối chiếu tử số và mẫu số của kết quả.")}</p>${Number(p.id.slice(2))>=13?colabLink(p.notebook,"Đến ô thay tham số trên Colab ↗",p.id.toLowerCase()+(["DA16","DA22"].includes(p.id)?"-12":"-06")):link(p.lab||"study-projects/thu-nghiem.html#"+p.id,"Mở mô phỏng "+p.id+" →","btn")}`],
  ["Kết quả và cách đọc hình",projectImage(p.figure,"Kết quả tính được của "+p.title,p.results)+`<p>${esc(p.limitation)}</p>`],
  ["Phản biện và tiêu chí chấm",`<p>${esc(p.challenge)}</p><div class="scroll"><table><thead><tr><th>Tiêu chí</th><th>Điểm</th></tr></thead><tbody>${p.rubric.map(r=>`<tr><td>${esc(r.criterion)}</td><td>${esc(r.points)}</td></tr>`).join("")}</tbody></table></div><p><a href="${esc(p.report)}" download>Tải đề và hướng dẫn viết báo cáo ↓</a></p>`]
  ];
- return page(p.title,p.question,p.id+" · Đồ án nghiên cứu")+`<div class="row">${link("#projects","← Xưởng đồ án")}${colabLink(p.notebook,"Mở code và giải thích trên Colab ↗")}<a href="${esc(p.zip)}" class="btn" download>Tải gói dữ liệu và mã ↓</a><a href="${notebookRoot}${esc(p.notebook)}" download>Tải notebook ↓</a></div><div class="reader-grid"><aside class="reader-rail"><h2>Trong đồ án</h2><nav aria-label="Mục lục đồ án">${sections.map(([t],i)=>`<button data-section="project-ext-${i}">${esc(t)}</button>`).join("")}</nav></aside><article class="reader-body guided-project">${sections.map(([t,v],i)=>`<section id="project-ext-${i}" class="reading-section"><h2>${esc(t)}</h2>${v}</section>`).join("")}</article></div>`;
+ return page(p.title,p.question,p.id+" · Đồ án nghiên cứu")+`<div class="row">${link("#projects","← Xưởng đồ án")}${colabLink(p.notebook,"Mở code và giải thích trên Colab ↗")}<a href="${esc(p.zip)}" class="btn" download>Tải gói dữ liệu và mã ↓</a><a href="${notebookRoot}${esc(p.notebook)}" download>Tải notebook ↓</a></div><div class="reader-grid"><aside class="reader-rail"><h2>Trong đồ án</h2><nav aria-label="Mục lục đồ án">${sections.map(([t],i)=>`<button data-section="project-ext-${i}">${esc(t)}</button>`).join("")}</nav></aside><article class="reader-body guided-project">${learnerBridge(p.id)}${sections.map(([t,v],i)=>`<section id="project-ext-${i}" class="reading-section"><h2>${esc(t)}</h2>${v}</section>`).join("")}${followOn(p.id)}</article></div>`;
 }
 function attachStudyDesk(screen,id){
+ const check=main.querySelector(".expanded-check");
+ if(check)check.onsubmit=event=>{
+  event.preventDefault();
+  const actual=check.querySelector("input").value.trim().replace("−","-").replace(",",".");
+  const target=window.courseChapters[id].check;
+  const correct=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(actual)&&Math.abs(Number(actual)-target.value)<0.000001;
+  window.HubReview.record("numeric-"+id,correct?"right":"wrong");
+  check.querySelector("[role=status]").textContent=correct?"Đúng. "+target.why:"Chưa khớp. Viết lại tử số, mẫu số hoặc các bước tính theo dữ kiện, rồi thử lại.";
+ };
  const select=main.querySelector("[data-switch-hp]");if(select)select.onchange=()=>location.hash="#lecture/"+select.value;
  const lookup=document.getElementById("lookup-word"),explain=document.getElementById("lookup-explain");
  if(lookup){
@@ -813,15 +843,21 @@ const intensiveBlocks=[
  {ids:["HP18"],projects:["DA04","DA05","DA12"],title:"Viết và bảo vệ kết luận",read:"Chọn một câu hỏi liên kết hai đồ án đã làm. Phân biệt kết quả quan sát, giả thuyết thay thế và kiểm định tiếp theo.",make:"Chốt báo cáo DA04, DA05 và DA12 bằng chú thích hình, giới hạn và rubric. Chọn một báo cáo làm tiểu luận tổng hợp, nối kết quả với ít nhất một đồ án khác và tự chấm theo HP18."}
 ];
 function calendarPage(){
- return page("Lịch học 12 hoặc 24 tuần","Mỗi chặng có phần học và một sản phẩm để tự kiểm. Chọn nhịp phù hợp rồi dùng minh chứng trong Sổ học tập để quyết định khi nào đi tiếp.","Lộ trình chuyên sâu")+`<div class="pace-switch" role="group" aria-label="Chọn nhịp học"><button data-pace="12">12 tuần tăng cường</button><button data-pace="24">24 tuần thông thường</button></div><p id="pace-description"></p><div id="pace-blocks"></div>`;
+ return page("Lịch học 12 hoặc 24 tuần","Mỗi chặng có phần học và một sản phẩm để tự kiểm. Chọn nhịp phù hợp rồi dùng minh chứng trong Sổ học tập để quyết định khi nào đi tiếp.","Lộ trình chuyên sâu")+`<div class="pace-switch" role="group" aria-label="Chọn phạm vi"><button data-track="full">Toàn khóa · 45 học phần</button><button data-track="core">Lộ trình gốc · HP01–HP18</button></div><div class="pace-switch" role="group" aria-label="Chọn nhịp học"><button data-pace="12">12 tuần tăng cường</button><button data-pace="24">24 tuần thông thường</button></div><p id="pace-description"></p><div id="pace-blocks"></div>`;
 }
 function attachCalendar(){
  function show(n){
   state.pace=n;save();
   for(const btn of main.querySelectorAll("[data-pace]"))btn.setAttribute("aria-pressed",Number(btn.dataset.pace)===n);
-  document.getElementById("pace-description").textContent=n===12?"Gợi ý 15–20 giờ mỗi tuần. Dành hai buổi đọc và tính tay, hai buổi code, một buổi tái lập và viết. Ôn dữ kiện vào ngày hôm sau và cuối tuần.":"Gợi ý 7,5–10 giờ mỗi tuần. Tuần lẻ đọc và tính tay. Tuần chẵn làm thực nghiệm, đối chiếu hình và viết. Ôn lại dữ kiện sau một ngày và sau một tuần.";
-  document.getElementById("pace-blocks").innerHTML=intensiveBlocks.map((row,i)=>`<section class="calendar-row"><div class="week-label">${n===12?"Tuần "+(i+1):"Tuần "+(2*i+1)+"–"+(2*i+2)}</div><div><h2>${esc(row.title)}</h2><div class="row">${row.ids.map(k=>link("#lecture/"+k,k+" · "+titles.get(k),"pill")).join("")}</div><p><b>${n===12?"Học và kiểm bằng tay":"Tuần "+(2*i+1)+" · Đọc và tính tay"}.</b> ${esc(row.read)}</p><p><b>${n===12?"Sản phẩm trong tuần":"Tuần "+(2*i+2)+" · Thực hành và viết"}.</b> ${esc(row.make)}</p><div class="row">${row.projects.map(k=>link("#projects/"+k,k+" · "+(allProjects().find(p=>p.id===k)?.title||""),"")).join("")}</div></div></section>`).join("");
+  const full=state.calendarTrack!=="core", rows=full?expansion.weeks.map(w=>{
+   const ids=D.program.slice(w.start-1,w.end).map(c=>c.id);
+   return {...w,ids};
+  }):intensiveBlocks;
+  main.querySelectorAll("[data-track]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.track==="full")===full));
+  document.getElementById("pace-description").textContent=full?(n===12?"Ước tính 30–40 giờ mỗi tuần.":"Ước tính 15–20 giờ mỗi tuần.")+" Mỗi khối có tối đa ba đồ án đến hạn. Có thể bắt đầu sớm khi đã học đủ các bài nền trên trang đồ án. Lưu phép tính tay, chạy lại bằng mã và viết báo cáo. Nếu chưa đạt tiêu chí cuối bài, kéo dài khối đang học.":n===12?"Gợi ý 15–20 giờ mỗi tuần. Dành hai buổi đọc và tính tay, hai buổi code, một buổi tái lập và viết. Ôn dữ kiện vào ngày hôm sau và cuối tuần.":"Gợi ý 7,5–10 giờ mỗi tuần. Tuần lẻ đọc và tính tay. Tuần chẵn làm thực nghiệm, đối chiếu hình và viết. Ôn lại dữ kiện sau một ngày và sau một tuần.";
+  document.getElementById("pace-blocks").innerHTML=rows.map((row,i)=>`<section class="calendar-row"><div class="week-label">${n===12?"Tuần "+(i+1):"Tuần "+(2*i+1)+"–"+(2*i+2)}</div><div><h2>${esc(row.title)}</h2><div class="row">${row.ids.map(k=>link("#lecture/"+k,k+" · "+titles.get(k),"pill")).join("")}</div><p><b>${n===12?"Học và kiểm bằng tay":"Tuần "+(2*i+1)+" · Đọc và tính tay"}.</b> ${esc(row.read)}</p><p><b>${n===12?"Sản phẩm trong tuần":"Tuần "+(2*i+2)+" · Thực hành và viết"}.</b> ${esc(row.make)}</p><div class="row">${row.projects.map(k=>link("#projects/"+k,k+" · "+(allProjects().find(p=>p.id===k)?.title||""),"")).join("")}</div></div></section>`).join("");
  }
+ main.querySelectorAll("[data-track]").forEach(b=>b.onclick=()=>{state.calendarTrack=b.dataset.track;show(state.pace===24?24:12);});
  main.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>show(Number(b.dataset.pace)));show(state.pace===24?24:12);
 }
 const benchSamples={
@@ -843,14 +879,48 @@ function attachFormatBench(){
  main.querySelectorAll("[data-format]").forEach(b=>b.onclick=()=>show(b.dataset.format));show(main.querySelector('[data-format][aria-pressed="true"]').dataset.format);
 }
 
+function expandedBookIndex(book){
+ const ids={BA1:/tập\s*(I\b|1\b)|vol(?:ume|\.)?\s*(I\b|1\b)/i,BA2:/tập\s*(II\b|2\b)|vol(?:ume|\.)?\s*(II\b|2\b)/i,PFG:/Pevsner|Functional Genomics/i,BDS:/Buffalo|Bioinformatics Data Skills/i,CGR:/Akalin|Computational Genomics with R/i,GE:/Singh|Genome Engineering Via/i,PLANT:/Alok|Basics of CRISPR/i};
+ const rx=ids[book];if(!rx)return "";
+ const matches=expansion.chapters.flatMap(c=>c.reading.filter(r=>(!book.startsWith("BA")||/Compeau|Pevzner|Bioinformatics Algorithms/i.test(r.label))&&rx.test(r.label)).map(r=>({c,r})));
+ return matches.length?`<details class="sheet"><summary>Điểm đọc gắn với các chuyên đề HP19–HP45</summary><ul>${matches.map(({c,r})=>`<li>${link("#lecture/"+c.id+"/sources-guide",c.id,"")} · ${esc(r.label)}</li>`).join("")}</ul></details>`:"";
+}
+function followOn(id){
+ return expansion.applications.filter(x=>x.hp===id||x.project===id).map(x=>'<section class="source-guide"><h2>'+esc(x.title)+'</h2><p>'+esc(x.question)+'</p><details><summary>Đối chiếu sau khi tự tính</summary><div><p>'+esc(x.answer)+'</p></div></details><div class="row">'+link(x.hp===id?"#projects/"+x.project:"#lecture/"+x.hp,x.hp===id?"Mở gói "+x.project:"Học tiếp ở "+x.hp)+'</div></section>').join("");
+}
+function learnerBridge(id){
+ const rows=expansion.bridges[id];if(!rows?.length)return "";
+ return `<section class="source-guide"><h2>Tính thử trước khi làm ${esc(id)}</h2>${rows.map(row=>`<details><summary>${esc(row.title)}</summary><div><p>${esc(row.datum)}</p>${expansion.bridgeFigures[id]?projectImage(expansion.bridgeFigures[id],row.title,"Theo hình, ghi lại từng số bằng tay trước khi mở lời giải."):""}<p><b>${esc(row.ask)}</b></p><details><summary>So với phép tính tay</summary><div>${richBody(row.answer)}</div></details></div></details>`).join("")}</section>`;
+}
+function expandedSection(text,ctx){
+ const match=/\n\n\*\*(Lời giải|Đáp án|Đối chiếu)[.:]?\*\*\s*/i.exec(text);
+ if(!match)return richBody(text,ctx);
+ return richBody(text.slice(0,match.index),ctx)+'<details class="sheet"><summary>Đối chiếu sau khi tự giải</summary><div>'+richBody(text.slice(match.index+match[0].length),ctx)+'</div></details>';
+}
+function expandedLecture(c){
+ const id=c.id,next=D.program[D.program.findIndex(x=>x.id===id)+1],related=allProjects().filter(p=>p.units.includes(id)||c.projects.includes(p.id));
+ const toc=[["bridge-lesson","Từ khái niệm đến hình"],...c.sections.map((s,i)=>["reading-"+i,s.title]),["sources-guide","Đọc cùng giáo trình"],["lab-companion","Thử trên Colab"],["recall-deck","Ôn lại dữ kiện"],["chapter-checkpoint","Điều kiện đi tiếp"]];
+ const ctx={id,pythonIndex:0};
+ const diagram=projectImage("expanded/"+id+".svg",c.figure.alt||c.figure.title,c.figure.caption);
+ const prior=c.prereq.length?`<div class="row">${hpPills(c.prereq)}</div>`:"";
+ return lectureHeading(id)+`<div class="lesson-actions"><button class="btn" data-section="lab-companion">Chạy ví dụ trên Colab</button>${link("#calendar","Lịch học")}${link("#study/"+id,"Sổ minh chứng")}</div>
+ <div class="reader-grid lecture-layout"><aside class="reader-rail"><h2>Mục lục</h2>${chapterChooser(id)}<nav aria-label="Mục lục học phần">${toc.map(([key,title])=>`<button data-section="${esc(key)}">${esc(title)}</button>`).join("")}</nav></aside>${referenceRail(id)}<article class="reader-body">
+ <section id="bridge-lesson" class="bridge-intro"><p class="eyebrow">${esc(c.field)}</p><h2>Đọc hình từ kiến thức nền</h2>${prior}${diagram}<details class="concept-list"><summary>Tra ${c.concepts.length} khái niệm và ví dụ</summary><dl>${c.concepts.map((t,i)=>`<dt id="concept-new-${i}">${esc(t.term)}</dt><dd>${esc(t.meaning)}<p>${esc(t.example)}</p></dd>`).join("")}</dl></details></section>
+ ${c.sections.map((s,i)=>/^(Lời giải|Đáp án|Gợi ý giải)/i.test(s.title)?`<details class="sheet" id="reading-${i}"><summary>${esc(s.title)}</summary><div>${expandedSection(s.body,ctx)}</div></details>`:`<section class="reading-section" id="reading-${i}"><h2>${esc(s.title)}</h2>${expandedSection(s.body,ctx)}</section>`).join("")}
+ <section id="sources-guide" class="source-guide"><h2>Điểm đọc và nguồn dữ liệu</h2><ul>${c.reading.map(s=>`<li>${richInline("["+s.label+"]("+s.url+")",ctx)}${s.use?" · "+esc(s.use):""}</li>`).join("")}</ul></section>
+ <section id="lab-companion" class="lab-companion"><h2>Kiểm ví dụ bằng mã</h2><p>Ghi kết quả dự đoán của ví dụ tính tay. Chạy notebook từ ô đầu, so từng giá trị trung gian với bài giảng rồi đổi đầu vào theo đề tự luyện.</p><div class="row">${colabLink("colab/"+id+".ipynb","Mở mã và giải thích trên Colab ↗")}<a href="${notebookRoot}colab/${id}.ipynb" download>Tải notebook ↓</a></div></section>
+ ${recallDeck(id)}<section id="chapter-checkpoint" class="paper-card"><h2>Đủ kiến thức để đi tiếp</h2><form class="expanded-check"><label for="expanded-answer"><b>${esc(c.check.q)}</b></label><div class="row"><input id="expanded-answer" type="text" inputmode="decimal" required autocomplete="off"><button class="btn">Kiểm phép tính</button></div><p role="status"></p></form>${richBody(c.gate,ctx)}<div class="row">${link("#study/"+id,"Ghi minh chứng tự làm","btn")}${next?link("#lecture/"+next.id,"Sang "+next.id+" →"):link("#projects/DA24","Hoàn thiện báo cáo DA24 →")}</div></section>
+ ${followOn(id)}${related.length?`<section class="panel"><h2>Ứng dụng trong đồ án</h2><div class="row">${related.map(p=>link("#projects/"+p.id,p.id+" · "+p.title)).join("")}</div></section>`:""}</article></div>`;
+}
+
 function modRow(m,open){
  const unitLinks=m.units.map(id=>{const u=D.units.find(u=>u.id===id);return `<a href="#unit/${id}">${id} · ${esc(u.title)}</a>`;}).join("<br>");
  return `<details class="sheet" id="mod-${m.id}" ${open?"open":""}><summary><span class="level">${m.id}</span><strong>${esc(m.title)}</strong></summary><div><p><b>Chặng kỹ năng hỗ trợ</b><br>${unitLinks}</p>${m.exercises.map(ex=>`<article class="panel"><span class="tag">${esc(ex.id)}</span><h3>${esc(ex.title)}</h3><div>${md(ex.body)}</div>${ex.input?`<div class="note"><b>Dữ kiện</b>${md(ex.input)}</div>`:""}${ex.answer?`<details><summary>Đối chiếu sau khi tự làm</summary><div>${md(ex.answer)}</div></details>`:""}</article>`).join("")}<div class="row">${link("#study","Ghi nhật ký hoặc minh chứng")}${m.online!==null?link("#lab/"+m.online,"Vào buổi tương tác"):""}</div></div></details>`;
 }
-function map(id){return page("Ngân hàng bài ứng dụng","Bản v1.1 gom 24 bài thành 12 cụm M00–M11. Mỗi cụm có hai đề gốc, sản phẩm nộp và tiêu chí đạt. Tên HP dành cho 18 học phần của lộ trình hiện hành.","24 bài · B01–B24")+`<div class="tabs">${link("#course","18 học phần","pill")}${link("#map","24 bài ứng dụng","pill active")}${link("#unit","14 chặng kỹ năng","pill")}${link("#bridges","Bài bắc cầu","pill")}</div>`+D.modules.map(m=>modRow(m,id===m.id)).join("");}
+function map(id){return page("Ngân hàng bài ứng dụng","Bản v1.1 gom 24 bài thành 12 cụm M00–M11. Mỗi cụm có hai đề gốc, sản phẩm nộp và tiêu chí đạt. Tên HP dành cho 45 học phần của lộ trình hiện hành.","24 bài · B01–B24")+`<div class="tabs">${link("#course","45 học phần","pill")}${link("#map","24 bài ứng dụng","pill active")}${link("#unit","14 chặng kỹ năng","pill")}${link("#bridges","Bài bắc cầu","pill")}</div>`+D.modules.map(m=>modRow(m,id===m.id)).join("");}
 function units(id){
  const u=D.units.find(x=>x.id===id);
- if(!u)return page("Các chặng kỹ năng","Cụm M của bản v1.1 tổ chức bài nộp. Chặng U cho biết cần biết gì trước và cách tự kiểm tra khi một bài còn khó.")+`<div class="tabs">${link("#course","18 học phần","pill")}${link("#map","24 bài ứng dụng","pill")}${link("#unit","14 chặng kỹ năng","pill active")}${link("#bridges","Bài bắc cầu","pill")}</div>`+D.units.map(x=>`<a class="card" style="margin:8px 0" href="#unit/${x.id}"><div class="row"><span class="tag">${x.id}</span><strong>${esc(x.title)}</strong></div><span class="muted">${esc(x.stage)} · ${x.hours} giờ ước tính · ${x.prereq.join(" + ")||"Bắt đầu tại đây"}</span></a>`).join("");
+ if(!u)return page("Các chặng kỹ năng","Cụm M của bản v1.1 tổ chức bài nộp. Chặng U cho biết cần biết gì trước và cách tự kiểm tra khi một bài còn khó.")+`<div class="tabs">${link("#course","45 học phần","pill")}${link("#map","24 bài ứng dụng","pill")}${link("#unit","14 chặng kỹ năng","pill active")}${link("#bridges","Bài bắc cầu","pill")}</div>`+D.units.map(x=>`<a class="card" style="margin:8px 0" href="#unit/${x.id}"><div class="row"><span class="tag">${x.id}</span><strong>${esc(x.title)}</strong></div><span class="muted">${esc(x.stage)} · ${x.hours} giờ ước tính · ${x.prereq.join(" + ")||"Bắt đầu tại đây"}</span></a>`).join("");
  const ulinks=ids=>ids.map(k=>link("#unit/"+k,k,"pill")).join(" ");
  return page(u.title,u.stage+" · "+u.hours+" giờ ước tính",u.id)+`<div class="row">${link("#unit","← Tất cả chặng")}${link("#map","Bài B01–B24")}</div><section class="panel"><b>Kiến thức đi trước</b><div class="tabs">${u.prereq.length?ulinks(u.prereq):"Có thể bắt đầu ngay."}</div>${u.prerequisiteOptions?`<p>Thêm một trong hai nhánh ${u.prerequisiteOptions.map(ids=>ulinks(ids)).join(" hoặc ")}.</p>`:""}<h3>Mục tiêu</h3>${ul(u.goals)}<h3>Ba bài học</h3>${ul(u.lessons)}<h3>Việc cần làm</h3><p>${esc(u.task)}</p><div class="note"><b>Điều kiện để đi tiếp</b><p>${esc(u.gate)}</p></div><h3>Khi còn vướng</h3><p>${esc(u.repair)}</p><h3>Kết quả dùng ở đâu?</h3><p>${esc(u.bridge)}</p><h3>Đọc có chọn lọc</h3>${ul(u.reading||[])}<div class="row">${u.sources.map(k=>link("#books/"+k,k,"pill")).join("")}${u.dataUrl?link(u.dataUrl,"Dữ liệu công khai ↗"):""}${u.methodUrl?link(u.methodUrl,"Phương pháp ↗"):""}</div></section>`;
 }
@@ -880,8 +950,8 @@ const loadingLectures=new Map();
 function loadLecture(id){
  if(!loadingLectures.has(id)){
   const job=new Promise((resolve,reject)=>{
-   const tag=document.createElement("script");tag.src="src/chapters/"+id+".js"+(D.chapterVersions?.[id]?"?v="+D.chapterVersions[id]:"");
-   tag.onload=()=>{tag.remove();typeof D.lectures[id]==="string"?resolve():reject(new Error(id));};
+   const tag=document.createElement("script");const extra=expandedById.get(id), rev=extra?.version||D.chapterVersions?.[id];tag.src=(extra?"expanded/":"src/chapters/")+id+".js"+(rev?"?v="+rev:"");
+   tag.onload=()=>{tag.remove();loadedChapter(id)?resolve():reject(new Error(id));};
    tag.onerror=()=>{tag.remove();reject(new Error(id));};
    document.head.append(tag);
   });
@@ -898,10 +968,11 @@ async function render(initial=false){
   arg=titles.has(arg)?arg:titles.has(state.lastCourse)?state.lastCourse:"HP01";
   raw="lecture";history.replaceState(null,"","#lecture/"+arg+(anchor?"/"+anchor:""));
  }
+ if(expandedById.has(arg)&&["drill","workshop"].includes(raw)){anchor=raw==="drill"?"chapter-checkpoint":"lab-companion";raw="lecture";history.replaceState(null,"","#lecture/"+arg+"/"+anchor);}
  const screen=screenName[raw]?raw:"home";
  document.title=screenName[screen]+" · Bioinformatics Learning Hub";
  document.querySelectorAll("nav a").forEach(n=>{if(n.dataset.screen===({calendar:"course",workshop:"course",coverage:"books",drill:"course",terms:"course",lecture:"lecture",map:"course",exam:"course",unit:"course",bridges:"course",cases:"lab"}[screen]||screen))n.setAttribute("aria-current","page");else n.removeAttribute("aria-current");});
- if(screen==="lecture" && typeof D.lectures[arg]!=="string"){
+ if(screen==="lecture" && !loadedChapter(arg)){
   main.innerHTML='<p role="status">Đang mở bài giảng '+esc(arg)+'…</p>';
   try{await loadLecture(arg);}
   catch{if(visit===navigation){main.innerHTML='<p>Chưa mở được bài '+esc(arg)+'.</p><button id="retry-lecture">Thử mở lại</button>';main.querySelector("button").onclick=()=>render();}return;}
@@ -923,7 +994,7 @@ async function render(initial=false){
  main.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{const [set,...rest]=b.dataset.file.split("|");const path=rest.join("|"),file=(set==="case"?D.caseFiles:set==="protein"?D.proteinFiles:D.labFiles)[path];if(file!==undefined)download(path.split("/").pop(),file);});
  if(!initial){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});}
  if(screen==="map"&&arg?.match(/^M\d{2}$/))document.getElementById("mod-"+arg)?.scrollIntoView();
- if(screen==="lecture" && /^(definition-\d+-\d+|recall-[A-Za-z0-9-]+|lab-companion|sources-guide|bridge-lesson|calendar-panel|chapter-note|concept-new-\d+|reading-\d+)$/.test(anchor||"")){
+ if(screen==="lecture" && /^(definition-\d+-\d+|recall-[A-Za-z0-9-]+|lab-companion|sources-guide|bridge-lesson|calendar-panel|chapter-checkpoint|recall-deck|chapter-note|concept-new-\d+|reading-\d+)$/.test(anchor||"")){
   requestAnimationFrame(()=>{const term=document.getElementById(location.hash.split("/")[2]);if(term){if(term.matches("details.recall-card"))term.open=true;if(term.id.startsWith("concept-new-"))term.closest("details").open=true;if(term.id==="chapter-note"){term.closest(".margin-fold").open=true;term.closest(".side-note").open=true;term.focus({preventScroll:true});}(term.closest("p,li,td,th,h3")||term).scrollIntoView({block:"center"});term.querySelector("summary,button")?.focus({preventScroll:true});}});
  }
  if(screen==="books"&&arg)document.getElementById("book-"+arg)?.scrollIntoView();

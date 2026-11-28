@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="604.8pt" height="280.8pt" viewBox="0 0 604.8 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Làm giàu chức năng với đúng tập gene nền</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Làm giàu chức năng với đúng tập gene nền</dc:title>
+    <dc:description>Phân bố số gene trúng khi rút không hoàn lại. Xác suất đuôi lấy tổng khối lượng của mọi cột có số trúng từ hai trở lên. Hình do khóa học vẽ từ dữ kiện ví dụ.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.8 
+L 604.8 280.8 
+L 604.8 0 
+L 0 0 
+z
+" style="fill: #fff9f3"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 39.58149 246.590385 
+L 601.79976 246.590385 
+L 601.79976 18.296959 
+L 39.58149 18.296959 
+z
+" style="fill: #fff9f3"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 65.136866 246.590385 
+L 172.738449 246.590385 
+L 172.738449 184.215132 
+L 65.136866 184.215132 
+z
+" clip-path="url(#pcf9e395f6a)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 199.638844 246.590385 
+L 307.240427 246.590385 
+L 307.240427 59.464626 
+L 199.638844 59.464626 
+z
+" clip-path="url(#pcf9e395f6a)" style="fill: #23685d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 334.140823 246.590385 
+L 441.742406 246.590385 
+L 441.742406 134.314929 
+L 334.140823 134.314929 
+z
+" clip-path="url(#pcf9e395f6a)" style="fill: #9a4827"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 468.642801 246.590385 
+L 576.244384 246.590385 
+L 576.244384 234.115334 
+L 468.642801 234.115334 
+z
+" clip-path="url(#pcf9e395f6a)" style="fill: #9a4827"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mec3cb75b5c" d="M 0 0 
+L 0 3.5 
+" style="stroke: #382c23; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mec3cb75b5c" x="118.937657" y="246.590385" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="118.937657" y="261.188823" transform="rotate(-0 118.937657 261.188823)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mec3cb75b5c" x="253.439636" y="246.590385" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="253.439636" y="261.188823" transform="rotate(-0 253.439636 261.188823)">1</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mec3cb75b5c" x="387.941614" y="246.590385" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="387.941614" y="261.188823" transform="rotate(-0 387.941614 261.188823)">2</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mec3cb75b5c" x="522.443593" y="246.590385" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="522.443593" y="261.188823" transform="rotate(-0 522.443593 261.188823)">3</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font: 10px 'DejaVu Sans'; text-anchor: middle" x="320.690625" y="275.720073" transform="rotate(-0 320.690625 275.720073)">Số gene có chú giải trong danh sách 4 gene</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <defs>
+       <path id="m26cdb8972b" d="M 0 0 
+L -3.5 0 
+" style="stroke: #382c23; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m26cdb8972b" x="39.58149" y="246.590385" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: end" x="32.58149" y="250.389604" transform="rotate(-0 32.58149 250.389604)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m26cdb8972b" x="39.58149" y="209.165233" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: end" x="32.58149" y="212.964452" transform="rotate(-0 32.58149 212.964452)">0.1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m26cdb8972b" x="39.58149" y="171.740081" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: end" x="32.58149" y="175.5393" transform="rotate(-0 32.58149 175.5393)">0.2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m26cdb8972b" x="39.58149" y="134.314929" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: end" x="32.58149" y="138.114148" transform="rotate(-0 32.58149 138.114148)">0.3</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m26cdb8972b" x="39.58149" y="96.889778" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: end" x="32.58149" y="100.688996" transform="rotate(-0 32.58149 100.688996)">0.4</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m26cdb8972b" x="39.58149" y="59.464626" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: end" x="32.58149" y="63.263845" transform="rotate(-0 32.58149 63.263845)">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m26cdb8972b" x="39.58149" y="22.039474" style="fill: #382c23; stroke: #382c23; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: end" x="32.58149" y="25.838693" transform="rotate(-0 32.58149 25.838693)">0.6</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font: 10px 'DejaVu Sans'; text-anchor: middle" x="10.598678" y="132.443672" transform="rotate(-90 10.598678 132.443672)">Xác suất</text>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 39.58149 246.590385 
+L 39.58149 18.296959 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 39.58149 246.590385 
+L 601.79976 246.590385 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font: 700 10px 'DejaVu Sans'; text-anchor: middle" x="118.937657" y="178.227108" transform="rotate(-0 118.937657 178.227108)">35/210</text>
+   </g>
+   <g id="text_15">
+    <text style="font: 700 10px 'DejaVu Sans'; text-anchor: middle" x="253.439636" y="53.476601" transform="rotate(-0 253.439636 53.476601)">105/210</text>
+   </g>
+   <g id="text_16">
+    <text style="font: 700 10px 'DejaVu Sans'; text-anchor: middle" x="387.941614" y="128.326905" transform="rotate(-0 387.941614 128.326905)">63/210</text>
+   </g>
+   <g id="text_17">
+    <text style="font: 700 10px 'DejaVu Sans'; text-anchor: middle" x="522.443593" y="228.12731" transform="rotate(-0 522.443593 228.12731)">7/210</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #9a4827; font: 11px 'DejaVu Sans'; text-anchor: middle" x="320.690625" y="12.296959" transform="rotate(-0 320.690625 12.296959)">Đuôi phải cho k=2 gồm hai cột nâu</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pcf9e395f6a">
+   <rect x="39.58149" y="18.296959" width="562.21827" height="228.293426"/>
+  </clipPath>
+ </defs>
+</svg>

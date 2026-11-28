@@ -1,0 +1,243 @@
+{
+  "platform": "Google Colab managed CPU",
+  "notebooks": {
+    "HP01": {
+      "sha256": "f16a5e1a2366d0a26a3e032ab2554dc90cf9cf5c6d5ea639d238e32dc6e27e0d",
+      "cells": 4,
+      "last_output": "Đầu vào A = >a\nAC\nGT\n>b\nAA\n Bản ghi: 2\nNucleotide: 6\n Đạt đối chiếu A | [2, 6]\nĐạt đối chiếu B | [2, 6]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP02": {
+      "sha256": "19842c1d36cabb74107cf7d1c3c549b6598b8017f2f75abe7f7c6406ebbeabee",
+      "cells": 4,
+      "last_output": "Đầu vào A = ('CCATGGCTTAAGG', 3, 11)\n Transcript (nt): 13\nCDS (nt): 9\nPeptide (aa): 2\n Đạt đối chiếu A | [13, 9, 2]\nĐạt đối chiếu B | [16, 9, 2]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP03": {
+      "sha256": "0e319262b517d6c470b1f15103a4a90efe5f916b807339999ed5019a5716b2ee",
+      "cells": 4,
+      "last_output": "Đầu vào A = ACNGT\n Base xác định: 4\nBase G/C: 2\nGC (%): 50\n Đạt đối chiếu A | [4, 2, 50.0]\nĐạt đối chiếu B | [4, 2, 50.0]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP04": {
+      "sha256": "14651d6511921b4fff9294a77e28c6dd16375911e8183c843d11ba9549eadcf2",
+      "cells": 4,
+      "last_output": "Đầu vào A = b'>demo\\nACGT\\n'\n Cùng SHA-256 (1/0): 1\nCùng dòng (1/0): 1\n Đạt đối chiếu A | [1, 1]\nĐạt đối chiếu B | [0, 1]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP05": {
+      "sha256": "208e5a40d9e6f00cbb88974d9eed0cf93b0b90fc357fda330f2ee3615806d6e3",
+      "cells": 4,
+      "last_output": "Đầu vào A = [('NM_105581.3', 1300), ('NM_001334400.1', 1557)]\n NM_105581.3 (nt): 1300\nNM_001334400.1 (nt): 1557\n Đạt đối chiếu A | [1300, 1557]\nĐạt đối chiếu B | [1300, 1557]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP06": {
+      "sha256": "7441f2d804e267dd23f0dfccc352183041937471f694e1835cb4bd1627361650",
+      "cells": 4,
+      "last_output": "Đầu vào A = ('ATATA', 2)\n Số cửa sổ: 4\nSố loại k-mer: 2\n Đạt đối chiếu A | [4, 2]\nĐạt đối chiếu B | [3, 2]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP07": {
+      "sha256": "77c25e5a98834596be7d1a0a66a2fe6b90b55beec3300b58d29a7b63028fae69",
+      "cells": 4,
+      "last_output": "Đầu vào A = ('ACG', 'AG')\n Chi phí tối thiểu: 1\n Đạt đối chiếu A | [1]\nĐạt đối chiếu B | [2]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP08": {
+      "sha256": "420b4fb72f854ae5b4a458c5948f070a69cbd998e93c1e11b64a2c09e8241894",
+      "cells": 4,
+      "last_output": "Đầu vào A = (20, 20, 100)\n Identity (%): 100\nQuery cover (%): 20\n Đạt đối chiếu A | [100.0, 20.0]\nĐạt đối chiếu B | [90.0, 80.0]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP09": {
+      "sha256": "5d2a02cb1ca47fa79d6daf93574827b9783eafe2a7f7196bc4540b9bb06641dc",
+      "cells": 4,
+      "last_output": "Đầu vào A = ('ACNT', 'AGGT')\n Cột khác: 1\nCột dùng được: 3\np-distance: 0.3333\n Đạt đối chiếu A | [1, 3, 0.3333]\nĐạt đối chiếu B | [1, 4, 0.25]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP10": {
+      "sha256": "08083e956fe5624e6b8c3709c4509eaa2b7bba4976e8de16e7c667e554eb9e76",
+      "cells": 4,
+      "last_output": "Đầu vào A = [2, 4]\n Cấu hình cực đoan: 2\nTổng cấu hình: 4\np hai phía: 0.5\n Đạt đối chiếu A | [2, 4, 0.5]\nĐạt đối chiếu B | [2, 8, 0.25]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP11": {
+      "sha256": "aafcf109f7af78e40e32808a93e8b3ab2ba5ca5049d14619fcacff827b8f37d9",
+      "cells": 4,
+      "last_output": "Đầu vào A = ('@r1\\nACGT\\n+\\nI!5?', 20)\n Base đạt ngưỡng: 3\nBase dưới ngưỡng: 1\n Đạt đối chiếu A | [3, 1]\nĐạt đối chiếu B | [2, 2]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP12": {
+      "sha256": "85eb9d6cc08adc417e837d9774054b291cf5392a7f8dee364188a07dc38a698d",
+      "cells": 4,
+      "last_output": "Đầu vào A = 10\n BED start (0-based): 9\nBED end (loại trừ): 10\nGiao (nt): 1\n Đạt đối chiếu A | [9, 10, 1]\nĐạt đối chiếu B | [10, 11, 0]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP13": {
+      "sha256": "b392384f794fb1bd614068965d250aef6940a48b74efc970ad3eab96daacd97e",
+      "cells": 4,
+      "last_output": "Đầu vào A = ((10, 100), (20, 400))\n Hiệu số fragment: 10\nHiệu CPM: -50000\n Đạt đối chiếu A | [10, -50000.0]\nĐạt đối chiếu B | [-10, 50000.0]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP14": {
+      "sha256": "965eb8f3dae0506dc39cf1dae16b596912d486e5cbf6a8d9a2a945da5c757b02",
+      "cells": 4,
+      "last_output": "Đầu vào A = [(1, 2), (8, 10)]\n Theo mẫu (%): 65\nTheo read (%): 75\n Đạt đối chiếu A | [65.0, 75.0]\nĐạt đối chiếu B | [65.0, 65.0]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP15": {
+      "sha256": "f023947f284669e45301d4586560ad732d603d7b07359bfc7381a6be97b90467",
+      "cells": 4,
+      "last_output": "Đầu vào A = 30\n Bề mặt (residue): 2\nLõi (residue): 1\n Đạt đối chiếu A | [2, 1]\nĐạt đối chiếu B | [1, 2]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP16": {
+      "sha256": "8517cff184cead4004beb685d4b10803a36efc02370687fdeedc1a3d99e50b5b",
+      "cells": 4,
+      "last_output": "Đầu vào A = (50, 11, 13, 25)\n Precision (%): 81.97\nRecall (%): 79.37\nAccuracy (%): 75.76\n Đạt đối chiếu A | [81.97, 79.37, 75.76]\nĐạt đối chiếu B | [63.64, 100.0, 63.64]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP17": {
+      "sha256": "b1bf100c46ff8641650807a1ac14a654b3f53d8915e5bedcc437ae6b55096d1c",
+      "cells": 4,
+      "last_output": "Đầu vào A = [('A', 2, 5), ('B', 7, 8)]\n Xử lý − đối chứng: 2\nĐối chứng − xử lý: -2\n Đạt đối chiếu A | [2.0, -2.0]\nĐạt đối chiếu B | [2.0, -2.0]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP18": {
+      "sha256": "934427b53da28d3dd1d089fc922f829d5808c3a80e3e077fe359783b424deb74",
+      "cells": 4,
+      "last_output": "Đầu vào A = {'A': [2], 'B': [6, 6, 6]}\n Trung bình theo quả (mm): 5\nTrung bình theo cây (mm): 4\n Đạt đối chiếu A | [5, 4]\nĐạt đối chiếu B | [4, 4]\nBạn mới kiểm mã mẫu. Điền du_doan ở ô đầu, rồi chạy lại và giải thích một kết quả.\n"
+    },
+    "HP19": {
+      "sha256": "81da6ce7bacb0529d4fa955e07540ed8fba9c9f0228fcd9d7a7e6a530540b5ae",
+      "cells": 5,
+      "last_output": "Ứng viên: [0, 4] • đạt: [0, 4]\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Dùng chung một chỉ mục, 256 truy vấn cùng khớp vét cạn.\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP20": {
+      "sha256": "0fef9a0e0b2716f703080339e85d236bea613d96d746f9802c920614ba5e0ac2",
+      "cells": 5,
+      "last_output": "[1.0, 1.0] → 2.0 bit\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n 0.643856 bit\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP21": {
+      "sha256": "90f3b9f9d3398e8d2e1a216abcddf055fcf511b85fcc020817677f554948c1a0",
+      "cells": 5,
+      "last_output": "['ATATCAT', 'ATCATAT']\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Qua phép kiểm độc lập: ['ATATCAT']\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP22": {
+      "sha256": "41e8025aad8993bab7ee98ab82d166b2b5380300468569244f063d75c64d109f",
+      "cells": 5,
+      "last_output": "[0, -2, -4]\n[-2, 2, 0]\n[-4, 0, 1]\n[-6, -2, 2]\nACG A-G 2\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n ACG A-G 3\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP23": {
+      "sha256": "618437ef21fcd1f452ae96c76d82fe1c55222465c13e9f14af0106985c115e78",
+      "cells": 5,
+      "last_output": "8 (2, 6) (2, 6) [('A', 'A'), ('C', 'C'), ('G', 'G'), ('T', 'T')]\nidentity 1.0 query coverage 0.5\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Độ phủ đổi thành 0.4\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP24": {
+      "sha256": "7d917253ed4f76be176d0310002e2f61eca153c830f5b5a878eff4470014645c",
+      "cells": 5,
+      "last_output": "[('A', 'B', 1.0), ('AB', 'C', 2.0), ('ABC', 'D', 3.6666666666666665)]\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Độ cao gốc mới: 4.166666666666667\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP25": {
+      "sha256": "23c83ac4991164f5c523e8e8d7737bda6819075869beb4a20889b4e0a1871629",
+      "cells": 5,
+      "last_output": "({'a': 2, 'b': 1, 'c': 3}, 2, False)\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Bắt được cặp thiếu: Thiếu thành viên của cặp\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP26": {
+      "sha256": "708c300c5444d5b2cc222209daf2396d057bb53434b7718ba447f48921f8d507",
+      "cells": 5,
+      "last_output": "Counter({Fraction(2, 1): 7, Fraction(5, 3): 6, Fraction(7, 3): 6, Fraction(4, 3): 3, Fraction(8, 3): 3, Fraction(1, 1): 1, Fraction(3, 1): 1}) Khoảng 80%: (Fraction(4, 3), Fraction(8, 3))\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Khoảng mới: (Fraction(4, 3), Fraction(14, 3))\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP27": {
+      "sha256": "f78305f74694b7fc0287b6ae61a9ff16bdb86c1cc1ef1abcdd8773f0f2a5e669",
+      "cells": 5,
+      "last_output": "{'A': 0.04, 'B': 0.04133, 'C': 0.04133, 'D': 0.2}\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Khi m=8: {'A': 0.08, 'B': 0.08266666666666667, 'C': 0.08266666666666667, 'D': 0.4, 'extra0': 1.0, 'extra1': 1.0, 'extra2': 1.0, 'extra3': 1.0}\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP28": {
+      "sha256": "c0449db62a2eb105b78928982085deefa39001fb9c6cd392b668945e75896cc5",
+      "cells": 5,
+      "last_output": "Base chung: 5\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Năm đối chiếu theo từng base đều khớp.\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP29": {
+      "sha256": "99b5b5a1568ca33f8bbba5242e0dec8ef88fb3d1a32166d4752d3b830d450abc",
+      "cells": 5,
+      "last_output": "Hệ số: [0.5, 1.0, 2.0]\ng4: [0.0, 9.0, 150.0]\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n g3 sau đổi: [30.0, 30.0, 300.0]\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP30": {
+      "sha256": "03786325633dad8ddbb8723b22f413a93edfb6e3dd033d6edb1e1ee7bf4f149c",
+      "cells": 5,
+      "last_output": "A và B (gộp lượt, trung bình vị trí): (Fraction(29, 110), Fraction(11, 20)) (Fraction(81, 110), Fraction(9, 20))\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n Vị trí thiếu được phát hiện: Cần cặp số đếm hợp lệ với độ phủ dương cho mọi vị trí\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP31": {
+      "sha256": "0d6341b75d2503bb6893e204b3e1ba4d283ef7c3d39ed6ed595a47adc57f3a3c",
+      "cells": 5,
+      "last_output": "N,K,n,k: (10, 3, 4, 2) p: 1/3\n Chưa nhập dự đoán; hãy sửa ô này để tự đánh giá.\n 210 tổ hợp xác nhận ví dụ; nền 20 gene: 5/57\n",
+      "execution": "Colab CLI · xóa biến của notebook trước khi chạy"
+    },
+    "HP32": {
+      "sha256": "23e47c585c35746005364e02d282afd8348fcf61eca0b11ee4c63e28de03e03a",
+      "cells": 5,
+      "last_output": "[('A', 'A', 'A', 'A'), ('A', 'A', 'C', 'C'), ('A', 'C', 'D', 'E'), ('A', 'A', '-', '-')]\n [(1.0, -0.0), (1.0, 1.0), (1.0, 2.0), (0.5, -0.0)]\n (0.75, 0.9182958340544896)\n Cột AAC- độ phủ 0.75 H 0.9182958340544896\n"
+    },
+    "HP33": {
+      "sha256": "5a19678ba8b4a28475dda75d4112cbd71b62fde6f85c44f2fc1dad4e9ba7ca95",
+      "cells": 5,
+      "last_output": "[Counter({'A': 2, 'G': 2}), Counter({'A': 2, 'G': 2})]\n (1.0, {'AA': 0.5, 'GG': 0.5})\n(0.0, {'AA': 0.0, 'AG': 0.0, 'GA': 0.0, 'GG': 0.0})\n 0.1887 {'AA': 0.21936093777043358, 'GG': 0.21936093777043358, 'AG': -0.125, 'GA': -0.125}\n Counter({'AA': 2, 'GG': 2}) 1.0 {'AA': 0.5, 'GG': 0.5}\n"
+    },
+    "HP34": {
+      "sha256": "748cbd1f11bc26a28bbbeea60780d7277c64bd8039762fcc71a0ecb83f1df55d",
+      "cells": 5,
+      "last_output": "[0, 57, 128, 215] [0, 57, 71, 128, 215]\n ['GAS'] ['AGS', 'GAS']\n [] []\n [0, 57, 71, 128, 215] ['AGS', 'GAS']\n"
+    },
+    "HP35": {
+      "sha256": "49bdaa0d6c61cb379604de51cc7b8fbc11387936718a8130a5dce86aa101b862",
+      "cells": 5,
+      "last_output": "RMSD thô 4.864839839775475 Sau khi đặt tâm [1.49071198499986, 2.1081851067789192, 1.4907119849998596, 2.7569917507762497e-16]\n 0.4714045207910317\n Góc 270 độ; RMSD 0.0 Å\n"
+    },
+    "HP36": {
+      "sha256": "a50dd2402a9d9b9d5606e02907726109132a8b50ecfdb8b815677e6dd4b4343c",
+      "cells": 5,
+      "last_output": "A 0.2 2\nB 0.32125 2\n [(0.30000000000000004, 0.5, 2), (0.7, 0.5, 2)]\n Brier 0.2 các khoảng [(0.30000000000000004, 0.5, 2), (0.7, 0.5, 2)]\n"
+    },
+    "HP37": {
+      "sha256": "875916e0fa89f0acc9cc99001e9b02e95cf5c6fee84f0c0e1e255f3d03e856a0",
+      "cells": 5,
+      "last_output": "[(2, 0, 1, 1, 0.75), (2, 0, 0, 2, 1.0), (1, 1, 0, 2, 0.75)]\n 0.6 (1, 1, 0, 2, 0.75)\n A + B: TP, FN, FP, TN, điểm (2, 0, 0, 2, 1.0)\nC ở ngưỡng đóng băng 0.6 (1, 1, 0, 2, 0.75)\n"
+    },
+    "HP38": {
+      "sha256": "ee1fa11d56d037aa93ea0c23537b56a84e80572011585886149fd92cc0727407",
+      "cells": 5,
+      "last_output": "{'SS': 0.06000000000000001, 'SL': 0.08000000000000002, 'LS': 0.006, 'LL': 0.055999999999999994}\n 0.202 SL 0.08000000000000002\n Đường SL điểm 0.08000000000000002 hậu nghiệm 0.3960396039603961\n"
+    },
+    "HP39": {
+      "sha256": "e2084595d5c5313fcfefb95a804a5260c707ffdfc21571af4aaa175ff1a0139a",
+      "cells": 5,
+      "last_output": "{'AB': 1.0, 'AC': 8.0, 'BC': 8.06225774829855} ('AB', 1.0, 8.031128874149275)\n{'AB': 1.0, 'AC': 0.4, 'BC': 1.0770329614269007} ('AC', 0.4, 1.0385164807134504)\n {'AB': 1.0, 'AC': 1.0, 'BC': 1.4142135623730951}\n Khoảng cách {'AB': 1.0, 'AC': 1.0, 'BC': 1.4142135623730951} cặp ngắn nhất ['AB', 'AC'] kết quả khi lấy cặp đầu ('AB', 1.0, 1.2071067811865475)\n"
+    },
+    "HP40": {
+      "sha256": "fc0147a3653573260ebe36780bd80072d20c7f568da79fbde130e00209e0000d",
+      "cells": 5,
+      "last_output": "[[-1. -1.]\n [ 0.  0.]\n [ 1.  1.]]\n[[1. 1.]\n [1. 1.]]\n [0. 2.] [0.70710678 0.70710678] [-1.41421356  0.          1.41421356]\n [0.5 1.5] 0.75\n Phương sai giữ\n0.75\nbảng tái dựng\n[[1.5 1.5]\n [1.5 1.5]\n [3.  3. ]]\n"
+    },
+    "HP41": {
+      "sha256": "be273166202a94718a90f60c1bc9d19daa208b82d93c493941c8db4ed460dfe0",
+      "cells": 5,
+      "last_output": "Thiếu protein ['S5']\n Gộp 0.8823529411764706\n A 2 -1.0\nB 2 -1.0\n ['S1', 'S2', 'S3', 'S4'] n = 4 r = 0.882\n"
+    },
+    "HP42": {
+      "sha256": "d1e7d888b87aa2ad5e1ddab08a23a2df7cecba5702acd7e7c2a6dbaa191338e6",
+      "cells": 5,
+      "last_output": "{'A': 2, 'B': 2, 'C': 2, 'D': 3, 'E': 1}\n ['ABCDE']\n ['ABC', 'E']\n['ABCE']\n Các thành phần ['ABCE']\n"
+    },
+    "HP43": {
+      "sha256": "4e8af198de68cfbadaa0e1db9d98b6b0a7cf1a30ae85ecd0bebe166b01920aca",
+      "cells": 5,
+      "last_output": "{'A': [11, 15], 'B': [9, 16]}\n 3\n 1\n Chênh tăng (mm) 1 tỷ số hai tỷ số 1.141\n"
+    },
+    "HP44": {
+      "sha256": "689324e7a14e0dc70fa7e245d2668ebab8f5fec8a01802f62cadc7d4db9075d0",
+      "cells": 5,
+      "last_output": "{'A': (0.75, 0.6, 0.8), 'B': (0.8, 0.4, 0.9)}\n (0.050000000000000044, -0.4, 0.30000000000000004)\n (0.08333333333333337, -0.30000000000000004, 0.30000000000000004)\n B: ca đủ, thấp, cao (0.8333333333333334, 0.5, 0.9)\nHiệu B − A (0.08333333333333337, -0.30000000000000004, 0.30000000000000004)\n"
+    },
+    "HP45": {
+      "sha256": "eb0c40ea571a31e608ad76c1575b865f7590af9ac20d275a5e056c2a9ce36c19",
+      "cells": 5,
+      "last_output": "1.4 0.8944271909999159\n I 2.0 (0.040000000000000036, 3.96)\nII -1.0 (-4.92, 2.92)\nGộp 1.4 (-0.35307729435983504, 3.153077294359835)\n Bỏ I -1.0\nBỏ II 2.0\n Điểm 1.4 SE 0.894 Q 1.8\n"
+    }
+  }
+}

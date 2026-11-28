@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="604.8pt" height="280.8pt" viewBox="0 0 604.8 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Tìm gần đúng bằng hạt giống và xác minh</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Tìm gần đúng bằng hạt giống và xác minh</dc:title>
+    <dc:description>Hai hạt AC và GT cùng đề cử vị trí 0. Vị trí 4 do AC đề cử, phép đếm toàn cửa sổ xác nhận đúng một sai khác. Hình do khóa học vẽ từ dữ kiện ví dụ.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.8 
+L 604.8 280.8 
+L 604.8 0 
+L 0 0 
+z
+" style="fill: #fff9f3"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 13.821918 114.9556 
+L 80.916322 114.9556 
+L 80.916322 70.851973 
+L 13.821918 70.851973 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7; stroke: #9a4827; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 85.966439 114.9556 
+L 153.060843 114.9556 
+L 153.060843 70.851973 
+L 85.966439 70.851973 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7; stroke: #9a4827; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 158.110959 114.9556 
+L 225.205363 114.9556 
+L 225.205363 70.851973 
+L 158.110959 70.851973 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7; stroke: #9a4827; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 230.25548 114.9556 
+L 297.349884 114.9556 
+L 297.349884 70.851973 
+L 230.25548 70.851973 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7; stroke: #9a4827; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 302.4 114.9556 
+L 369.494404 114.9556 
+L 369.494404 70.851973 
+L 302.4 70.851973 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7; stroke: #9a4827; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 374.54452 114.9556 
+L 441.638925 114.9556 
+L 441.638925 70.851973 
+L 374.54452 70.851973 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7; stroke: #9a4827; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 446.689041 114.9556 
+L 513.783445 114.9556 
+L 513.783445 70.851973 
+L 446.689041 70.851973 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7; stroke: #9a4827; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 518.833561 114.9556 
+L 585.927965 114.9556 
+L 585.927965 70.851973 
+L 518.833561 70.851973 
+z
+" clip-path="url(#pa809430a83)" style="fill: #f5e5d7; stroke: #9a4827; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 18.872035 135.31112 
+L 293.742658 135.31112 
+" clip-path="url(#pa809430a83)" style="fill: none; stroke: #23685d; stroke-width: 4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 307.450116 135.31112 
+L 582.320739 135.31112 
+" clip-path="url(#pa809430a83)" style="fill: none; stroke: #9a4827; stroke-width: 4; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font: 700 14px 'DejaVu Sans'; text-anchor: middle" x="47.729843" y="97.10617" transform="rotate(-0 47.729843 97.10617)">A</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="47.729843" y="55.246075" transform="rotate(-0 47.729843 55.246075)">0</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 700 14px 'DejaVu Sans'; text-anchor: middle" x="119.874363" y="97.10617" transform="rotate(-0 119.874363 97.10617)">C</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="119.874363" y="55.246075" transform="rotate(-0 119.874363 55.246075)">1</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 700 14px 'DejaVu Sans'; text-anchor: middle" x="192.018884" y="97.10617" transform="rotate(-0 192.018884 97.10617)">G</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="192.018884" y="55.246075" transform="rotate(-0 192.018884 55.246075)">2</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 700 14px 'DejaVu Sans'; text-anchor: middle" x="264.163404" y="97.10617" transform="rotate(-0 264.163404 97.10617)">T</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="264.163404" y="55.246075" transform="rotate(-0 264.163404 55.246075)">3</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 700 14px 'DejaVu Sans'; text-anchor: middle" x="336.307925" y="97.10617" transform="rotate(-0 336.307925 97.10617)">A</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="336.307925" y="55.246075" transform="rotate(-0 336.307925 55.246075)">4</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 700 14px 'DejaVu Sans'; text-anchor: middle" x="408.452445" y="97.10617" transform="rotate(-0 408.452445 97.10617)">C</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="408.452445" y="55.246075" transform="rotate(-0 408.452445 55.246075)">5</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 700 14px 'DejaVu Sans'; text-anchor: middle" x="480.596966" y="97.10617" transform="rotate(-0 480.596966 97.10617)">A</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="480.596966" y="55.246075" transform="rotate(-0 480.596966 55.246075)">6</text>
+   </g>
+   <g id="text_15">
+    <text style="font: 700 14px 'DejaVu Sans'; text-anchor: middle" x="552.741486" y="97.10617" transform="rotate(-0 552.741486 97.10617)">T</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #382c23; font: 10px 'DejaVu Sans'; text-anchor: middle" x="552.741486" y="55.246075" transform="rotate(-0 552.741486 55.246075)">7</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #23685d; font: 10px 'DejaVu Sans'; text-anchor: middle" x="155.946623" y="157.702192" transform="rotate(-0 155.946623 157.702192)">Cửa sổ bắt đầu ở 0</text>
+   </g>
+   <g id="text_18">
+    <text style="font: 700 10px 'DejaVu Sans'; text-anchor: middle" x="155.946623" y="192.306576" transform="rotate(-0 155.946623 192.306576)">ACGT so với ACGT</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #23685d; font: 10px 'DejaVu Sans'; text-anchor: middle" x="155.946623" y="219.447269" transform="rotate(-0 155.946623 219.447269)">0 vị trí sai</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #9a4827; font: 10px 'DejaVu Sans'; text-anchor: middle" x="444.524705" y="157.702192" transform="rotate(-0 444.524705 157.702192)">Cửa sổ bắt đầu ở 4</text>
+   </g>
+   <g id="text_21">
+    <text style="font: 700 10px 'DejaVu Sans'; text-anchor: middle" x="444.524705" y="192.306576" transform="rotate(-0 444.524705 192.306576)">ACAT so với ACGT</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #9a4827; font: 10px 'DejaVu Sans'; text-anchor: middle" x="444.524705" y="219.447269" transform="rotate(-0 444.524705 219.447269)">1 vị trí sai</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #382c23; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="13.821918" y="22.677243" transform="rotate(-0 13.821918 22.677243)">Vị trí trên tham chiếu (bắt đầu từ 0)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa809430a83">
+   <rect x="3.00024" y="3.00024" width="598.79952" height="274.79952"/>
+  </clipPath>
+ </defs>
+</svg>

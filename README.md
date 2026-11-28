@@ -1,6 +1,6 @@
 # Bàn học Tin sinh học
 
-Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý dữ liệu sinh học. Mỗi học phần có ví dụ tính tay, mã thực hành, bài đổi dữ liệu và tiêu chí tự kiểm. Mười hai đồ án đi từ một bản ghi trình tự đến QC, thuật toán, RNA-seq, hệ biểu sinh và cấu trúc protein. Có thể chọn lịch 12 tuần tăng cường hoặc 24 tuần.
+Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý dữ liệu sinh học. Mỗi học phần có ví dụ tính tay, mã thực hành, bài đổi dữ liệu và tiêu chí tự kiểm. Hai mươi bốn đồ án đi từ một bản ghi trình tự đến QC, thuật toán, RNA-seq, hệ biểu sinh và cấu trúc protein. Có thể chọn lịch 12 tuần tăng cường hoặc 24 tuần.
 
 [Mở Bàn học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html) · [Vào xưởng đồ án](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects) · [Đọc hướng dẫn và kết quả kiểm định](KIEM-DINH.md)
 
@@ -8,7 +8,7 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 
 Để dùng ngoại tuyến, tải và giải nén repository, rồi mở `index.html` trong trình duyệt. Tiến độ và câu trả lời được lưu trong trình duyệt đang dùng. DA01–DA05 tải ZIP có kiểm SHA256. DA06–DA12 nhúng đầu vào cho người học mở trực tiếp trên Colab và sử dụng tệp trong gói khi chạy sau khi giải nén. Chọn môi trường CPU, chạy từng ô và so kết quả với bảng đáp án sau khi đã tự dự đoán.
 
-## Mười hai đồ án nghiên cứu
+## Hai mươi bốn đồ án nghiên cứu
 
 | Mã | Đề và hình minh họa | Câu hỏi nghiên cứu | Thực hành |
 |---|---|---|---|
@@ -24,8 +24,20 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 | DA10 | [DA10 · Làm giàu chức năng khi thay đổi tập nền](06_Learning_Web/study-projects/DA10/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA10) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA10.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA10.zip) |
 | DA11 | [DA11 · Methyl hóa vùng phụ thuộc cách đặt trọng số](06_Learning_Web/study-projects/DA11/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA11) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA11.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA11.zip) |
 | DA12 | [DA12 · Từ tọa độ tinh thể đến bản đồ tiếp xúc crambin](06_Learning_Web/study-projects/DA12/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA12) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA12.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA12.zip) |
+| DA13 | [DA13 · Chấm cửa sổ motif dưới hai phân bố nền](06_Learning_Web/study-projects/DA13/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA13) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA13.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA13.zip) |
+| DA14 | [DA14 · Độ phủ có thay đổi cách đọc điểm căn chỉnh?](06_Learning_Web/study-projects/DA14/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA14) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA14.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA14.zip) |
+| DA15 | [DA15 · Từ bốn đoạn rbcL đến cây UPGMA có thước đo](06_Learning_Web/study-projects/DA15/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA15) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA15.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA15.zip) |
+| DA16 | [DA16 · Bootstrap theo người hiến trên dữ liệu airway](06_Learning_Web/study-projects/DA16/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA16) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA16.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA16.zip) |
+| DA17 | [DA17 · Họ kiểm định và quyết định sau hiệu chỉnh FDR](06_Learning_Web/study-projects/DA17/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA17) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA17.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA17.zip) |
+| DA18 | [DA18 · Lệch thành phần thư viện và trung vị tỷ số](06_Learning_Web/study-projects/DA18/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA18) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA18.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA18.zip) |
+| DA19 | [DA19 · Giải ngược một phổ khối tiền tố có nhiều nghiệm](06_Learning_Web/study-projects/DA19/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA19) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA19.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA19.zip) |
+| DA20 | [DA20 · Chồng khít cấu trúc crambin và phát hiện độ lệch cục bộ](06_Learning_Web/study-projects/DA20/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA20) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA20.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA20.zip) |
+| DA21 | [DA21 · Chọn ngưỡng trước khi mở họ protein giữ lại](06_Learning_Web/study-projects/DA21/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA21) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA21.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA21.zip) |
+| DA22 | [DA22 · Ghép RNA–protein và đảo dấu tương quan giữa hai nhóm](06_Learning_Web/study-projects/DA22/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA22) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA22.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA22.zip) |
+| DA23 | [DA23 · Tương tác dòng cây × môi trường và đơn vị quan sát](06_Learning_Web/study-projects/DA23/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA23) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA23.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA23.zip) |
+| DA24 | [DA24 · Tổng hợp bằng chứng từ ba đoàn hệ có kết quả trái chiều](06_Learning_Web/study-projects/DA24/BAO-CAO.md) | [Đọc hướng dẫn và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA24) | [Chạy notebook](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA24.ipynb) · [Tải ZIP](06_Learning_Web/goi-do-an/DA24.zip) |
 
-## HP01–HP18
+## HP01–HP45
 
 | Mã | Bài giảng | Notebook |
 |---|---|---|
@@ -47,6 +59,33 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 | HP16 | [Học máy trong sinh học](01_Master_Curriculum/Bai-giang/HP16.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/04_Practical_Labs/HP16-thuc-hanh.ipynb) |
 | HP17 | [Nghiên cứu tái lập và quy trình phân tích](01_Master_Curriculum/Bai-giang/HP17.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/04_Practical_Labs/HP17-thuc-hanh.ipynb) |
 | HP18 | [Phương pháp nghiên cứu và dự án tổng hợp](01_Master_Curriculum/Bai-giang/HP18.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/04_Practical_Labs/HP18-thuc-hanh.ipynb) |
+| HP19 | [Tìm gần đúng bằng hạt giống và xác minh](01_Master_Curriculum/Bai-giang/HP19.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP19.ipynb) |
+| HP20 | [Từ ma trận đếm đến điểm log-odds](01_Master_Curriculum/Bai-giang/HP20.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP20.ipynb) |
+| HP21 | [Lắp chuỗi bằng đường Euler và kiểm ngược phổ](01_Master_Curriculum/Bai-giang/HP21.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP21.ipynb) |
+| HP22 | [Căn chỉnh toàn cục và truy ngược đường đi](01_Master_Curriculum/Bai-giang/HP22.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP22.ipynb) |
+| HP23 | [Căn chỉnh cục bộ, điểm dừng và độ phủ](01_Master_Curriculum/Bai-giang/HP23.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP23.ipynb) |
+| HP24 | [Từ ma trận khoảng cách đến cây UPGMA](01_Master_Curriculum/Bai-giang/HP24.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP24.ipynb) |
+| HP25 | [Ghép cặp mẫu và kiểm tra khả năng tách hiệu ứng](01_Master_Curriculum/Bai-giang/HP25.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP25.ipynb) |
+| HP26 | [Bootstrap theo cặp và khoảng phần trăm](01_Master_Curriculum/Bai-giang/HP26.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP26.ipynb) |
+| HP27 | [Hiệu chỉnh Benjamini–Hochberg và họ giả thuyết](01_Master_Curriculum/Bai-giang/HP27.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP27.ipynb) |
+| HP28 | [Quét tọa độ để tính giao của hai lớp vùng BED](01_Master_Curriculum/Bai-giang/HP28.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP28.ipynb) |
+| HP29 | [Chuẩn hóa RNA-seq bằng trung vị của các tỷ số](01_Master_Curriculum/Bai-giang/HP29.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP29.ipynb) |
+| HP30 | [Gộp tỷ lệ methyl hóa và nhận diện đảo chiều](01_Master_Curriculum/Bai-giang/HP30.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP30.ipynb) |
+| HP31 | [Làm giàu chức năng với đúng tập gene nền](01_Master_Curriculum/Bai-giang/HP31.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP31.ipynb) |
+| HP32 | [Độ bảo tồn trong căn chỉnh nhiều protein](01_Master_Curriculum/Bai-giang/HP32.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP32.ipynb) |
+| HP33 | [Kiểm tra giả định độc lập của hồ sơ vị trí](01_Master_Curriculum/Bai-giang/HP33.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP33.ipynb) |
+| HP34 | [Từ phổ khối đến các đường đi peptide](01_Master_Curriculum/Bai-giang/HP34.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP34.ipynb) |
+| HP35 | [Chồng tọa độ và đọc RMSD](01_Master_Curriculum/Bai-giang/HP35.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP35.ipynb) |
+| HP36 | [Hiệu chuẩn xác suất dự báo](01_Master_Curriculum/Bai-giang/HP36.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP36.ipynb) |
+| HP37 | [Ngưỡng quyết định và kiểm định theo nhóm](01_Master_Curriculum/Bai-giang/HP37.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP37.ipynb) |
+| HP38 | [Hai câu hỏi trong mô hình Markov ẩn](01_Master_Curriculum/Bai-giang/HP38.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP38.ipynb) |
+| HP39 | [Khoảng cách biểu hiện và phân cụm phân cấp](01_Master_Curriculum/Bai-giang/HP39.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP39.ipynb) |
+| HP40 | [Tự dựng trục chính từ bảng biểu hiện](01_Master_Curriculum/Bai-giang/HP40.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP40.ipynb) |
+| HP41 | [Ghép mẫu đa omics và nghịch lý tương quan gộp](01_Master_Curriculum/Bai-giang/HP41.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP41.ipynb) |
+| HP42 | [Đọc mạng chức năng qua đường nối và độ bền](01_Master_Curriculum/Bai-giang/HP42.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP42.ipynb) |
+| HP43 | [Tương tác nhóm × thời điểm trong số đo ghép cặp](01_Master_Curriculum/Bai-giang/HP43.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP43.ipynb) |
+| HP44 | [Mẫu số và độ nhạy của bằng chứng kiểu hình](01_Master_Curriculum/Bai-giang/HP44.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP44.ipynb) |
+| HP45 | [Tổng hợp hiệu ứng và kiểm tra độ nhạy giữa nghiên cứu](01_Master_Curriculum/Bai-giang/HP45.md) | [Mở trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP45.ipynb) |
 
 ## Mã nguồn và nguồn dữ liệu
 

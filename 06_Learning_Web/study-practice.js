@@ -213,7 +213,7 @@ window.studyPractice = {
    "notebook": "colab/HP08.ipynb",
    "trace": [
     "Trong bộ (20,20,100), hai số đầu nói về đoạn căn chỉnh, số cuối là cả truy vấn.",
-    "Tính identity = 20/20 và cover = 20/100. Cùng một tử số 20 ở ca này nhưng ý nghĩa hai tỷ số khác nhau.",
+    "Tính identity = 20/20 và cover = 20/100. Ca này mỗi cột căn có một base query. Khi query có gap, hãy đếm vị trí query thực, và lấy hợp tọa độ nếu nhiều HSP chồng nhau.",
     "Trong bộ (72,80,100), 8/80 cột còn lại khác. Thay riêng độ dài truy vấn chỉ ảnh hưởng cover."
    ],
    "codeAnchor": "hp08-05",

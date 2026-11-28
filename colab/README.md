@@ -21,8 +21,20 @@ Với DA01–DA05 trong bảng đầu, chọn **Runtime → Run all** để tả
 | DA10 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA10) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA10.ipynb) |
 | DA11 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA11) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA11.ipynb) |
 | DA12 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA12) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA12.ipynb) |
+| DA13 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA13) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA13.ipynb) |
+| DA14 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA14) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA14.ipynb) |
+| DA15 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA15) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA15.ipynb) |
+| DA16 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA16) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA16.ipynb) |
+| DA17 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA17) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA17.ipynb) |
+| DA18 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA18) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA18.ipynb) |
+| DA19 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA19) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA19.ipynb) |
+| DA20 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA20) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA20.ipynb) |
+| DA21 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA21) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA21.ipynb) |
+| DA22 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA22) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA22.ipynb) |
+| DA23 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA23) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA23.ipynb) |
+| DA24 | [Đề và hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects/DA24) | [Mở Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/DA24.ipynb) |
 
-## 18 bài thực hành theo học phần
+## 45 bài thực hành theo học phần
 
 Mở notebook của bài đang đọc, ghi dự đoán trước khi chạy, rồi đổi một đầu vào để kiểm lại.
 
@@ -44,3 +56,30 @@ Mở notebook của bài đang đọc, ghi dự đoán trước khi chạy, rồ
 - [HP16 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP16.ipynb)
 - [HP17 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP17.ipynb)
 - [HP18 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP18.ipynb)
+- [HP19 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP19.ipynb)
+- [HP20 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP20.ipynb)
+- [HP21 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP21.ipynb)
+- [HP22 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP22.ipynb)
+- [HP23 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP23.ipynb)
+- [HP24 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP24.ipynb)
+- [HP25 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP25.ipynb)
+- [HP26 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP26.ipynb)
+- [HP27 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP27.ipynb)
+- [HP28 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP28.ipynb)
+- [HP29 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP29.ipynb)
+- [HP30 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP30.ipynb)
+- [HP31 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP31.ipynb)
+- [HP32 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP32.ipynb)
+- [HP33 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP33.ipynb)
+- [HP34 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP34.ipynb)
+- [HP35 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP35.ipynb)
+- [HP36 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP36.ipynb)
+- [HP37 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP37.ipynb)
+- [HP38 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP38.ipynb)
+- [HP39 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP39.ipynb)
+- [HP40 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP40.ipynb)
+- [HP41 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP41.ipynb)
+- [HP42 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP42.ipynb)
+- [HP43 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP43.ipynb)
+- [HP44 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP44.ipynb)
+- [HP45 · thực hành có giải thích](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/HP45.ipynb)

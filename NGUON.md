@@ -36,9 +36,9 @@ Giáo trình của David A. Hendrix được Oregon State University xuất bả
 
 Bảng FASTA dùng trong bài nhập môn có manifest riêng. [Hồ sơ dữ liệu thực hành](04_Practical_Labs/data/manifest.tsv)
 
-## Dữ liệu của bảy đồ án mở rộng
+## Dữ liệu của DA06–DA24
 
-DA09 dùng trình tự lục lạp có accession NCBI RefSeq. DA12 dùng cấu trúc crambin 1CRN của RCSB PDB. DA06, DA07, DA08, DA10 và DA11 dùng dữ liệu mô phỏng ghi rõ trong gói. Từng báo cáo giải thích nguồn, quy ước và giới hạn.
+DA09 dùng trình tự lục lạp có accession NCBI RefSeq. DA12 dùng cấu trúc crambin 1CRN của RCSB PDB. DA06, DA07, DA08, DA10 và DA11 dùng dữ liệu mô phỏng ghi rõ trong gói. Từng báo cáo giải thích nguồn, quy ước và giới hạn. DA15 dùng trình tự rbcL, DA16 dùng bốn cặp của GSE52778 và DA20 dùng tọa độ của 1CRN. Chín gói khác trong DA13–DA24 dùng bảng mô phỏng để kiểm phương pháp bằng tay.
 
 - [DA06 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA06/BAO-CAO.md)
 
@@ -53,3 +53,27 @@ DA09 dùng trình tự lục lạp có accession NCBI RefSeq. DA12 dùng cấu t
 - [DA11 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA11/BAO-CAO.md)
 
 - [DA12 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA12/BAO-CAO.md)
+
+- [DA13 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA13/BAO-CAO.md)
+
+- [DA14 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA14/BAO-CAO.md)
+
+- [DA15 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA15/BAO-CAO.md)
+
+- [DA16 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA16/BAO-CAO.md)
+
+- [DA17 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA17/BAO-CAO.md)
+
+- [DA18 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA18/BAO-CAO.md)
+
+- [DA19 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA19/BAO-CAO.md)
+
+- [DA20 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA20/BAO-CAO.md)
+
+- [DA21 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA21/BAO-CAO.md)
+
+- [DA22 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA22/BAO-CAO.md)
+
+- [DA23 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA23/BAO-CAO.md)
+
+- [DA24 · nguồn, cách sử dụng và hình minh họa](06_Learning_Web/study-projects/DA24/BAO-CAO.md)
