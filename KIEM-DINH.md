@@ -49,6 +49,12 @@ Notebook học phần · 45 tệp, 208 ô mã đã chạy trên Colab. [Dấu v�
 
 ZIP đồ án chuyên sâu · 12 tệp, 60 ô mã đã chạy trên Colab. [Dấu vân tay và kết quả theo mã](07_Research_Projects/Kiem-dinh-Colab/DA13-DA24-Colab.json)
 
+## Thực hành trực tiếp bằng dữ liệu trong sổ
+
+24 sổ tự làm và 24 sổ mẫu chạy trên máy chủ Colab. Đầu vào được nhúng trong mã. [Kiểm 24 sổ tự làm](colab/kiem-dinh-xuong-du-lieu-trong-ram.json) · [Kiểm 24 sổ mẫu](07_Research_Projects/Kiem-dinh-Colab/DA01-DA24-du-lieu-nhung-Colab.json). Các lần kiểm ZIP bên trên dành cho gói học ngoại tuyến.
+
+Đã chạy đủ bốn ô R của sổ airway trên Colab và đối chiếu cả 509.416 số đếm nhúng với nguồn Bioconductor. [Biên nhận sổ R](colab/kiem-dinh-airway-trong-ram.json).
+
 ## Tự làm từ ZIP trên Colab
 
 Đã chạy 12 sổ tự làm từ đúng ZIP người học, kiểm lần chạy chưa mở mốc, bài thiếu trường, bài khớp và bài sai một trường phụ. [Biên nhận theo đồ án](07_Research_Projects/Kiem-dinh-Colab/DA13-DA24-tu-lam-Colab.json)

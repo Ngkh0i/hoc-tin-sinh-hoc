@@ -1,0 +1,26 @@
+{
+ "notebook": "Xuong-airway-R.ipynb",
+ "kernel": "ir",
+ "scope": "full notebook",
+ "platform": "Google Colab managed CPU",
+ "cells": [
+  "bang",
+  "goi",
+  "mau-r",
+  "tu-viet"
+ ],
+ "input_comparison": {
+  "notebook": "Xuong-airway-R.ipynb",
+  "sha256": "cc74d820cdd8ac17502ac66e6777bee6e86585b847b3ab63a6dc191d5ecfa377",
+  "source": "Bioconductor airway 1.30.0 (GSE52778)",
+  "equal_entries": 509416,
+  "equal_ids": true,
+  "equal_metadata": [
+   "cell",
+   "dex"
+  ],
+  "gene_rows": 63677,
+  "samples": 8,
+  "rds_bytes": 322280
+ }
+}

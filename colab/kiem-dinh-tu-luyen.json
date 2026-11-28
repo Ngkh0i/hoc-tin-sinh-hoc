@@ -16,7 +16,7 @@
     "utc": "2026-11-28T12:01:32.140410+00:00"
   },
   "B01-B24-bai-17-24": {
-    "sha256": "82906b23e4ab8a52ede5e25b1b1b02a05e2d545c3969e2182bfe387043a31702",
+    "sha256": "1baad63b9d04132a0098073d0a08d4e2912a0c6b0aa1dac7fcda22f383f608f2",
     "cells": 8,
     "plots": [
       {
@@ -30,7 +30,7 @@
     ],
     "notebook": "B01-B24-bai-17-24",
     "platform": "Google Colab managed CPU",
-    "utc": "2026-11-28T12:05:38.925035+00:00"
+    "utc": "2026-11-28T15:16:11.830179+00:00"
   },
   "Ba-buoi-thuc-hanh": {
     "sha256": "3cc351df9b2885263e8e72e21ff30a1ce46e0842fde9e74a88ce49c406d67c0c",
@@ -385,11 +385,11 @@
     "utc": "2026-11-28T12:01:37.915818+00:00"
   },
   "Vi-du-bac-cau": {
-    "sha256": "d059562ebe51bf906c314fefab665db933f1c01100aabdbb431afa01d52e4a0f",
+    "sha256": "1785adcef723251aa3aebfb490174492dd21a370de5e2ce6ba940ffcf98f652c",
     "cells": 49,
     "plots": [],
     "notebook": "Vi-du-bac-cau",
     "platform": "Google Colab managed CPU",
-    "utc": "2026-11-28T12:02:33.646844+00:00"
+    "utc": "2026-11-28T15:21:00.732813+00:00"
   }
 }

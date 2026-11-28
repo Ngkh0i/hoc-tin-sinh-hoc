@@ -56,9 +56,8 @@ def run(output, binary):
     files = [WEB/"goi-do-an"/(i+".zip") for i in ids]
     expected = {}
     for key, path in zip(ids, files):
-        notebook = (WEB/"colab"/(key+".ipynb")).read_bytes()
         with ZipFile(path) as archive:
-            assert archive.read(key+".ipynb") == notebook
+            notebook = archive.read(key+".ipynb")
         expected[key] = {"zip":digest(path), "notebook":hashlib.sha256(notebook).hexdigest()}
     print("Requesting Colab CPU", flush=True)
     client.call("new", timeout=200)

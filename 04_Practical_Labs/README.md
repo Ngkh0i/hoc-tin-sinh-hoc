@@ -1,12 +1,12 @@
 # Từ một tệp FASTA đến bảng có thể kiểm tra
 
-**Notebook theo học phần.** Tải notebook trên từng trang HP01–HP18 hoặc mở tệp .ipynb tương ứng tại thư mục này. Trên Colab, vào File → Upload notebook. HP02 dùng tên HP02-mach-va-khung-doc.ipynb. HP10 có thêm [script base R](HP10-thong-ke.R) để vẽ sáu điểm dữ liệu và kiểm hiện tượng nhiễu do lô.
+**Notebook theo học phần.** [Mở ba buổi FASTA trực tiếp trên Colab](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/Ba-buoi-thuc-hanh.ipynb). Mỗi ô đã có dữ liệu để đếm bản ghi, tính GC và thử đếm k-mer. Nếu học theo mã HP, [chọn sổ Colab của học phần](../06_Learning_Web/colab/README.md). HP10 có thêm [script base R](HP10-thong-ke.R) để vẽ sáu điểm dữ liệu và kiểm hiện tượng nhiễu do lô.
 
 **Câu hỏi thực hành.** Một nhóm gửi cho bạn nhiều đoạn DNA trong cùng một tệp. Trước khi so sánh chúng, làm sao biết mỗi dòng kết quả thuộc đoạn nào, đoạn nào còn thiếu dữ liệu và bộ đếm có nối nhầm hai đoạn với nhau?
 
 Ba buổi ngắn dưới đây tạo ra hai sản phẩm dùng lại được ở học phần căn chỉnh trình tự (alignment): bảng kiểm tra chất lượng theo bản ghi và bảng tần số k-mer. Các chuỗi BR/T là ví dụ tự soạn cho tình huống thực vật giả lập. Bản ghi thật ở cuối bài có tên loài, bộ phận tế bào và phiên bản riêng.
 
-## Chuẩn bị
+<details><summary>Chuẩn bị khi chạy ngoại tuyến bằng Python</summary>
 
 Giải nén, mở thư mục chứa `starter.py`. Trên Windows, gõ `powershell` vào thanh địa chỉ của File Explorer rồi nhấn Enter. Các lệnh bên dưới chạy trong cửa sổ đó. Cần Python 3.8 trở lên, chỉ dùng thư viện chuẩn. Nếu máy nhận lệnh `py` thay cho `python`, dùng `py` ở đầu mỗi lệnh. Mỗi câu lệnh là một lần chạy.
 
@@ -20,7 +20,11 @@ Giải nén, mở thư mục chứa `starter.py`. Trên Windows, gõ `powershell
 | `expected/` | Đáp án bảng cho từng bộ dữ liệu; mở sau khi ghi dự đoán |
 | `verify.py` và `solution.py` | Kiểm tra tự động và lời giải tham khảo |
 
+</details>
+
 ## M00 · Nhận dữ liệu và lập phiếu nguồn · 20 phút
+
+[Mở ô đếm bản ghi](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/Ba-buoi-thuc-hanh.ipynb#scrollTo=m00-records) · [Mở ô kiểm dấu vân tay](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/Ba-buoi-thuc-hanh.ipynb#scrollTo=m00-transfer).
 
 1. Mở `practice.fasta` bằng trình soạn thảo. Đếm số dòng bắt đầu bằng `>`. So sánh với số dòng chứa base. Giải thích vì sao hai con số có thể khác nhau.
 2. Mở `manifest.tsv`. TSV dùng dấu tab để ngăn các cột. Tìm dòng `practice.fasta` và tự viết một dòng mô tả gồm tệp, nguồn, phiên bản, số bản ghi. Tìm dòng chứa dữ liệu công khai và chép nguyên mã có phần số sau dấu chấm.
@@ -34,6 +38,8 @@ python verify.py --manifest-only
 **Điều kiện sang M01.** Chỉ đúng 4 bản ghi trong tệp luyện tập, phân biệt được dữ liệu mô phỏng với dữ liệu công khai, và tìm đúng mã có phiên bản cho lục lạp. Nếu đếm thừa, so lại `>BR01` với hai dòng base ngay phía dưới rồi đếm trên tệp `transfer.fasta`.
 
 ## M01 · Từ ký hiệu đến số đo · 35–45 phút
+
+[Mở ô tính GC của BR01](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/Ba-buoi-thuc-hanh.ipynb#scrollTo=m01-gc) · [Đổi dữ liệu](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/Ba-buoi-thuc-hanh.ipynb#scrollTo=m01-transfer).
 
 Trong bài này, A, C, G, T là base xác định. N đại diện cho base chưa biết. Chiều dài tính cả N. Mẫu số của **GC% trên các base xác định** bằng tổng số A, C, G, T. Khi mẫu không có base xác định, giá trị báo cáo là `NA`. Hãy ghi quy ước này vào phương pháp vì một công cụ khác có thể chọn mẫu số khác.
 
@@ -57,6 +63,8 @@ python verify.py --script starter.py --dataset transfer --mode qc
 ```
 
 ## M02 · Từ chuỗi đến cửa sổ chồng lấp · 35–45 phút
+
+[Mở ô đếm các cửa sổ chồng lấp](https://colab.research.google.com/github/Ngkh0i/hoc-tin-sinh-hoc/blob/main/colab/Ba-buoi-thuc-hanh.ipynb#scrollTo=m02-overlap).
 
 k-mer là một đoạn liên tiếp dài k. Với một chuỗi tuyến tính dài L, số vị trí bắt đầu là `max(0, L-k+1)`. Ở bài này, mỗi cửa sổ dịch một base, chỉ đọc chiều đã cho, và bỏ từng cửa sổ có N. Giữ nguyên N trong chuỗi khi trượt. Xóa N trước sẽ tạo ra những cặp base kề nhau giả tạo. Mỗi bản ghi có bộ đếm riêng.
 

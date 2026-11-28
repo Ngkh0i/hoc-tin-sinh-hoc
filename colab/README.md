@@ -1,6 +1,6 @@
 # Notebook thực hành trên Google Colab
 
-Với DA01–DA05 trong bảng đầu, chọn **Runtime → Run all** để tải gói có kiểm SHA256. DA06–DA12 có sẵn bản dữ liệu nhỏ trong notebook. Mỗi học phần cũng có một notebook ngắn để thay đầu vào và đọc kết quả.
+Chọn **Runtime → Run all** trên Colab. Cả 24 đồ án có sẵn dữ liệu trong ô mã. ZIP là lựa chọn cho người muốn thực hành ngoại tuyến. Mỗi học phần cũng có một notebook ngắn để thay đầu vào và đọc kết quả.
 
 | Đồ án | Câu hỏi | Mở và chạy |
 |---|---|---|

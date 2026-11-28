@@ -1,0 +1,326 @@
+{
+ "python": "3.13.18",
+ "utc": "2026-11-28T15:18:22.363669+00:00",
+ "rows": [
+  {
+   "id": "DA01",
+   "notebook": "Xuong-ZIP-DA01.ipynb",
+   "notebook_sha256": "fc68b00988db9a00550830d2448779b9b7bb6e385d99b2d42c5c13c2e448b441",
+   "zip_sha256": "d60c2d63fc8e3ee06820866387328df5e79146a470e48ceb0036a276c24d8afb",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "records.tsv": "8aced344a600d9a2fcbf7ac71cc789b6c36a27f2f8c7c37c4109d5e227d2f3f9",
+    "transcripts.fasta": "de7ddcbc36d1e5d82cac0f4d5522bcd05ac1bd0bb3d0fafd1ac5e5b27ac7c65d"
+   }
+  },
+  {
+   "id": "DA02",
+   "notebook": "Xuong-ZIP-DA02.ipynb",
+   "notebook_sha256": "d030ea08502c29e3fdca9c152b920c6e5efdf5484b5760487f51745d78043c22",
+   "zip_sha256": "79b43f61f28dc600b49ddf5d9a82e18b869bd60c8a52f79b67fb76c7e22a43aa",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "rbcl_300.fasta": "3ff9540f7f4610bba3d87fdd0a5de2fff22c17dd45e6d31c422932d015283058",
+    "records.tsv": "20e2c9410c0a59bf0f7a681e4e2e5e6915dd6fae765f695c276046cf34581ec7"
+   }
+  },
+  {
+   "id": "DA03",
+   "notebook": "Xuong-ZIP-DA03.ipynb",
+   "notebook_sha256": "37a58d2161d36e0a134ead6534a584262f6d0874b44238b7b310349a715ea0a7",
+   "zip_sha256": "753b99554120ad27897bb8a857f503889ea4948ceffd53d644c88ad61f9c5456",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "pileup.tsv": "b92a9975aab10f17b83563cc32c060d7519bbf4ef271d254e3bc4ffe20c6a19e",
+    "truth.tsv": "67de5636911b6b402ee6e5930647321361268608cd898a043640056f414c9c98"
+   }
+  },
+  {
+   "id": "DA04",
+   "notebook": "Xuong-ZIP-DA04.ipynb",
+   "notebook_sha256": "4150e771aa1cb3c44c7aedcb2f837fc16476296399748171bbecf491e82b7989",
+   "zip_sha256": "64ddac6516832a8a327e255254eb412e815f9f1dfc233a53db64e2d116c3fd92",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "counts.tsv": "fb59465d8d03c5e98329f587ed7d3a1bb6f69079b848603a3f7ce2b6b18e03e3",
+    "samples.tsv": "4cfe6d8c286a40689b1e4edb2cc3417b065f743b93c2112c21ac97e979b1d7b7"
+   }
+  },
+  {
+   "id": "DA05",
+   "notebook": "Xuong-ZIP-DA05.ipynb",
+   "notebook_sha256": "8bae2bc0a27ce778c7dc1b3cc530b634ee328c57ce45a6b7623026a01f07d134",
+   "zip_sha256": "e69eb5c2cab3cbb8cc1dd8b804f98e601fbe19f75d8f5a1958e5dacd3adcab92",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "residues.tsv": "aa48aaadab91bbe9db7cb5e052451a751b7b31aa091b914d3368b46f31c880f9"
+   }
+  },
+  {
+   "id": "DA06",
+   "notebook": "Xuong-ZIP-DA06.ipynb",
+   "notebook_sha256": "458db3260d50e2c91bfc78437e5f4b106741311a20d2f984582faa284befc148",
+   "zip_sha256": "235fb8abbaf1a82a6ca0ab71a7c3449cbb8818f814b5f81368ebaedee8353603",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "reads.fastq": "e0632e3631e2da0bed18db05c58acaf8b3f46d2d7e1001f9180bc7d010927ddd"
+   }
+  },
+  {
+   "id": "DA07",
+   "notebook": "Xuong-ZIP-DA07.ipynb",
+   "notebook_sha256": "f3c913eeb4f6ff097cd80e21c9be08f009359e385545a60288a5284f56f5e6bd",
+   "zip_sha256": "a0e932e2ed21e16508a92e930e353d2527fa02fa81d78bd65b042839d6483059",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "kmers.tsv": "81b8c643fab9ff35556d6770e0973d1e98a13624c664e2365635b5ecd769f0c8"
+   }
+  },
+  {
+   "id": "DA08",
+   "notebook": "Xuong-ZIP-DA08.ipynb",
+   "notebook_sha256": "e7c32b2f270867aae22059d6a740baedae463d41c9a368ebba367d7845ccabcb",
+   "zip_sha256": "26dda08bfb5c188869724374bb53bb257b33314afb9a25f3d2d90b34796ec989",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "peaks.bed": "69d7a147fc272df68702b77bca6e9df53885357a64b3f92cef09b942eb4e2d72",
+    "targets.bed": "1de4b6bc93bcac9c4c719ece6ff9ad970a6d2ff4df97f659a2415c8c9b12ddd9"
+   }
+  },
+  {
+   "id": "DA09",
+   "notebook": "Xuong-ZIP-DA09.ipynb",
+   "notebook_sha256": "9acd30db8ae8e8c06c6afeaa8830165463920ae8792123b985631954ee2aa370",
+   "zip_sha256": "9ce0fb5dbd793a50cffd6f839f655e329e426a865873bd4d683ac2abd5815684",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "rbcl_300.fasta": "3ff9540f7f4610bba3d87fdd0a5de2fff22c17dd45e6d31c422932d015283058",
+    "records.tsv": "20e2c9410c0a59bf0f7a681e4e2e5e6915dd6fae765f695c276046cf34581ec7"
+   }
+  },
+  {
+   "id": "DA10",
+   "notebook": "Xuong-ZIP-DA10.ipynb",
+   "notebook_sha256": "fd3fd1447b273d5dc301be3e90f71076ac4ed9bce8abb97be8bc49f9bdff91b9",
+   "zip_sha256": "5b761827162eab44e8ec5c7a10e94f7d52f3a64cde3f93e0042b9edea04732aa",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "genes.tsv": "74b3c2f0d4b0ac6193be98a084872a0ee701690fe60bcd4bcc5e080c708e0858"
+   }
+  },
+  {
+   "id": "DA11",
+   "notebook": "Xuong-ZIP-DA11.ipynb",
+   "notebook_sha256": "8b7683fbb5bea94fdebfa5599edb9e703295a07843fc79ecf7ca3ff54f59587c",
+   "zip_sha256": "34d3cfb382e4a5002463ccf5a36ce4d74c161e2489600c191aee958977889e94",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "counts.tsv": "c79aae3efeff2f23e29bd1e17f9166f1569d7af64b38fb25c1a6d5bbff639136"
+   }
+  },
+  {
+   "id": "DA12",
+   "notebook": "Xuong-ZIP-DA12.ipynb",
+   "notebook_sha256": "a70c31daa42d7aa86ec4a018faae9909f0c3d9d22224f124c838cae9b11349ef",
+   "zip_sha256": "7d07b8647ca582a22da06b4b7a7f28916e199e878b30e30e16aa6eed281628a3",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "ca.tsv": "a71adc3d14339700b81773ee88a42ea8f31de3d6e6675c844a98b2253b06fb73"
+   }
+  },
+  {
+   "id": "DA13",
+   "notebook": "Xuong-ZIP-DA13.ipynb",
+   "notebook_sha256": "7275b488a99bf8f51e7ad9469ec074976805527964d0f6befd861a9e96764fa8",
+   "zip_sha256": "149959659efe12bc6a95efe22665458ae6e69931487193f1f204f2a013ac3966",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "54c1de9334dcf8c5d2b42cce1e17655d5357f2584f9beb68e452b83909629a7d"
+   }
+  },
+  {
+   "id": "DA14",
+   "notebook": "Xuong-ZIP-DA14.ipynb",
+   "notebook_sha256": "fe1c72a90653056d70f70dc24b9560826faa1f347c68473300f747b75527ea64",
+   "zip_sha256": "ad8be4469ee2baadde623e99b3d0d2628520a51d137e0b216e75bbdc4c461a8a",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "b946185a1bd3e42f2c924ada5b31312d3ce9159cef0cb5e80c2a3c1756620301"
+   }
+  },
+  {
+   "id": "DA15",
+   "notebook": "Xuong-ZIP-DA15.ipynb",
+   "notebook_sha256": "e0348af44d9a3ebd444524177b508e7ba3c7aa890f88e7642bd40910c651c946",
+   "zip_sha256": "df5af607011020517ef1e7d96c384ce5a60fd34ab725469ea7b14db6e34ed10f",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "fcc2f1658848a2d0b7f8c125dd5fbca4210b3ac80c29462f6a80bdfd3caadfc5"
+   }
+  },
+  {
+   "id": "DA16",
+   "notebook": "Xuong-ZIP-DA16.ipynb",
+   "notebook_sha256": "73d7664fbb02dfe297278b145053700e92d2c690bf7c04ea73459487a8ce1396",
+   "zip_sha256": "5fb5d99ff896ab0d1c843a99522fbd279c064e825d53e4e95b5b548812ab5ec0",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "c7728db5312cd4328efc8c2d125760fb471f6c71f75833d20a9173b4d421fabc"
+   }
+  },
+  {
+   "id": "DA17",
+   "notebook": "Xuong-ZIP-DA17.ipynb",
+   "notebook_sha256": "269e38fcc3d56033cee9b35eebe22706f4ef20da9577443b87914994514b0765",
+   "zip_sha256": "f53870ad4532916de64307f48e74fb6ad8c2bd571b4658847edf094245b3cd3d",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "0232faf1bb5905b60b1a8b37d87791a951ddabca54210993107c89edd92e9a34"
+   }
+  },
+  {
+   "id": "DA18",
+   "notebook": "Xuong-ZIP-DA18.ipynb",
+   "notebook_sha256": "d8fc0def4fde28416834f8ae17c8f692204addbd74fbd8582fd5fb6540625ec4",
+   "zip_sha256": "49281ec78af3bfaa11d6b43397e94d2233254b38e13f5daa3478e63d4768fb5e",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "723f0bd34d57e5f145846a806f68ffffd2fdd97c3ed9898724cdc00642e96b18"
+   }
+  },
+  {
+   "id": "DA19",
+   "notebook": "Xuong-ZIP-DA19.ipynb",
+   "notebook_sha256": "ec9441822a24d9adbab17362347942d918aa94a2226fcfb6c4eadd31d157118b",
+   "zip_sha256": "fa2abbfad70d55bd155910404f87e6c7521649b340d6331715dc7ac793b99269",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "c14dbb9ec72bd6d84b75ae86d243ec667c3b5dc64b32b085c08195e12d526e70"
+   }
+  },
+  {
+   "id": "DA20",
+   "notebook": "Xuong-ZIP-DA20.ipynb",
+   "notebook_sha256": "8a4550d8abec5829ab22092493f9288645321dc110e68e515d4fccf7cd31bb9d",
+   "zip_sha256": "cfaf9c9b14affa35c24f128e0b6230861398c7372785660c0d0c678a51cbc25a",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "567589bb00fd8694ec2dccd1647f75156e3d35ca29f04234840c4550c0d04cbe"
+   }
+  },
+  {
+   "id": "DA21",
+   "notebook": "Xuong-ZIP-DA21.ipynb",
+   "notebook_sha256": "ba999ab93dbb9617dfe83612aa303084e856e53d4b4bf34ed85d0f1f457e6587",
+   "zip_sha256": "18b42e90cea972cd5677556b0e2796e28024f2d4a55add6b4b6520cec8368188",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "08d7dcf65efcbce3461efe6a5b0bf2c8622503c5f041390e213fba73daadb6e7"
+   }
+  },
+  {
+   "id": "DA22",
+   "notebook": "Xuong-ZIP-DA22.ipynb",
+   "notebook_sha256": "8c38d9a38d6e41fb28e9e9d4f31584f5c52302dbd0b8905173a4df09db23afea",
+   "zip_sha256": "d1ae66104832efcc2df4aad931496b30134d8f32f2787998b8d3d047ef38d04b",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "c07cef804a4f46415b1a8b1a9ce381006297908b89a0a388fa5f21af11ee07e5"
+   }
+  },
+  {
+   "id": "DA23",
+   "notebook": "Xuong-ZIP-DA23.ipynb",
+   "notebook_sha256": "f5569972260d30ddce4a972e2e9de4aa4711448b6c7ab4ac6c1471046511072c",
+   "zip_sha256": "559a3016fdcbcfea8d85a449f51c0a8e206f6e544684adfc18871f878d89b0ee",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "8c46002828780fb52d4714d753f295a07522c59f5bcd2823375e822b43490f6d"
+   }
+  },
+  {
+   "id": "DA24",
+   "notebook": "Xuong-ZIP-DA24.ipynb",
+   "notebook_sha256": "953dcf23b36cd88542ce35d599d5ba779dd0a5ca8df0242c5a35f933a68a16f6",
+   "zip_sha256": "4c3fee6ccd8dafe1ddb3208662b30817498b2039736129ed90b1777a9507bdce",
+   "executed_code_cells": 3,
+   "data_source": "notebook literal in memory",
+   "notebook_file_or_network_events": [],
+   "files_created_in_workdir": [],
+   "input_sha256": {
+    "du-lieu.tsv": "d5b1fc9c0662e880b6d6ba1168d4e08acc1768b4563013df703c555be0bd921c"
+   }
+  }
+ ],
+ "finished": true,
+ "platform": "Google Colab managed CPU"
+}
