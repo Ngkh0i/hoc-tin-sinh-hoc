@@ -211,6 +211,13 @@ function richBody(raw,ctx){
  while(i<lines.length){
   const line=lines[i++].trimEnd();
   if(!line.trim())continue;
+  const disclosure=/^<details><summary>([^<>]+)<\/summary>\s*$/.exec(line);
+  if(disclosure){
+   const body=[];let depth=1;
+   while(i<lines.length&&depth){const value=lines[i++];if(/^<details><summary>/.test(value))depth++;if(/^<\/details>\s*$/.test(value))depth--;if(depth)body.push(value);}
+   out.push('<details class="sheet"><summary>'+format(disclosure[1])+'</summary><div>'+richBody(body.join("\n"),ctx)+'</div></details>');
+   continue;
+  }
   if(/^(```|~~~)/.test(line)){
    const marker=line.slice(0,3),lang=line.slice(3).trim(),code=[];
    while(i<lines.length&&!lines[i].startsWith(marker))code.push(lines[i++]);

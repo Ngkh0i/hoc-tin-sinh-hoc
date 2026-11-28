@@ -421,9 +421,9 @@ window.studySources = {
             "value": "Met · Ala"
           }
         ],
-        "caption": "Dữ liệu RNA tự tạo. G ở cuối exon thứ nhất và CU ở đầu exon thứ hai tạo GCU. UAA kết thúc dịch mã.",
+        "caption": "Ví dụ rút gọn chỉ vẽ vùng mã hóa và bỏ bộ ba Tyr của bài CAY-M1. G ở cuối exon thứ nhất và CU ở đầu exon thứ hai tạo GCU. UAA kết thúc dịch mã.",
         "image": "study-sources/HP02.svg",
-        "alt": "Ghép hai exon rồi mới chia bộ ba. Dữ liệu RNA tự tạo. G ở cuối exon thứ nhất và CU ở đầu exon thứ hai tạo GCU. UAA kết thúc dịch mã."
+        "alt": "Ghép hai exon rồi mới chia bộ ba. Ví dụ rút gọn chỉ vẽ vùng mã hóa và bỏ bộ ba Tyr của bài CAY-M1. G ở cuối exon thứ nhất và CU ở đầu exon thứ hai tạo GCU. UAA kết thúc dịch mã."
       },
       "recall": [
         {
