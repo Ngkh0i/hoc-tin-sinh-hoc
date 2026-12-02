@@ -1,0 +1,45 @@
+.goalbar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem;margin:0 0 1.1rem;padding:.6rem 0;border-block:1px solid var(--line)}
+.goalbar label{color:var(--forest)}
+.goalbar select{color:var(--forest);border:1px solid #a6b6a7;border-radius:6px;background:#fffdf5;padding:.4rem .65rem;font:600 .95rem "Segoe UI",sans-serif;max-width:100%}
+.goalbar a{margin-left:auto;font-size:.92rem}
+.homehead{padding-bottom:1.05rem}
+.resumeCard{background:#193c30 url("mach-la.svg") right bottom / auto 120% no-repeat;border-color:#193c30;min-height:198px}
+.resumeCard:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#193c30 5%,#193c30f2 35%,#193c3078 63%,#193c3000)}
+.resumeCard .lattice{display:none}
+.resumeCard>h2,.resumeCard>p{max-width:72%}
+.resumeCard a{background:#193c30db}
+.resumeCard>label{font-weight:700;color:#e7e3bf}
+.mapdetail{padding:1rem 1.15rem}.mapdetail h2{margin:.45rem 0}.mapdetail p{font-size:.92rem}
+#node-credit:not(:empty){margin-top:.65rem;padding:.55rem 0 .05rem;border-top:1px solid var(--line)}
+#node-credit b,#node-credit small{display:block}#node-credit small{color:var(--soft)}#node-credit b{font-size:1.15rem;color:var(--forest)}
+#veins .path-dim{opacity:.19}#veins .path-lit[stroke-width="2"],#veins .path-lit[stroke-width="4.3"]{opacity:.98;filter:drop-shadow(0 0 1.3px #73885a5c)}
+#veins .path-lit{stroke-linecap:round}
+#viewport{background-image:radial-gradient(ellipse at 8% 35%,#90af7e20,transparent 58%),radial-gradient(#69876a42 .8px,transparent 1px);background-size:auto,17px 17px}
+.mapnode.core{border-color:#c6d49f;box-shadow:0 0 0 5px #97ad8954,0 0 0 10px #82977618}
+.mapnode[aria-pressed=true]:not(.core){box-shadow:0 0 0 3px #dedfc5,0 0 0 6px #84987729}
+.mapnode:focus-visible,.goalbar select:focus-visible{outline-offset:3px}
+.nextcard,.branch-score{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;padding:1rem 1.4rem;border:1px solid #c9d0bd;border-left:4px solid #547154;border-radius:8px;background:#f0f3e6;margin:1rem 0 1.6rem}
+.nextcard .button{flex:none}.nextcard small,.route-list small{color:var(--soft)}
+.nextcard h3,.branch-score h3{margin:.3rem 0}.nextcard p,.branch-score p{max-width:79ch}
+.branch-score>div:last-child{white-space:nowrap;text-align:right}
+.scorehero{display:grid;grid-template-columns:minmax(215px,.69fr) minmax(0,2.3fr);border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.scoreleaf{background:#193c30 url("mach-la.svg") right bottom / auto 105% no-repeat;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:.55rem;color:#fff9e3;padding:1.6rem 1.35rem;min-height:218px}
+.scoreleaf:before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#193c30ec,#193c30a8 53%,transparent);z-index:-1}
+.scoreleaf label,.scoreleaf span{color:#eef0d4}.scoreleaf strong{font:500 clamp(2.8rem,4vw,4rem)/1.05 var(--serif)}.scoreleaf strong small{font:400 1.25rem var(--serif)}.scoreleaf span{font-size:.88rem}
+.scoreleaf progress{accent-color:#c4d89f;width:min(72%,220px);height:10px}
+.scorehero article{padding:clamp(1rem,2vw,2rem)}.scorehero article h2{margin:.35rem 0}.scorehero article p{max-width:81ch;margin:.45rem 0;color:var(--soft)}
+.alloc{display:flex;border-radius:5px;overflow:hidden;margin-top:1rem;min-height:30px}.alloc a{display:grid;align-items:center;text-align:center;background:#3d6450;color:#fff9ed;min-width:0;text-decoration:none;font:600 .75rem/1.6 Consolas,monospace;border-right:2px solid var(--panel)}
+.alloc a:nth-child(3n+2){background:#876c49}.alloc a:nth-child(3n+3){background:#587480}.alloc a:focus-visible{outline-offset:-3px}
+.chart-help{color:var(--soft);margin-bottom:.8rem}
+#goal-chart{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.chart-caption,.weight-row summary{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(130px,2fr) minmax(92px,.5fr);align-items:center;gap:1rem;padding:.56rem 1rem}
+.chart-caption{background:#e9eddf;font-size:.84rem;color:#46584b}.chart-caption b:last-child,.row-values{text-align:right;font-variant-numeric:tabular-nums}
+.weight-row{border-top:1px solid #e0e2d6}.weight-row summary{list-style:none}.weight-row summary::-webkit-details-marker{display:none}
+.weight-row summary:hover,.weight-row[open]{background:#f2f3e8}.row-name{font-weight:600;color:#2f4b3b}.row-name:before{content:"＋";display:inline-block;margin-right:.4rem;color:#6b795e}.weight-row[open] .row-name:before{content:"−"}
+.rowmeter{height:.62rem;border-radius:4px;background:#e5e8dc;overflow:hidden}.rowmeter i,.rowmeter b{height:100%;display:block;background:#a4b991}.rowmeter b{background:#214f3a}
+.weight-row p,.weight-row>a{margin:.4rem 1rem .6rem;display:block}.weight-row .credit-levels{font-size:.9rem;color:var(--soft)}
+.rubric{background:#f3eddd;padding:.9rem 1.25rem;border-radius:8px}.rubric summary{font-weight:650}.rubric p{max-width:90ch;margin-top:.65rem}
+.route-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.65rem 2.4rem;padding-left:1.55rem}.route-list li{padding:.4rem}.route-list small{display:block;font-size:.84rem}
+@media(min-width:1000px){.maplayout{grid-template-columns:minmax(255px,.96fr) minmax(0,2.8fr);align-items:stretch}.mapcard{grid-column:2;grid-row:1}.mapaside{grid-column:1;grid-row:1;display:flex;flex-direction:column-reverse;justify-content:flex-end}.resumeCard{flex:1}.mapdetail{flex:0 1 auto}.maphead{padding:.75rem 1.2rem}.mapfoot{padding:.65rem 1.2rem}}
+@media(max-width:740px){.nextcard,.branch-score{display:grid;gap:.6rem}.branch-score>div:last-child{text-align:left;white-space:normal}.nextcard .button{justify-self:start}.scorehero{grid-template-columns:1fr}.scoreleaf{min-height:144px;padding:1rem 1.2rem;background-size:auto 155%}.scorehero article{padding:1rem}.weight-row summary,.chart-caption{grid-template-columns:minmax(120px,1.5fr) minmax(40px,.8fr) minmax(76px,.7fr);gap:.4rem;padding:.6rem .5rem}.row-name,.row-values{font-size:.88rem}.row-name:before{margin-right:.15rem}.alloc a{font-size:.64rem}.goalbar a{margin:0}.resumeCard{min-height:152px}.resumeCard h2{max-width:85%}.mybook{display:none}}
+@media(prefers-reduced-motion:no-preference){.mapnode,#veins path{transition:opacity .16s ease,box-shadow .16s ease}}

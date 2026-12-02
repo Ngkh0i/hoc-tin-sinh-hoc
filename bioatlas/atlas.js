@@ -65,7 +65,7 @@
     if(old){form.level.value=old.level;form.note.value=old.note;}
     form.onsubmit=e=>{e.preventDefault();const note=form.note.value.trim();if(!note){form.note.focus();return;}
       read();memory.records[id]={title:button.dataset.title,level:form.level.value,note,date:new Date().toISOString(),path:currentPath(id)};
-      save();renderPersonal();d.close();toast('Đã lưu bằng chứng.');};
+      save();renderPersonal();document.dispatchEvent(new Event('atlas:evidence'));d.close();toast('Đã lưu bằng chứng.');};
     d.querySelector('.cancel').onclick=()=>d.close();
     d.onclose=()=>{d.remove();button.focus();};d.showModal();
   }
@@ -95,7 +95,8 @@
   const root=[492,264];
   const points=[[184,165],[428,101],[706,92],[820,222],[783,371],[540,430],[228,362]];
   const tips=[[],[[208,52],[332,26],[457,30],[555,36]],[[700,33],[820,51]],[[919,138],[957,238]],[[965,350],[905,450],[792,487]],[[663,517],[505,510]],[[275,480],[115,419]]];
-  function draw(tag,attrs){const s=document.createElementNS(NS,tag);for(const [key,val] of Object.entries(attrs))s.setAttribute(key,val);svg.append(s);return s;}
+  let edgeEnds=[];
+  function draw(tag,attrs){const s=document.createElementNS(NS,tag);for(const [key,val] of Object.entries(attrs))s.setAttribute(key,val);s.dataset.ends=edgeEnds.join(' ');svg.append(s);return s;}
   function branch(a,b,color,thick,curve){
     const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
     const mid=[a[0]+dx*.49+nx*curve,a[1]+dy*.49+ny*curve];
@@ -123,18 +124,28 @@
     $('#mt').textContent=node.title;$('#md').textContent=node.desc;$('#ml').href=node.slug+'.html';
     $('#ml').textContent=node.slug==='index'?'Xem danh mục nhánh':node.related?'Mở lộ trình sách':'Mở trang nhánh';
     if(node.slug==='index')$('#ml').href='#danh-muc';
+    const group=atlasRegions.find(g=>g.children.some(child=>child.slug===node.slug));
+    for(const path of svg.children){
+      const ends=path.dataset.ends.split(' ');
+      const active=ends.includes(node.slug)||(group&&ends.includes('index')&&ends.includes(group.slug));
+      path.classList.toggle('path-dim',node.slug!=='index'&&!active);
+      path.classList.toggle('path-lit',!!active);
+    }
+    view.dataset.selected=node.slug;
+    document.dispatchEvent(new Event('atlas:selection'));
   }
   function addNode(node,xy,css,color,text){
     const b=document.createElement('button');b.className='mapnode '+css;b.textContent=text;b.style.left=xy[0]+'px';b.style.top=xy[1]+'px';b.style.setProperty('--node',color);
-    b.setAttribute('aria-label',node.title);b.title=node.title;b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label',node.title);b.title=node.title;b.dataset.slug=node.slug;b.setAttribute('aria-pressed','false');
     b.onclick=()=>update(node,b);b.ondblclick=()=>location.href=node.slug==='index'?'#danh-muc':node.slug+'.html';
     layer.append(b);buttons.push(b);return b;
   }
-  function showKnowledge(){mesh();atlasRegions.forEach((g,i)=>{
+  function showKnowledge(){edgeEnds=[];mesh();atlasRegions.forEach((g,i)=>{
+    edgeEnds=['index',g.slug];
     branch(root,points[i],g.color,4.3,i%2===0?-42:29);
     const b=addNode(g,points[i],'',g.color,g.title);
     if(i===0)update(g,b);
-    g.children.forEach((child,j)=>{branch(points[i],tips[i][j],g.color,2,j%2===0?-18:18);addNode(child,tips[i][j],'end',g.color,child.key);});
+    g.children.forEach((child,j)=>{edgeEnds=[g.slug,child.slug];branch(points[i],tips[i][j],g.color,2,j%2===0?-18:18);addNode(child,tips[i][j],'end',g.color,child.key);});
   });
   addNode({title:'BioAtlas',desc:'Chọn một vùng để xem môn học, sách và bài thực hành liên quan.',slug:'index'},root,'core','#294d38','BioAtlas');
   }
@@ -146,7 +157,7 @@
     atlasBooks.forEach((b,i)=>{
       for(const id of b.related){
         const j=byId.get(id),k=[i,j].sort().join(':');if(j===undefined||drawn.has(k))continue;
-        drawn.add(k);branch(bookPoints[i],bookPoints[j],i===0?'#63835c':'#a29974',i===0?3.8:1.15,i%2?45:-50);
+        drawn.add(k);edgeEnds=[b.slug,atlasBooks[j].slug];branch(bookPoints[i],bookPoints[j],i===0?'#63835c':'#a29974',i===0?3.8:1.15,i%2?45:-50);
       }
     });
     atlasBooks.forEach((b,i)=>{const el=addNode(b,bookPoints[i],i===0?'core':'','#8e7046',bookLabels[i]);if(i===0)update(b,el);});
@@ -156,7 +167,7 @@
     $('#domains').setAttribute('aria-pressed',String(!books));$('#reading').setAttribute('aria-pressed',String(books));
     $('.eyeline').lastChild.textContent=books?' Sách đang chọn':' Nhánh đang chọn';
     $('.legend').textContent=books?'Đường nối · sách có thể đọc tiếp':'Nút lớn · vùng học     /     Nút nhỏ · nhánh';
-    if(books)showBooks();else showKnowledge();fit();
+    if(books)showBooks();else showKnowledge();buttons[0].click();initialView();
   }
   $('#domains').onclick=()=>layerMode(false);$('#reading').onclick=()=>layerMode(true);
   const directory=document.querySelector('.maplayout + .section');if(directory)directory.id='danh-muc';
@@ -169,6 +180,14 @@
     baseline=Math.max(.2,Math.min(view.clientWidth/1000,view.clientHeight/550));
     scale=baseline;
     x=(view.clientWidth-1000*scale)/2;y=(view.clientHeight-550*scale)/2;paint();
+  }
+  function initialView(){
+    fit();
+    if(view.clientWidth>=560)return;
+    const isBooks=$('#reading').getAttribute('aria-pressed')==='true';
+    const focus=isBooks?root:[320,222];
+    scale=Math.max(baseline,.78);
+    x=view.clientWidth/2-focus[0]*scale;y=view.clientHeight/2-focus[1]*scale;paint();
   }
   function zoom(f,px=view.clientWidth/2,py=view.clientHeight/2){
     const next=Math.min(baseline*5,Math.max(baseline*.7,scale*f));
@@ -194,5 +213,5 @@
     if(movement[e.key]){e.preventDefault();x+=movement[e.key][0];y+=movement[e.key][1];paint();}
     if(e.key==='+'||e.key==='=')zoom(1.25);if(e.key==='-')zoom(.8);if(e.key==='Home'){e.preventDefault();fit();}
   });
-  new ResizeObserver(fit).observe(view);layerMode(false);
+  new ResizeObserver(initialView).observe(view);layerMode(false);
 })();
