@@ -182,7 +182,7 @@ function displayVI(){
   }
   $('edit-vi').textContent=datum?'Sửa bản Việt':'Soạn bản Việt';
   $('translate').disabled=!blocks.length || busy || !initialized;
-  $('translate').hidden=!!datum || !!viDoc;
+  $('translate').hidden=!!datum || !!viDoc || busy;$('stop-translation').hidden=!busy;$('auto-translate').parentElement.hidden=!enDoc;
 }
 async function render(){
   const token=++revision,num=current;
@@ -234,17 +234,29 @@ divider.onpointerup=e=>{divider.releasePointerCapture(e.pointerId);savePrefs();}
 divider.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();setWidth(e.key==='Home'?160:e.key==='End'?440:prefs.width+(e.key==='ArrowRight'?12:-12));savePrefs();};
 for(const lang of ['en','vi'])$('tab-'+lang).onclick=()=>{for(const l of ['en','vi']){root.classList.toggle('mobile-'+l,l===lang);$('tab-'+l).setAttribute('aria-pressed',String(l===lang));}};
 
-let workerMode=false;
-async function prepareEngine(){
+let workerMode=false,activeTranslation;
+function interruptible(promise,signal){
+  return new Promise((resolve,reject)=>{
+    const abort=()=>reject(new DOMException('Đã dừng dịch.','AbortError'));
+    if(signal.aborted){abort();return;}
+    signal.addEventListener('abort',abort,{once:true});
+    Promise.resolve(promise).then(resolve,reject).finally(()=>signal.removeEventListener('abort',abort));
+  });
+}
+$('stop-translation').onclick=()=>{auto=false;$('auto-translate').checked=false;activeTranslation?.abort();engine?.stop?.();};
+$('auto-translate').onchange=()=>{auto=$('auto-translate').checked;};
+async function prepareEngine(signal){
   if(engine)return engine;
   if(!workerMode && window.Translator){
     const options={sourceLanguage:'en',targetLanguage:'vi'};
     try{
-      if(await Translator.availability(options)!=='unavailable'){
-        const translator=await Translator.create({...options,monitor(m){m.addEventListener('downloadprogress',e=>engineSay('Đang tải gói ngôn ngữ · '+Math.round(e.loaded*100)+'%'));}});
-        return engine={name:'Dịch máy · trình duyệt',run:s=>translator.translate(s)};
+      const available=await interruptible(Translator.availability(options),signal);
+      if(available!=='unavailable'){
+        engineSay(available==='available'?'Đang mở bộ dịch của trình duyệt…':'Trình duyệt đang chuẩn bị gói Anh–Việt. Lần đầu có thể mất vài phút.');
+        const translator=await interruptible(Translator.create({...options,signal,monitor(m){m.addEventListener('downloadprogress',e=>engineSay('Đang tải gói ngôn ngữ · '+Math.round(e.loaded*100)+'%'));}}),signal);
+        return engine={name:'Dịch máy · trình duyệt',run:(s,signal)=>translator.translate(s,{signal})};
       }
-    }catch{}
+    }catch{if(signal.aborted)throw new DOMException('Đã dừng dịch.','AbortError');}
   }
   if(!workerMode){
     workerMode=true;$('translate').textContent='Tải mô hình và dịch';
@@ -260,7 +272,7 @@ async function prepareEngine(){
     const cb=waiting.get(m.id);if(!cb)return;waiting.delete(m.id);
     if(m.error){cb.reject(Error(m.error));shutdown(Error(m.error));}else cb.resolve(m.result);
   };
-  return engine={name:'Dịch máy · OPUS-MT',run(text){return new Promise((resolve,reject)=>{const id=++nextId;waiting.set(id,{resolve,reject});worker.postMessage({id,text});});}};
+  return engine={name:'Dịch máy · OPUS-MT',stop:()=>shutdown(new DOMException('Đã dừng dịch.','AbortError')),run(text){return new Promise((resolve,reject)=>{const id=++nextId;waiting.set(id,{resolve,reject});worker.postMessage({id,text});});}};
 }
 function segments(text){
   const result=[];let pending='';
@@ -273,10 +285,10 @@ function segments(text){
 }
 async function translate(byUser){
   if(busy||!blocks.length||state.vi[current])return;
-  const n=current, token=revision, input=blocks;busy=true;displayVI();
+  const n=current, token=revision, input=blocks,controller=new AbortController(),signal=controller.signal;
+  activeTranslation=controller;busy=true;displayVI();engineSay('Đang kiểm tra bộ dịch Anh–Việt trên máy…');
   try{
-    const api=await prepareEngine();
-    if(byUser)auto=true;
+    const api=await interruptible(prepareEngine(signal),signal);
     const results=[];
     for(let i=0;i<input.length;i++){
       if(token!==revision)return;
@@ -293,7 +305,7 @@ async function translate(byUser){
         if(piece.literal||!piece.text.trim()){chunks.push(piece.text);continue;}
         for(const segment of segments(piece.text.trim())){
         if(token!==revision)return;
-        const translated=await api.run(segment);
+        const translated=await interruptible(api.run(segment,signal),signal);
         if(!translated?.trim())throw Error('Một đoạn chưa dịch được. Bạn có thể chạy lại trang này.');
         chunks.push(translated.trim());
         }
@@ -303,9 +315,9 @@ async function translate(byUser){
     if(token===revision&&!state.vi[n]){
       state.vi[n]={text:results.join('\n\n'),source:api.name};await persist();engineSay('Đã dịch phần chữ của trang '+n+'.');
     }
-  }catch(e){auto=false;if(token===revision)engineSay(e.message||'Chưa thể chạy bản dịch trên máy.');}
+  }catch(e){if(e.name==='AbortError'){engineSay('Đã dừng dịch.');if(!engine){workerMode=true;$('translate').textContent='Tải mô hình và dịch';}}else if(token===revision)engineSay(e.message||'Chưa thể chạy bản dịch trên máy.');}
   finally{
-    busy=false;displayVI();
+    activeTranslation=null;busy=false;displayVI();
     if(token!==revision && auto && blocks.length && !state.vi[current]&&!viDoc)translate(false);
   }
 }
