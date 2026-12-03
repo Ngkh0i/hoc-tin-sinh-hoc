@@ -12,7 +12,7 @@ const pageFromHash = () => Number(location.hash.match(/^#p=(\d+)$/)?.[1]);
 let current = valid(pageFromHash()) ? pageFromHash() : valid(prefs.page) ? prefs.page : 1;
 let state = { notes:{}, vi:{}, marks:{} }, scope = 'page', busy = false, viewText = false;
 let enDoc, viDoc, blocks = [], revision = 0, auto = false, engine, viTask, enTask;
-let db, library, initialized = false;
+let db, library, initialized = false, textReady = false;
 const say = s => { $('status').textContent = s; };
 const engineSay = s => { $('engine-status').textContent = s; };
 function savePrefs() { try { localStorage.setItem(prefsKey, JSON.stringify(prefs)); } catch { say('Trình duyệt chưa lưu được vị trí.'); } }
@@ -55,6 +55,7 @@ function jumpLink(page,title,selected=false) {
   return link;
 }
 function drawToc() {
+  const tocTop=$('book-toc').scrollTop;
   const box=$('toc-list'),query=plain($('toc-search').value.trim()),{part,chapter}=context();
   const openParts = new Set([...box.querySelectorAll('details[open]')].map(e=>Number(e.dataset.page)));
   const frag=document.createDocumentFragment();
@@ -67,7 +68,7 @@ function drawToc() {
     for(const c of children)group.append(jumpLink(c.page,c.title+' · '+c.page,c===chapter));
     frag.append(group);
   }
-  box.replaceChildren(frag);
+  box.replaceChildren(frag);$('book-toc').scrollTop=tocTop;
   if(!box.children.length)box.textContent='Chưa tìm thấy chương phù hợp.';
   const marks=$('marks-list');marks.replaceChildren();
   const nums=Object.keys(state.marks).map(Number).filter(valid).sort((a,b)=>a-b);
@@ -94,7 +95,7 @@ function drawGuide(){
   const {part,chapter}=context(),page=readerBook.guides.pages[current],cg=chapter?chapterGuide(chapter.page):{},pg=readerBook.guides.parts[part.page]||{};
   const g=page || (cg.note?cg:null) || pg;
   $('part-label').textContent=partLabel(part);$('chapter-label').textContent=chapter?.title || part.title;
-  $('folio').textContent='Tr. '+current;
+  $('folio').textContent='Tr. '+current;$('spread-page').textContent='Trang '+current+' / 1.152';
   $('guide-scope').textContent=(page?'Theo trang':cg.note?'Theo chương':pg.note?'Theo phần':'Phần đầu sách')+' · BioAtlas';
   $('guide-title').textContent=g.title || cg.title || (page?'Câu hỏi cho trang '+current:'Định hướng đọc');
   $('guide-note').textContent=g.note || 'Dùng mục lục để tìm một chương và đánh dấu điểm bạn muốn quay lại.';
@@ -104,12 +105,13 @@ function pdfjs(){
   if(!library)library=import('./vendor/pdfjs/pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('vendor/pdfjs/pdf.worker.min.mjs',document.baseURI).href;return m;}).catch(e=>{library=null;throw e;});
   return library;
 }
-async function readPDF(blob,language){
+async function openBookPDF(blob,hint){
   const m=await pdfjs(), doc=await m.getDocument({data:new Uint8Array(await blob.arrayBuffer()),isEvalSupported:false,useSystemFonts:true,useWasm:false}).promise;
-  if(doc.numPages!==total || (language==='en' && doc.fingerprints[0]!==fingerprint)){
-    await doc.destroy();throw Error(language==='en'?'Cần đúng The Biostar Handbook, bản 02.08.2024, 1.152 trang.':'PDF tiếng Việt cần có 1.152 trang cùng thứ tự với bản Anh.');
+  const original=doc.fingerprints[0]===fingerprint;
+  if(doc.numPages!==total || (!original && hint!=='vi')){
+    await doc.destroy();throw Error(hint==='vi'?'PDF tiếng Việt cần có 1.152 trang cùng thứ tự với bản Anh.':'Hãy chọn PDF Biostar tiếng Anh ngày 02.08.2024. Với PDF tiếng Việt, thả tệp vào ô Tiếng Việt.');
   }
-  return doc;
+  return {doc,lang:original?'en':'vi'};
 }
 async function paint(doc,num,canvas,which,token) {
   const page=await doc.getPage(num);if(token!==revision)return null;
@@ -178,15 +180,25 @@ function displayVI(){
     }
   }else if(viDoc){$('vi-source').textContent='PDF cá nhân';$('vi-canvas').hidden=false;}
   else{
-    $('vi-source').textContent='';const p=make('p',enDoc?'Dịch phần chữ của trang này trên thiết bị, hoặc nhập bản Việt đã chuẩn bị.':'Nhập bản Việt riêng, hoặc mở PDF tiếng Anh để dịch từng trang trên thiết bị.');$('vi-text').append(p);
+    $('vi-source').textContent='Chưa có bản Việt · tr. '+current;
+    const pages=collectedPages();
+    $('vi-text').append(make('p',pages.length?'Bản Việt đã có ở trang '+pagesLabel(pages)+'.':'Thả tệp JSON bản Việt vào bàn đọc để xem bản dịch theo từng trang.'));
+    if(pages.length){
+      const nearest=pages.reduce((a,b)=>Math.abs(b-current)<Math.abs(a-current)?b:a);
+      const link=make('button','Đọc bản Việt · tr. '+nearest);link.onclick=()=>readVietnamese(nearest);$('vi-text').append(link);
+    }
+    let action='Bạn cũng có thể mở PDF tiếng Anh rồi chọn “Dịch trang này”.';
+    if(enDoc)action=textReady&&!blocks.length?'Trang gốc không có lớp chữ để dịch tự động. Bạn có thể xem hình trang ở bản Anh.':'Để đọc trang '+current+' bằng tiếng Việt, chọn “Dịch trang này”.';
+    $('vi-text').append(make('p',action));
   }
+  $('choose-vi-inline').hidden=!!datum||!!viDoc;
   $('edit-vi').textContent=datum?'Sửa bản Việt':'Soạn bản Việt';
   $('translate').disabled=!blocks.length || busy || !initialized;
   $('translate').hidden=!!datum || !!viDoc || busy;$('stop-translation').hidden=!busy;$('auto-translate').parentElement.hidden=!enDoc;
 }
 async function render(){
   const token=++revision,num=current;
-  enTask?.cancel();viTask?.cancel();blocks=[];$('vi-editor').hidden=true;
+  enTask?.cancel();viTask?.cancel();blocks=[];textReady=false;$('vi-editor').hidden=true;
   $('page-number').value=num;$('prev').disabled=num===1;$('next').disabled=num===total;$('end-prev').disabled=num===1;$('end-next').disabled=num===total;
   $('text-mode').disabled=!enDoc;$('en-empty').hidden=!!enDoc;$('en-text').replaceChildren();delete $('page-canvas').dataset.ready;
   drawToc();drawGuide();displayEnglish();displayVI();engineSay('');
@@ -198,12 +210,15 @@ async function render(){
     if(!page||token!==revision)return;
     $('page-canvas').dataset.ready='yes';displayEnglish();
     const content=await page.getTextContent();if(token!==revision)return;
-    blocks=pageBlocks(page,content);showBlocks();displayVI();
-    if(auto && !state.vi[num]&&!viDoc && !busy && blocks.length)await translate(false);
+    blocks=pageBlocks(page,content);textReady=true;showBlocks();displayVI();
+    if(auto && !state.vi[num]&&!viDoc && !busy && blocks.length)translate(false);
   }catch(e){if(token===revision)say('Chưa đọc được trang này. Hãy mở lại PDF.');}
 }
 function go(n,hash=true){
   if(!valid(n))return;
+  if(n!==current){
+    for(const id of ['en-sheet','vi-sheet','page-window'])$(id).scrollTo(0,0);
+  }
   current=n;prefs.page=n;savePrefs();if(hash)history.replaceState(null,'','#p='+n);
   say('');render();
 }
@@ -334,43 +349,143 @@ function validateVi(obj){
 function backupPayload(){return {format:'bioatlas-reader-backup-v1',edition,notes:state.notes,marks:state.marks,pages:Object.fromEntries(Object.entries(state.vi).map(([k,v])=>[k,v.text])),page:current};}
 $('backup').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}));
  const a=make('a');a.href=url;a.download='Biostar-so-doc.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);};
-const signUp=[['en','open-en','en-file'],['vi','open-vi','vi-file'],['backup','restore','backup-file']];
-for(const [lang,btn,id] of signUp){
-  $(btn).onclick=()=>$(id).click();
-  $(id).onchange=async e=>{
-    const f=e.target.files[0];e.target.value='';if(!f)return;
-    try{
-      await ready;
-      if(lang==='en'||(lang==='vi'&&/\.pdf$/i.test(f.name))){
-        say('Đang mở PDF…');const doc=await readPDF(f,lang);
-        const old=lang==='en'?enDoc:viDoc;if(lang==='en')enDoc=doc;else viDoc=doc;
-        await render();if(old)await old.destroy();
-        try{if(!db)throw Error();await entry(lang+'-pdf',f);say('Đã mở và lưu PDF trên máy.');}catch{say('Đã mở PDF cho phiên này. Lần sau hãy chọn lại tệp.');}
-      }else{
-        const data=JSON.parse(await f.text());
-        if(data.edition!==edition||data.format!==(lang==='vi'?'bioatlas-vi-v1':'bioatlas-reader-backup-v1'))throw Error('Tệp JSON không đúng định dạng hoặc ấn bản.');
-        const imported=validateVi(data.pages);
-        if(lang==='backup'){
-          const notes={},marks={};
-          for(const [k,v] of Object.entries(data.notes||{})){if(!/^[pc]\d+$/.test(k)||!valid(Number(k.slice(1)))||typeof v!=='string')throw Error('Ghi chú trong bản sao lưu không hợp lệ.');notes[k]=v;}
-          for(const [k,v] of Object.entries(data.marks||{})){if(!valid(Number(k))||v!==true)throw Error('Dấu trang không hợp lệ.');marks[k]=true;}
-          Object.assign(state.notes,notes);Object.assign(state.marks,marks);
-        }
-        Object.assign(state.vi,imported);const saved=await persist();
-        if(lang==='backup' && valid(data.page))go(data.page);else if(lang==='vi'&&!imported[current]&&Object.keys(imported).length)go(Number(Object.keys(imported)[0]));else await render();
-        if(saved)say(lang==='vi'?'Đã nhập '+Object.keys(imported).length+' trang tiếng Việt.':'Đã nhập bản sao lưu.');
-      }
-    }catch(err){say(err.message||'Không đọc được tệp.');}
-  };
+function pageRanges(numbers){
+  const groups=[];
+  for(const n of numbers){
+    const last=groups.at(-1);
+    if(last && n===last[1]+1)last[1]=n;
+    else groups.push([n,n]);
+  }
+  return groups.map(([a,b])=>a===b?String(a):a+'–'+b);
 }
+function pagesLabel(numbers){
+  const ranges=pageRanges(numbers);
+  return ranges.slice(0,4).join(', ')+(ranges.length>4?' và '+(ranges.length-4)+' nhóm trang khác':'');
+}
+function collectedPages(){return Object.keys(state.vi).map(Number).sort((a,b)=>a-b);}
+function readVietnamese(n){
+  go(n);
+  if(matchMedia('(max-width:740px)').matches)$('tab-vi').click();
+  root.querySelector('.rd-panes').scrollIntoView({block:'start'});
+}
+function checkBackup(data){
+  const notes={},marks={};
+  for(const [k,v] of Object.entries(data.notes||{})){
+    if(!/^[pc]\d+$/.test(k)||!valid(Number(k.slice(1)))||typeof v!=='string')throw Error('Ghi chú trong bản sao lưu không hợp lệ.');
+    notes[k]=v;
+  }
+  for(const [k,v] of Object.entries(data.marks||{})){
+    if(!valid(Number(k))||v!==true)throw Error('Dấu trang trong bản sao lưu không hợp lệ.');
+    marks[k]=true;
+  }
+  return {notes,marks};
+}
+async function decodeJSON(file){
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  const encoding=bytes[0]===0xff&&bytes[1]===0xfe?'utf-16le':bytes[0]===0xfe&&bytes[1]===0xff?'utf-16be':'utf-8';
+  const raw=new TextDecoder(encoding).decode(bytes).trim();
+  if(raw.startsWith('<'))throw Error('Tệp này là trang HTML. Hãy chọn tệp Biostar-45-49-VI.json đã tải.');
+  try{return JSON.parse(raw);}catch{throw Error('Không đọc được JSON. Hãy chọn tệp .json gốc hoặc bản sao lưu đã xuất từ bàn đọc.');}
+}
+async function importJSON(file){
+  const data=await decodeJSON(file);
+  if(!data || !['bioatlas-vi-v1','bioatlas-reader-backup-v1'].includes(data.format))throw Error('JSON cần là bản dịch theo trang hoặc sổ đọc xuất từ BioAtlas.');
+  if(data.edition!==edition)throw Error('Bản Việt thuộc ấn bản khác. Bàn đọc dùng Biostar ngày 02.08.2024.');
+  const imported=validateVi(data.pages),numbers=Object.keys(imported).map(Number).sort((a,b)=>a-b);
+  const isBackup=data.format==='bioatlas-reader-backup-v1';
+  if(isBackup){
+    const {notes,marks}=checkBackup(data);
+    Object.assign(state.notes,notes);Object.assign(state.marks,marks);
+  }else if(!numbers.length)throw Error('Tệp bản Việt không chứa trang dịch nào.');
+  for(const n of numbers){
+    if(isBackup || state.vi[n]?.source!=='Bản tự biên tập')state.vi[n]=imported[n];
+  }
+  const saved=await persist();
+  if(isBackup && valid(data.page))go(data.page);
+  else {displayVI();if(isBackup){drawToc();showNote();}}
+  const message=isBackup?'Đã nhập sổ đọc.':'Đã nhập '+numbers.length+' trang tiếng Việt (tr. '+pagesLabel(numbers)+').';
+  return {message:message+(saved?'':' Đang giữ trong phiên này; hãy xuất bản sao lưu.'),page:!isBackup&&numbers.length?(numbers.includes(current)?current:numbers[0]):null};
+}
+async function importPDF(file,hint){
+  const {doc,lang}=await openBookPDF(file,hint);
+  const old=lang==='en'?enDoc:viDoc;
+  if(lang==='en')enDoc=doc;else viDoc=doc;
+  await render();if(old)await old.destroy();
+  const label=lang==='en'?'PDF tiếng Anh':'PDF tiếng Việt';
+  try{
+    if(!db)throw Error();
+    await entry(lang+'-pdf',file);
+    return {message:'Đã mở và lưu '+label+' trên máy.'};
+  }catch{return {message:'Đã mở '+label+' cho phiên này. Lần sau hãy chọn lại tệp.'};}
+}
+async function importBookFile(file,hint){
+  const header=await file.slice(0,1024).text();
+  if(header.includes('%PDF-'))return importPDF(file,hint);
+  if(/^\s*[\[{<]/.test(header) || /\.(?:json|txt)$/i.test(file.name) || /json/.test(file.type))return importJSON(file);
+  throw Error('Hãy chọn PDF Biostar, JSON bản Việt hoặc JSON sao lưu.');
+}
+let importQueue=Promise.resolve(),noticeTimer;
+function notice(message,page=null,failed=false){
+  clearTimeout(noticeTimer);
+  $('import-notice').hidden=false;$('import-result').textContent=message;
+  $('import-notice').classList.toggle('rd-error',failed);
+  const button=$('notice-read');button.hidden=!page;
+  if(page){button.textContent='Đọc tr. '+page;button.onclick=()=>{$('import-notice').hidden=true;readVietnamese(page);};}
+  if(!failed)noticeTimer=setTimeout(()=>{$('import-notice').hidden=true;},12000);
+}
+$('close-notice').onclick=()=>{$('import-notice').hidden=true;};
+function importFiles(list,hint){
+  const files=Array.from(list);if(!files.length)return;
+  importQueue=importQueue.then(async()=>{
+    await ready;const messages=[];let target=null,failed=false;
+    for(const file of files){
+      notice('Đang mở '+file.name+'…');say('Đang mở '+file.name+'…');
+      try{
+        const result=await importBookFile(file,hint);
+        messages.push(result.message);if(result.page)target=result.page;
+      }catch(e){failed=true;messages.push(file.name+' · '+(e.message||'Không đọc được tệp.'));}
+    }
+    const message=messages.join(' ');say(message);notice(message,target,failed);
+  }).catch(()=>notice('Chưa thể mở tệp. Hãy chọn lại tệp trên máy.',null,true));
+}
+for(const [hint,input,buttons] of [
+  ['en','en-file',['open-en','choose-en-inline']],
+  ['vi','vi-file',['open-vi','choose-vi-inline']],
+  ['auto','any-files',['choose-files']],
+  ['auto','backup-file',['restore']]
+]){
+  for(const id of buttons)$(id).onclick=()=>$(input).click();
+  $(input).onchange=e=>{importFiles(e.target.files,hint);e.target.value='';};
+}
+let dragDepth=0;
+function clearDrop(){dragDepth=0;$('file-overlay').hidden=true;}
+function hasFiles(e){return Array.from(e.dataTransfer?.types||[]).includes('Files');}
+window.addEventListener('dragenter',e=>{
+  if(!hasFiles(e))return;e.preventDefault();dragDepth++;$('file-overlay').hidden=false;
+});
+window.addEventListener('dragover',e=>{
+  if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';
+});
+window.addEventListener('dragleave',e=>{
+  if(!dragDepth)return;dragDepth--;if(!dragDepth)clearDrop();
+});
+window.addEventListener('drop',e=>{
+  clearDrop();if(!hasFiles(e)&&!e.dataTransfer?.files?.length)return;
+  e.preventDefault();
+  const hint=e.target.closest?.('.rd-vi')?'vi':'auto';
+  importFiles(e.dataTransfer.files,hint);
+});
+window.addEventListener('dragend',clearDrop);
+window.addEventListener('blur',clearDrop);
+
 $('jump-notes').onclick=()=>{$('annotation-panel').focus();$('annotation-panel').scrollIntoView({block:'start'});};
 $('zoom-page').onclick=()=>{const on=$('page-window').classList.toggle('rd-zoom');$('zoom-page').setAttribute('aria-pressed',String(on));$('zoom-page').textContent=on?'Thu nhỏ':'Phóng to';};
-for(const [id,step] of [['end-prev',-1],['end-next',1]])$(id).onclick=()=>{go(current+step);root.querySelector('.rd-toolbar').scrollIntoView({block:'start'});};
+for(const [id,step] of [['end-prev',-1],['end-next',1]])$(id).onclick=()=>go(current+step);
 const ready=(async()=>{
   try{db=await openDatabase();state=(await entry('study'))||state;}catch{say('Bộ nhớ riêng chưa khả dụng. Có thể xuất sổ đọc để lưu.');}
   if(db){
     for(const lang of ['en','vi']){
-      try{const blob=await entry(lang+'-pdf');if(blob){const doc=await readPDF(blob,lang);if(lang==='en')enDoc=doc;else viDoc=doc;}}catch{say('Hãy chọn lại PDF đã dùng lần trước.');}
+      try{const blob=await entry(lang+'-pdf');if(blob){const {doc}=await openBookPDF(blob,lang);if(lang==='en')enDoc=doc;else viDoc=doc;}}catch{say('Hãy chọn lại PDF đã dùng lần trước.');}
     }
   }
   initialized=true;await render();

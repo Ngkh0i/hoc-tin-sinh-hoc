@@ -284,3 +284,27 @@ main:has(#reading-room), main#reading-room { width: min(96%, 1820px); }
 #page-window.rd-zoom #page-canvas {width:185%;max-width:none}
 #vi-text h4 {font:600 1.14em/1.4 Cambria,Georgia,serif;color:var(--forest);margin:.8em 0 .4em}
 #annotation-panel:focus {outline:none}
+
+.rd-file-tools {justify-content:flex-end;max-width:29rem}
+.rd-drop-hint {flex-basis:100%;text-align:right;font-size:.9rem}
+#reading-room .rd-panes {align-items:stretch}
+.rd-en,.rd-vi {display:flex;flex-direction:column;height:clamp(21rem,calc(100dvh - 10rem),56rem)}
+.rd-pane-head {flex:0 0 auto}
+.rd-sheet {min-width:0;min-height:0;flex:1 1 auto;overflow:auto;scrollbar-color:#9daa98 transparent;scrollbar-width:thin;scrollbar-gutter:stable;overflow-anchor:none}
+.rd-sheet:focus-visible {outline-offset:-3px}
+#page-window.rd-zoom {max-height:none}
+#reading-room .rd-endnav {padding:.4rem .6rem;border-block:1px solid var(--reader-line);margin-top:.45rem}
+#spread-page {color:var(--soft);font-size:.87rem;font-variant-numeric:tabular-nums}
+#choose-en-inline {margin-top:.6rem}
+.rd-vi #vi-text>button {margin-bottom:.8rem}
+#file-overlay {pointer-events:none;position:fixed;z-index:42;inset:7px;border:3px dashed var(--forest);border-radius:15px;background:#eaf0e631;display:grid;place-items:center}
+#file-overlay span {padding:.7rem 1.1rem;background:var(--forest);color:white;border-radius:8px;font-weight:600}
+#import-notice {position:fixed;z-index:40;bottom:1rem;right:1rem;display:flex;align-items:center;gap:.55rem;max-width:min(37rem,calc(100% - 2rem));padding:.65rem .8rem;border:1px solid #8fa38f;border-left:4px solid var(--forest);border-radius:8px;background:var(--panel);box-shadow:0 3px 18px #203c2d26}
+#import-result {min-width:0;overflow-wrap:anywhere;font-size:.92rem}
+#import-notice.rd-error {border-left-color:var(--copper-ink)}
+#notice-read {flex-shrink:0}
+#close-notice {padding:.2rem .45rem}
+@media(max-width:740px){.rd-drop-hint{text-align:left}.rd-file-tools{justify-content:flex-start}.rd-en,.rd-vi{height:clamp(18rem,calc(100svh - 9.5rem),45rem)}#import-notice{bottom:.45rem;right:.45rem;max-width:calc(100% - .9rem)}}
+@media print {.rd-en,.rd-vi{height:auto}.rd-sheet{overflow:visible}#file-overlay,#import-notice,.rd-endnav{display:none}}
+
+
