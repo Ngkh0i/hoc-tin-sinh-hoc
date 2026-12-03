@@ -58,3 +58,7 @@ dialog{width:min(525px,94vw);max-height:90dvh;border:1px solid var(--line);borde
 .brand .mark:before{content:"";position:absolute;inset:7px 7px 6px 8px;border:1.5px solid #dce9be;border-radius:96% 2% 96% 3%;background:linear-gradient(135deg,transparent 47%,#e3e9ce 48% 52%,transparent 53%)}
 .brand .mark:after{content:"";position:absolute;left:13px;top:11px;width:8px;height:10px;border-left:1px solid #dce9be;border-bottom:1px solid #dce9be;transform:rotate(-8deg)}
 @media(min-width:741px){#viewport .mapnode:not(.core):not(.end){font-size:18px}#viewport .mapnode.end{font-size:15px}}
+
+.demo-course-status{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;margin-top:.85rem}
+.demo-course-status strong,.demo-card-status{display:inline-block;font:600 .76rem/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.02em;color:#4d6255;background:#edf1e8;border:1px solid #c6d0c3;border-radius:4px;padding:.22rem .46rem}
+.demo-course-status a{font-size:.9rem}.dircard .demo-card-status{align-self:flex-start;margin-top:.4rem;width:fit-content}

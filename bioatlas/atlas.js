@@ -1,6 +1,27 @@
 (() => {
   'use strict';
   const key = 'bioatlas.v1.learning';
+  function demoBranch(slug) {
+    return /^(?:nhanh-|vung-|ext_|rt\d|pr\d|st\d|qt\d|sach-[5-9]$)/.test(slug) ||
+      ['co-hoi','dich-hoc','thuc-hanh','thu-dau-vao'].includes(slug);
+  }
+  const routeSlug=location.pathname.split('/').pop().replace(/\.html$/, '');
+  if(demoBranch(routeSlug)){
+    const intro=document.querySelector('.intro')||document.querySelector('main');
+    if(intro){
+      const msg=document.createElement('p');msg.className='demo-course-status';
+      const badge=document.createElement('strong');badge.textContent='Demo · Chờ thông tin';
+      const link=document.createElement('a');link.href='hoc-biostar.html';link.textContent='Vào khóa đang học: Biostar →';
+      msg.append(badge,' ',link);intro.append(msg);
+    }
+  }
+  for(const card of document.querySelectorAll('.dircard[href]')){
+    const href=card.getAttribute('href').split(/[?#]/)[0];
+    if(demoBranch(href.replace(/\.html$/,''))){
+      const tag=document.createElement('small');tag.className='demo-card-status';tag.textContent='Demo · Chờ thông tin';card.append(tag);
+    }
+  }
+
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
   let memory = {resume:null, records:{}, finished:{}};
@@ -121,7 +142,7 @@
   let buttons=[];
   function update(node,button){
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    $('#mt').textContent=node.title;$('#md').textContent=node.desc;$('#ml').href=node.slug+'.html';
+    $('#mt').textContent=node.title;$('#md').textContent=(demoBranch(node.slug)?'Demo · Chờ thông tin. ':'')+node.desc;$('#ml').href=node.slug+'.html';
     $('#ml').textContent=node.slug==='index'?'Xem danh mục nhánh':node.related?'Mở lộ trình sách':'Mở trang nhánh';
     if(node.slug==='index')$('#ml').href='#danh-muc';
     const group=atlasRegions.find(g=>g.children.some(child=>child.slug===node.slug));

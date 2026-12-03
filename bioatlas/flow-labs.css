@@ -1,0 +1,31 @@
+.flow-labs{--fl-deep:#204b3c;--fl-line:#cbd6c9;--fl-tint:#edf2e9;color:#253b32}
+.flow-labs *{box-sizing:border-box}
+.flow-labs .fl-nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border-bottom:1px solid var(--fl-line);padding:.3rem 0 .7rem;margin-bottom:.8rem}
+.flow-labs h3{font:600 clamp(1.25rem,2.6vw,1.7rem)/1.2 Cambria,Georgia,serif;color:var(--fl-deep);margin:.2rem 0 .5rem}
+.flow-labs h4{font:650 .93rem/1.4 system-ui,sans-serif;margin:.15rem 0 .45rem}
+.flow-labs p{margin:.4rem 0 .7rem;line-height:1.6}
+.flow-labs .fl-work{display:grid;gap:.7rem;max-width:100%;margin:.75rem 0;grid-template-columns:minmax(0,1fr)}
+.flow-labs .fl-source,.flow-labs .fl-design,.flow-labs .fl-result{min-width:0;padding:.7rem .8rem;background:#f2f4ee;border:1px solid var(--fl-line);border-radius:.5rem}
+.flow-labs .fl-result{border-inline-start:3px solid #6a8973}
+.flow-labs pre{background:#f8faf6;color:#253d32;font: .9rem/1.45 Consolas,monospace;padding:.55rem .75rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0;max-width:100%;overflow:auto}
+.flow-labs pre.fl-code{background:#24483a;color:#f8f7ed;border-radius:.35rem}
+.flow-labs pre.fl-code code{background:transparent;color:inherit;white-space:inherit}
+.flow-labs table{border-collapse:collapse;width:100%;margin:.4rem 0 .3rem;overflow-wrap:anywhere;line-height:1.35;font-variant-numeric:tabular-nums}
+.flow-labs td,.flow-labs th{border-bottom:1px solid var(--fl-line);padding:.35rem;text-align:start;font-size:.87rem}
+.flow-labs th{font-weight:650;color:var(--fl-deep)}
+.flow-labs .fl-controls,.flow-labs .fl-bases,.flow-labs .fl-answers,.flow-labs .fl-field{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.flow-labs label.fl-field{text-transform:none;letter-spacing:normal;font:550 .88rem/1.5 system-ui,sans-serif;color:var(--fl-deep)}
+.flow-labs .fl-controls>p,.flow-labs .fl-bases,.flow-labs output{flex-basis:100%}
+.flow-labs .fl-controls input[type=range]{width:min(11rem,100%);accent-color:var(--fl-deep)}
+.flow-labs button,.flow-labs select{color:var(--fl-deep);background:#fffef8;border:1px solid #a3b59f;border-radius:.4rem;padding:.45rem .65rem;font:550 .88rem/1.4 system-ui,sans-serif;cursor:pointer;max-width:100%}
+.flow-labs button[aria-pressed=true]{background:var(--fl-deep);color:white;border-color:var(--fl-deep)}
+.flow-labs .fl-answers>button{text-align:left}
+.flow-labs .fl-bases>button{font:700 1.1rem/1.3 Consolas,monospace;min-width:1.95rem}
+.flow-labs summary{cursor:pointer;font-weight:650}
+.flow-labs details{border-top:1px solid var(--fl-line);padding:.55rem 0}
+.flow-labs .fl-feedback:empty{display:none}
+.flow-labs .fl-feedback{border-left:3px solid #946344;padding-left:.6rem}
+.flow-labs .fl-refs{font-size:.81rem}
+@media(min-width:800px){.flow-labs .fl-work:has(.fl-source){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.flow-labs .fl-work:has(.fl-source)>.fl-source{grid-row:span 2}.flow-labs .fl-work:has(.fl-source)>.fl-controls,.flow-labs .fl-work:has(.fl-source)>.fl-result{grid-column:2}}
+@media(max-width:620px){.flow-labs .fl-field{max-width:100%}.flow-labs .fl-bases{gap:.2rem}.flow-labs .fl-bases>button{min-width:1.68rem;padding:.35rem}}
+
