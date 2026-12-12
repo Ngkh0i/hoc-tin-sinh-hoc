@@ -1,0 +1,4 @@
+[submodule "sinh-hoc"]
+	path = sinh-hoc
+	url = https://github.com/Ngkh0i/on-thi-sinh-hoc.git
+	branch = preview/sinh-hoc-hop-nhat
