@@ -4,6 +4,14 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 
 [Mở Bàn học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html) · [Vào xưởng đồ án](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects) · [Đọc hướng dẫn và kết quả kiểm định](KIEM-DINH.md)
 
+## Ôn tập 5 môn
+
+[Mở sổ ôn tập](https://ngkh0i.github.io/hoc-tin-sinh-hoc/on-tap-5-mon/) để học QTSH 2, QTSH 3, Vi sinh vật, Sinh học tế bào và Sinh học phân tử – Di truyền. Từ mỗi chương có thể chuyển giữa bài gốc, thẻ vấn đáp, bài tập tình huống và mô phỏng liên quan. Chế độ thi thử chấm bài khi nộp hoặc hết giờ.
+
+- [Luyện theo tình huống](https://ngkh0i.github.io/hoc-tin-sinh-hoc/on-tap-5-mon/#tinh-huong) · [Thi thử](https://ngkh0i.github.io/hoc-tin-sinh-hoc/on-tap-5-mon/#thi-thu) · [Vấn đáp](https://ngkh0i.github.io/hoc-tin-sinh-hoc/on-tap-5-mon/#van-dap) · [Mô phỏng](https://ngkh0i.github.io/hoc-tin-sinh-hoc/on-tap-5-mon/#mo-phong)
+- Tiến độ và ghi chú nằm trong trình duyệt. Để chuyển từ tệp cũ hoặc sang máy khác, vào **Ôn lại → Sao lưu tiến độ và ghi chú** rồi xuất, nhập bản sao JSON.
+- Đề tự luyện không đại diện cho cấu trúc đề thi chính thức. [Xem phạm vi và nguồn tham khảo](on-tap-5-mon/README.md).
+
 ## Chương trình theo sách
 
 [Bắt đầu từ TS001](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#chuong-trinh/C01/01) hoặc [chọn một trong 24 chương](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#chuong-trinh). Mỗi chương gồm 10 học phần, một notebook và một hình mở đầu. Từng học phần có câu hỏi, thuật ngữ, bảng ví dụ, lời giải từng bước, bài đổi dữ kiện và ô mã tương ứng. Mỗi tuần của lịch tăng cường gồm hai chương. Bộ 45 bài HP và 24 đồ án tiếp tục dùng để thực hành và đào sâu.
