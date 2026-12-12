@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ee">
+  <title>Kiến thức nền · BioAtlas</title>
+  <link rel="stylesheet" href="nen.css">
+  <link rel="stylesheet" href="nen-models.css">
+  <script defer src="nen-sinh.js"></script>
+  <script defer src="nen-dinh-luong.js"></script>
+  <script defer src="nen-du-lieu.js"></script>
+  <script defer src="nen-models.js"></script>
+  <script defer src="nen-gene.js"></script>
+  <script defer src="nen.js"></script>
+</head>
+<body>
+  <a class="skip" href="#article">Đến bài đọc</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="logo" href="index.html"><span aria-hidden="true">❧</span> BioAtlas</a>
+      <nav aria-label="Điều hướng">
+        <a href="hoc-biostar.html">Bàn học Biostar</a>
+        <a href="#muc-luc" data-tab="read">Kiến thức nền</a>
+        <a href="#thu-vien" data-tab="thu-vien">Thư viện</a>
+        <a href="#so-hoc" data-tab="so-hoc">Sổ học</a>
+      </nav>
+      <button id="typeSize" aria-label="Phóng to chữ" aria-pressed="false">Aa</button>
+    </div>
+  </header>
+  <div id="saveWarning" role="status" hidden></div>
+  <div class="wrap desk">
+    <aside class="index">
+      <details id="contents" open>
+        <summary>Mục lục <span id="total"></span></summary>
+        <div class="filter"><input type="search" id="find" placeholder="Tìm từ khóa, môn học…" aria-label="Tìm kiến thức nền"></div>
+        <div id="entries"></div>
+      </details>
+    </aside>
+    <main id="article" tabindex="-1"></main>
+    <aside class="rail" id="context" aria-label="Chặng học"></aside>
+  </div>
+  <noscript>Hãy bật JavaScript để mở mục lục và hình tương tác.</noscript>
+</body>
+</html>

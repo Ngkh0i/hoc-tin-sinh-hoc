@@ -23,3 +23,22 @@ p,h1,h2,h3,h4{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.12}.hero{
 .sheet.no-file{min-height:0}.no-file #file-empty{padding:.6rem .8rem}.no-file .book-art{width:2.9rem;height:4rem;font-size:1.2rem;padding:.25rem}.no-file .book-art span{font-size:.65rem}
 .no-file #file-empty>div:last-child{flex:1}.no-file #file-empty p{display:inline;margin:0 .6rem 0 0}.no-file #file-empty button{padding:.25rem .65rem;margin:.2rem 0;font-size:.85rem}
 #lab-zone>summary{cursor:pointer;font-family:var(--serif);font-weight:600;font-size:1.22rem}#lab-zone[open]>summary{margin-bottom:.8rem}
+#foundation {
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem 1rem;
+  border-top:1px solid var(--line); padding:.8rem 0;
+}
+#foundation a {font-size:.83rem; font-weight:600; color:var(--metal)}
+#foundation button {padding:.2rem 0; text-align:left; border:0; background:none; color:var(--wood)}
+#foundation button:hover {text-decoration:underline; text-underline-offset:.23rem}
+body:has(#foundation-panel[open]) {overflow:hidden}
+#foundation-panel {
+  width:min(1030px, 90vw); max-width:100%; height:100dvh; max-height:100dvh;
+  margin:0 0 0 auto; padding:0; border:0; border-radius:0; background:#fff9f1;
+}
+#foundation-panel[open] {display:flex;flex-direction:column}
+#foundation-panel::backdrop {background:#11261ed1}
+#foundation-panel form {background:#214e40; padding:.35rem 3.5%}
+#foundation-panel button {color:white; background:none; border:0; text-align:left; padding:.4rem 0}
+#foundation-panel iframe {width:100%;flex:1;border:0}
+@media (max-width:760px){#foundation-panel {width:100vw}}
+@media (max-width:930px){.topbar nav {gap:.65rem}.topbar {gap:.9rem}}

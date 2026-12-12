@@ -157,6 +157,7 @@ function draw(changed){
     $('lab-title').textContent=related?'Thử tương tác cho mảnh này':'Khám phá thêm · 3 bài tương tác tự chọn';
     window.BioLabs?.render($('labs'),{unit:u,page}); 
   }
+  window.showFoundation?.(u.book,page,bookName[u.book]);
   guide(u);
   $('sourcebook').textContent=book.title;$('source-range').textContent='Phần đang đọc · tr. '+u.start+'–'+u.end;
   $('pageno').max=book.pages;$('pageno').value=page;$('pagetotal').textContent='/ '+book.pages;

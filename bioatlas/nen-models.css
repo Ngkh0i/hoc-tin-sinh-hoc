@@ -1,0 +1,172 @@
+.nqm {
+  --nqm-ink: #362a24;
+  --nqm-forest: #275544;
+  --nqm-line: #d9cdbc;
+  --nqm-paper: #fffcf5;
+  container-type: inline-size;
+  font-family: inherit;
+  line-height: 1.55;
+  color: var(--nqm-ink);
+  margin-block: 1.25rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--nqm-line);
+  min-width: 0;
+}
+
+.nqm *, .nqm *::before, .nqm *::after { box-sizing: border-box; }
+.nqm h3 {
+  color: var(--nqm-forest);
+  margin: 0 0 .5rem;
+  font: 600 1.4rem/1.25 Cambria, Georgia, serif;
+}
+.nqm p { margin: .55rem 0; line-height: 1.55; }
+.nqm button {
+  appearance: none;
+  background: var(--nqm-paper);
+  color: var(--nqm-forest);
+  border: 1px solid #a6b4a7;
+  border-radius: .45rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  padding: .5rem .8rem;
+  min-height: 2.65rem;
+  min-width: 0;
+  touch-action: manipulation;
+}
+.nqm button:hover { background: #edf1e8; }
+.nqm :is(button, input, summary, a):focus-visible {
+  outline: 3px solid var(--nqm-forest);
+  outline-offset: 3px;
+}
+.nqm .nqm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .85rem;
+}
+.nqm .nqm-tip,
+.nqm .nqm-key,
+.nqm .nqm-reference { color: #685548; font-size: .86rem; }
+.nqm .nqm-reference { margin: .9rem 0 0; }
+.nqm .nqm-reference a { color: #345a71; text-decoration: underline; text-underline-offset: .18em; }
+.nqm .nqm-batches, .nqm .nqm-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+}
+.nqm .nqm-lot {
+  background: var(--nqm-paper);
+  border-radius: .6rem;
+  border: 1px solid var(--nqm-line);
+  padding: .7rem;
+}
+.nqm .nqm-lot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem;
+  flex-wrap: wrap;
+  margin-bottom: .55rem;
+}
+.nqm .nqm-lot-head span { color: #654e42; font-size: .86rem; }
+.nqm .nqm-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+.nqm .nqm-slots button {
+  display: grid;
+  place-items: center;
+  gap: .1rem;
+  padding: .38rem .15rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  cursor: grab;
+}
+.nqm .nqm-slots button > * { pointer-events: none; }
+.nqm .nqm-slots button span { font-size: .85rem; font-weight: 500; }
+.nqm button[data-group="A"] {
+  background: #e8f0f3;
+  color: #31546a;
+  border-color: #a2bdcc;
+}
+.nqm button[data-group="B"] {
+  background: #f4ebf0;
+  color: #684960;
+  border-color: #c6acbf;
+}
+.nqm .nqm-slots button:hover { border-color: currentColor; }
+.nqm .nqm-slots button[aria-pressed="true"], .nqm .nqm-slots button.nqm-target {
+  background: var(--nqm-forest);
+  color: white;
+  border-color: var(--nqm-forest);
+}
+.nqm .nqm-report {
+  background: #f3f3e9;
+  border-left: 3px solid var(--nqm-forest);
+  margin-top: .85rem;
+  padding: .9rem;
+}
+.nqm .nqm-report p:last-child { margin-bottom: 0; }
+.nqm .nqm-metrics { color: #51483f; font-size: .88rem; }
+.nqm .nqm-metrics b {
+  display: block;
+  color: var(--nqm-forest);
+  font: 600 1.35rem/1.25 Cambria, Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  margin-top: .2rem;
+}
+.nqm details {
+  margin-block: .8rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.nqm summary { color: var(--nqm-forest); font-weight: 600; cursor: pointer; }
+.nqm .nqm-slider {
+  display: block;
+  margin-top: .9rem;
+  color: var(--nqm-forest);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.nqm .nqm-slider span { display: flex; align-items: baseline; justify-content: space-between; }
+.nqm .nqm-slider b { font: bold 1.4rem/1.2 Cambria, Georgia, serif; }
+.nqm .nqm-slider input {
+  appearance: auto;
+  display: block;
+  width: 100%;
+  margin: .25rem 0;
+  padding: 0;
+  height: 2rem;
+  cursor: pointer;
+  accent-color: var(--nqm-forest);
+}
+.nqm .nqm-ticks { justify-content: space-between; gap: .25rem; margin-top: 0; }
+.nqm .nqm-ticks button { padding-inline: .65rem; font-variant-numeric: tabular-nums; }
+.nqm .nqm-report canvas {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  height: auto;
+  margin: .9rem auto;
+}
+.nqm .nqm-equation {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  color: var(--nqm-forest);
+  font: 600 1.1rem/1.45 Cambria, Georgia, serif;
+}
+
+@container (max-width: 26rem) {
+  .nqm .nqm-batches, .nqm .nqm-metrics { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .nqm .nqm-actions:not(.nqm-ticks) button { flex: 1 1 auto; }
+  .nqm .nqm-report { padding: .75rem; }
+}
