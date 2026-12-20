@@ -4,6 +4,12 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 
 [Mở Bàn học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html) · [Vào xưởng đồ án](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects) · [Đọc hướng dẫn và kết quả kiểm định](KIEM-DINH.md)
 
+## BioAtlas 1.1
+
+[Mở sổ học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/) · [Học sâu](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc-sau) · [Bài nối của 20 module](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc-sau/ap-dung) · [Hướng dẫn chuyển sổ](bioatlas/1-1/README.md)
+
+Đọc một phần, dự đoán, thử thay dữ kiện rồi tự bảo vệ một kết luận. Sổ gồm 20 module Sinh học, Tin sinh và AI. Phần Học sâu có 40 chuyên đề, 5 đường học tự chọn và bộ đề ôn riêng. [Bản đồ Tin sinh học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/) vẫn mở ở địa chỉ cũ.
+
 ## Ôn tập 5 môn
 
 [Mở sổ ôn tập](https://ngkh0i.github.io/hoc-tin-sinh-hoc/on-tap-5-mon/) để học QTSH 2, QTSH 3, Vi sinh vật, Sinh học tế bào và Sinh học phân tử – Di truyền. Từ mỗi chương có thể chuyển giữa bài gốc, thẻ vấn đáp, bài tập tình huống và mô phỏng liên quan. Chế độ thi thử chấm bài khi nộp hoặc hết giờ.
