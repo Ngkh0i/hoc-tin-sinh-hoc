@@ -4,9 +4,13 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 
 [Mở Bàn học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html) · [Vào xưởng đồ án](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects) · [Đọc hướng dẫn và kết quả kiểm định](KIEM-DINH.md)
 
-## BioAtlas 1.1.1
+## BioAtlas 1.1.2
 
 [Mở sổ học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/) · [20 hoạt họa](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoat-hoa) · [Học qua hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#doc-hinh) · [Học sâu](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc-sau) · [Bài nối của 20 module](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc-sau/ap-dung) · [Hướng dẫn chuyển sổ](bioatlas/1-1/README.md)
+
+Trên máy tính, giữ [bài đọc và hình cạnh nhau](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc/B01.1/1/1). Có 537 hình tự kiểm, mỗi bài một hình. Thử [đọc hai hình PCA](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#doc-cap/cap04), [nối một quyết định giữa M04 và M16](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#doc-cap/cap11) hoặc [ôn sáu cụm của M04](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#on-hinh/M04). [Tra 20 tập đề và lời giải A4](bioatlas/1-1/README.md#phieu-theo-bai).
+
+Trong [Đọc nguồn](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#doc-nguon), đổi cách nhìn cùng dữ kiện rồi thử [hai mô hình đều đạt 80%](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#doc-nguon/B114.2). [Tập 30 câu A4](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/phieu/Doc-nguon.pdf) tách trang đề khỏi lời giải. [Tự thử sau một quãng nghỉ](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#nho-lai) có 11 tình huống để tự viết trước khi mở hình giải.
 
 Dừng ở một khung hình, dự đoán rồi thử thay dữ kiện. Mỗi module có phiếu sau phim, một ví dụ ngay trong bài và một bài tương tác. [Tra nguồn theo hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#doc-hinh/nguon). Sổ gồm 20 module Sinh học, Tin sinh và AI. Phần Học sâu có 40 chuyên đề, 5 đường học tự chọn và bộ đề ôn riêng. [Bản đồ Tin sinh học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/) vẫn mở ở địa chỉ cũ.
 
