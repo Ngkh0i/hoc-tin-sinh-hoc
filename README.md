@@ -4,11 +4,11 @@ Khóa tự học bằng tiếng Việt dành cho người bắt đầu xử lý 
 
 [Mở Bàn học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html) · [Vào xưởng đồ án](https://ngkh0i.github.io/hoc-tin-sinh-hoc/06_Learning_Web/index.html#projects) · [Đọc hướng dẫn và kết quả kiểm định](KIEM-DINH.md)
 
-## BioAtlas 1.1
+## BioAtlas 1.1.1
 
-[Mở sổ học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/) · [Học sâu](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc-sau) · [Bài nối của 20 module](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc-sau/ap-dung) · [Hướng dẫn chuyển sổ](bioatlas/1-1/README.md)
+[Mở sổ học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/) · [20 hoạt họa](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoat-hoa) · [Học qua hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#doc-hinh) · [Học sâu](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc-sau) · [Bài nối của 20 module](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#hoc-sau/ap-dung) · [Hướng dẫn chuyển sổ](bioatlas/1-1/README.md)
 
-Đọc một phần, dự đoán, thử thay dữ kiện rồi tự bảo vệ một kết luận. Sổ gồm 20 module Sinh học, Tin sinh và AI. Phần Học sâu có 40 chuyên đề, 5 đường học tự chọn và bộ đề ôn riêng. [Bản đồ Tin sinh học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/) vẫn mở ở địa chỉ cũ.
+Dừng ở một khung hình, dự đoán rồi thử thay dữ kiện. Mỗi module có phiếu sau phim, một ví dụ ngay trong bài và một bài tương tác. [Tra nguồn theo hình](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/1-1/#doc-hinh/nguon). Sổ gồm 20 module Sinh học, Tin sinh và AI. Phần Học sâu có 40 chuyên đề, 5 đường học tự chọn và bộ đề ôn riêng. [Bản đồ Tin sinh học](https://ngkh0i.github.io/hoc-tin-sinh-hoc/bioatlas/) vẫn mở ở địa chỉ cũ.
 
 ## Ôn tập 5 môn
 
