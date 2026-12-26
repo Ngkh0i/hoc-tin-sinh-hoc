@@ -1,0 +1,4 @@
+<svg viewBox="0 0 62 480" width="62" height="480" xmlns="http://www.w3.org/2000/svg">
+<defs><path id="n" d="M15 -120C15 0 47 0 47 120S15 240 15 360S47 480 47 600" fill="none" stroke="#D6995D" stroke-width=".7"/>
+<g id="s"><use href="#n"/><use href="#n" x="3"/><use href="#n" x="-3"/><use href="#n" x="7"/><use href="#n" x="-7"/></g>
+<pattern id="net" width="62" height="240" patternUnits="userSpaceOnUse"><path d="M30 18L32 12M26 37L36 29M23 55L39 47M19 72L43 64M16 92L46 84M15 112L47 103M15 132L47 123M16 152L46 143M19 172L43 163M22 191L40 183M25 210L37 202M29 229L33 221" stroke="#D6995D" stroke-width=".55" opacity=".65"/></pattern></defs><use href="#s"/><use href="#s" transform="translate(62 0) scale(-1 1)"/><rect width="62" height="480" fill="url(#net)"/></svg>
