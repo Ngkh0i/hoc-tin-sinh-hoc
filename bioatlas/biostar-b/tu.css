@@ -143,3 +143,43 @@
 .tu #luulai{font-size:15px;line-height:1.4;padding:5px 11px;cursor:pointer;text-align:left;font-family:inherit}
 .tu #luulai[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
 .tu .markrow small{font-size:14px;line-height:1.4;color:var(--muted)}
+
+/* Tra trang sách */
+.tu .pageseek{max-width:1120px;margin:0 auto;padding:25px 0 48px}
+.tu .pagehead,.tu .pagearrows,.tu .pdfneigh,.tu .pdfrub,.tu #pdfseek{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.tu .pagehead,.tu .pdfrub{justify-content:space-between}
+.tu .pagehead{align-items:end;margin:19px 0}
+.tu .pagehead h1{margin:5px 0 0;font-size:clamp(32px,3vw,46px);line-height:1.16}
+.tu .pagearrows,.tu .pdfneigh{font-size:15px;color:var(--muted)}
+.tu .pagearrows{padding-bottom:3px}
+.tu .pagearrows a,.tu .pdfneigh a,.tu .pdfbook .cropjump{color:var(--gold);font-weight:600;text-underline-offset:4px}
+.tu #pdfseek{gap:10px 18px;align-items:flex-end;border-block:1px solid var(--line);padding:13px 0 17px}
+.tu #pdfseek label{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--muted);max-width:100%}
+.tu #pdfseek select,.tu #pdfseek input{max-width:100%;height:42px;border-radius:5px;border:1px solid var(--border);background:var(--card);color:var(--ink);font:500 16px var(--main);padding:0 12px}
+.tu #pdfseek input{width:115px}
+.tu #pdfseek select{width:300px}
+.tu #pdfseek button{min-height:42px;background:var(--gold);color:var(--deep);font:650 16px var(--main);border:0;border-radius:5px;padding:9px 20px;cursor:pointer}
+.tu .pageadvice,.tu .pdfbook p{color:var(--muted);font-size:16px;line-height:1.55;margin:.85em 0}
+.tu .pageanswers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 42px;margin-top:22px}
+.tu .pageanswers.alone{grid-template-columns:1fr}
+.tu .pdfbook{border-top:2px solid var(--gold);min-width:0;overflow-wrap:anywhere;padding:14px 0 10px}
+.tu .pdfbook .pdfrub,.tu .pdfbook .pdfid{font-size:14px;color:var(--muted)}
+.tu .pdfbook .pdfrub{margin:0 0 13px}
+.tu .pdfbook .booksrc{font-weight:650;color:var(--mint);text-decoration:none}
+.tu .pdfbook h2{font:600 clamp(23px,1.95vw,31px)/1.24 var(--title);margin:4px 0 13px}
+.tu .pdfbook h2 a,.tu .pdfitem a:first-child{color:var(--ink);text-decoration:none}
+.tu .pdfbook a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--gold)}
+.tu .pdfitem{padding:14px 0;border-top:1px solid var(--line)}
+.tu .pdfitem small{color:var(--mint);display:block;font-size:14px;line-height:1.5;margin-bottom:5px}
+.tu .pdfitem span{font-size:18px;font-weight:560;line-height:1.4}
+.tu .pdfitem svg{color:var(--gold);width:15px}
+.tu .pdfbook .cropjump{display:inline-block;margin:10px 18px 0 0;font-size:15px}
+.tu .pdfbook .packhint{background:var(--tint);padding:9px 15px;margin:0 0 12px}
+.tu .pdfneigh{margin-top:11px}
+.tu .pdftry{border-top:1px solid var(--line);padding:16px 0}
+.tu .tline .pghome{white-space:nowrap}
+@media(max-width:790px){.tu .pageanswers{grid-template-columns:minmax(0,1fr)}.tu #pdfseek label:first-child{width:100%}.tu .pdfneigh,.tu .pagearrows{gap:8px 14px}.tu .pageseek{padding-top:12px}}
+.tu .pdfitem>a:first-child{display:block;width:fit-content;max-width:100%}
+.tu #pdfseek label,.tu #pdfseek select,.tu #pdfseek input,.tu #pdfseek button{margin:0}
+.tu .pdfitem span svg{vertical-align:middle}
+.tu .pagehead .kicker{line-height:1.45}
