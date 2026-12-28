@@ -115,7 +115,11 @@ function validateState(v){
   const valid=id=>has(L,id)&&L[id][0]===cid&&(!docOnly||L[id][6]==='doc')
   const fallback=valid(z.fallback)?z.fallback:cid
   let id=isOld&&Number.isInteger(z.i)&&valid(cid+'-giaithich-'+(z.i+1))?cid+'-giaithich-'+(z.i+1):valid(z.id)?z.id:fallback
-  return {cid,id,fallback,title:typeof z.title==='string'&&id===z.id?z.title.slice(0,260):'',fraction:id===z.id?Math.min(1,Math.max(0,Number(z.fraction)||0)):0,at:guess(z.at,1e14)}
+  const pos={cid,id,fallback,title:typeof z.title==='string'&&id===z.id?z.title.slice(0,260):'',fraction:id===z.id?Math.min(1,Math.max(0,Number(z.fraction)||0)):0,at:guess(z.at,1e14)}
+  if(!isOld&&id===z.id&&L[id]?.[1]==='muc'&&Number.isSafeInteger(z.block)&&z.block>=0&&z.block<10000&&Number.isFinite(z.within)&&z.within>=0&&z.within<=1){
+   pos.block=z.block;pos.within=z.within
+  }
+  return pos
  }
  for(let [cid,z] of Object.entries(v.spots||{})){
   if(has(C,cid)&&z&&typeof z==='object')out.spots[cid]=position(cid,z,true)
@@ -892,6 +896,29 @@ function currentMarker(){
  while(lo<hi){let m=(lo+hi)>>1;if(positions[m].top<=y)lo=m+1;else hi=m}
  return positions[Math.max(0,lo-1)]
 }
+// The same numbered paragraphs are present in both editions. Images change section height,
+// so a saved overall percentage is only a fallback for earlier progress files.
+const paragraphCache=new WeakMap()
+function readingBlocks(section){
+ if(!section?.classList.contains('reading'))return []
+ if(!paragraphCache.has(section)){
+  paragraphCache.set(section,Array.from(section.children).filter(x=>x.matches('p,h3,table,.scroll-table,pre,ul,ol')))
+ }
+ return paragraphCache.get(section)
+}
+function blockSpot(section){
+ const list=readingBlocks(section)
+ let lo=0,hi=list.length
+ while(lo<hi){
+  let i=(lo+hi)>>1
+  if(list[i].getBoundingClientRect().top<=106)lo=i+1
+  else hi=i
+ }
+ if(!lo)return
+ const block=lo-1,r=list[block].getBoundingClientRect()
+ if(r.height<=0||r.bottom<104)return
+ return {block,within:Math.max(0,Math.min(1,(105-r.top)/r.height))}
+}
 function rememberSpot(force=false){
  if(!ready||!here.cid||!positions.length||(!force&&document.hidden))return
  let spot=currentMarker()
@@ -908,7 +935,10 @@ function rememberSpot(force=false){
  let fraction=Math.max(0,Math.min(.99999,(100-d.top)/Math.max(d.height,1)))
  let fallback=parent?.id||L[el.id][7]||here.cid
  let last={id:el.id,cid:here.cid,title:L[el.id][2],fraction,at:now(),fallback}
- if(here.mode==='doc')state.spots[here.cid]=last
+ if(here.mode==='doc'){
+  Object.assign(last,blockSpot(el))
+  state.spots[here.cid]=last
+ }
  state.last[here.k]=state.last.all=last
  saveSoon()
 }
@@ -964,16 +994,19 @@ function restoreFrame(saved){
 function positionView(saved,id,offset){
  boundHash=location.hash
  const c=here.path[2]
- const added=here.mode==='doc'&&here.path[3]==='them'&&deeperIds.has(id)?byId(id)?.querySelector('[data-deeper="'+id+'"]'):null
+ const prior=here.prior
+ const block=here.mode==='doc'&&prior?.id===id&&Number.isSafeInteger(prior?.block)?readingBlocks(byId(id))[prior.block]:null
+ const added=block&&(block.dataset.deeper===id||here.path[3]==='doan')?block:here.mode==='doc'&&here.path[3]==='them'&&deeperIds.has(id)?byId(id)?.querySelector('[data-deeper="'+id+'"]'):null
  const group=here.mode==='cap-nhat'&&B[here.k].chapters.includes(c)?$('[data-chapter="'+c+'"]',main):null
  const prev=$('.deep-focus',main)
  if(prev!==added){prev?.classList.remove('deep-focus');added?.classList.add('deep-focus')}
  if(!restoreFrame(saved)){
-  if(added||group){
-   const target=added||group
+  if(block||added||group){
+   const target=block||added||group
    for(let el=target;el&&el!==main;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
-   window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-105),behavior:'instant'})
-   if(added)highlight(id)
+   const rect=target.getBoundingClientRect()
+   window.scrollTo({top:Math.max(0,scrollY+rect.top-105+(block?rect.height*prior.within:0)),behavior:'instant'})
+   if(added||block)highlight(id)
   }else if(id)gotoMarker(id,offset)
   else window.scrollTo({top:0,behavior:'instant'})
  }
@@ -1028,7 +1061,17 @@ function pageQuery(q){
  if(a<1||b<a)return {error:'Hãy nhập số trang dương và đặt trang đầu trước trang cuối.'}
  return {k,a,b,method:t==='in'?'in':t==='viet'?'viet':'goc'}
 }
-const paperOrder=new Map()
+const paperOrder=new Map(),pageFirstBlock=new Map()
+function firstBlockOnPage(k,n){
+ if(!pageFirstBlock.has(k)){
+  const starts=new Map(),blocks=PARTS['tra-'+k]?.print?.blocks||{}
+  for(const [id,nums] of Object.entries(blocks)){
+   nums.forEach((page,block)=>{if(!starts.has(page))starts.set(page,{id,block})})
+  }
+  pageFirstBlock.set(k,starts)
+ }
+ return pageFirstBlock.get(k).get(n)
+}
 function printMatches(key,a,b,add){
  const book=B[key],meta=PARTS['tra-'+key].print
  if(!meta||a>book.pages)return
@@ -1059,7 +1102,11 @@ function printMatches(key,a,b,add){
   startsHere=z[8]===first
   break
  }
- if(!startsHere&&before&&!(first>=lo&&first<=hi))add(before[0],before[1][8],'follow',{pages:before[1][8]})
+ const para=a===b?firstBlockOnPage(key,a):null
+ if(para&&L[para.id][8]<a&&PARTS['tra-'+key].deeper[para.id]?.[2]!==a){
+  add(para.id,a,'paragraph',{path:labelPath(para.id)+'/doan/'+para.block,pages:a,sub:'Tiểu mục bắt đầu ở trang '+L[para.id][8]+'. Mở đoạn trên trang '+a+'.'})
+ }
+ if(!para&&!startsHere&&before&&!(first>=lo&&first<=hi))add(before[0],before[1][8],'follow',{pages:before[1][8]})
  for(let [id,z]of entries){
   if(z[8]<first)continue
   if(z[8]>b)break
@@ -1091,6 +1138,7 @@ function pageMatches(query){
     if(+source[0].split('-')[1]!==source[2])sub='Khóa gốc đánh số khác. Xem lưu ý trong lời giải.'
    }
    if(kind==='deeper')mark='Đọc sâu'
+   if(kind==='paragraph')mark='Đọc từ trang này'
    if(kind==='front')mark='Đầu sách'
    if(kind==='index')mark='Mục lục'
    if(kind==='directory')mark='Bảng tra'
@@ -1384,16 +1432,16 @@ function readLocation(){
  if(mode==='hinh')mode='mo-phong'
  if(mode==='tim')mode='tu-dien'
  if(has(C,mode)){a=mode;mode='doc'}
- let offset=0
+ let offset=0,prior=null
  if(mode==='tro-lai'&&has(C,a)){
   let pos=state.spots[a]
-  mode='doc';id=pos?.id;offset=pos?.fraction||0
+  mode='doc';id=pos?.id;offset=pos?.fraction||0;prior=pos
  }
  if(mode==='tiep'){
   let key=a==='all'||has(B,a)?a:'all'
   let target=state.last[key]
   if(target){
-   a=target.cid;offset=target.fraction||0;id=target.id;mode=L[id][6]
+   a=target.cid;offset=target.fraction||0;id=target.id;mode=L[id][6];prior=target
   }else{a=key==='all'?'p01':B[key].chapters[0];mode='doc'}
  }
  if(mode==='cap-nhat')return {mode,k:has(B,a)?a:K[0],cid:'',id:'',offset,path}
@@ -1403,7 +1451,8 @@ function readLocation(){
    mode='sau';id=a+'-giaithich-'+(Number(id)+1)
   }
   if(id&&(!has(L,id)||L[id][0]!==a||L[id][6]!==mode))id=''
-  return {mode,k:a[0],cid:a,id:id||'',offset,path}
+  if(mode==='doc'&&id&&L[id][1]==='muc'&&path[3]==='doan'&&/^\d{1,4}$/.test(path[4]))prior={id,block:Number(path[4]),within:0}
+  return {mode,k:a[0],cid:a,id:id||'',offset,path,prior}
  }
  return {mode,cid:'',id:'',k:'',path}
 }
