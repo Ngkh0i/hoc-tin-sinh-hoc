@@ -66,7 +66,7 @@ function loadPart(key){
  if(!/^(?:[pmbav]\d{0,2}|(?:tim|tra)-[pmbav]|dien|sims|delivery)$/.test(key))return Promise.reject(Error('Phần đọc không hợp lệ.'))
  let job=new Promise((resolve,reject)=>{
   const script=document.createElement('script')
-  script.src=(key==='sims'||key==='delivery'?'':'read/')+key+'.js'
+  script.src=(key==='sims'||key==='delivery'?'':'read/')+key+'.js?v='+encodeURIComponent(DATA.version)
   script.onload=()=>{if(key==='sims'||has(PARTS,key))resolve(PARTS[key]);else{loading.delete(key);script.remove();reject(Error('Dữ liệu chưa tải đủ. Bạn có thể mở lại mục này.'))}}
   script.onerror=()=>{loading.delete(key);script.remove();reject(Error(location.protocol==='file:'?'Hãy giải nén cả thư mục trước khi mở bài.':'Kiểm tra kết nối mạng rồi thử lại. Tiến độ đã lưu vẫn được giữ.'))}
   document.head.append(script)
@@ -78,6 +78,7 @@ const day=86400000,now=()=>Date.now()
 const sourceScored=new Set(DATA.scoredSource||[])
 const coreTest=id=>/-(?:q|ex)\d+$/.test(id)&&has(L,id)&&L[id][1]==='cau'
 const scoreable=id=>coreTest(id)||(PRIVATE?sourceScored.has(id):/^p(?:0[2-9]|1\d|2[01])_x[1-9]\d?$/.test(id))
+const deeperIds=new Set(Object.values(DATA.updates||{}).flat())
 const defaultState=()=>({version:3,last:{},spots:{},pending:{},seen:{},tried:{},legacy:{},stages:{},changed:0})
 function validateState(v){
  if(!v||![1,3].includes(v.version))throw Error('Tệp tiến độ không thuộc bộ sách này.')
@@ -126,7 +127,7 @@ function validateState(v){
   let pos=out.last[k]=position(cid,z)
   if(L[pos.id][6]==='doc'&&(!out.spots[cid]||out.spots[cid].at<pos.at))out.spots[cid]=pos
  }
- for(let [id,t]of Object.entries(v.stages||{}))if(/^(?:case|pair|demo|plan|tour)-[a-z0-9-]{1,32}$/.test(id)&&Number.isFinite(t)&&t>0)out.stages[id]=t
+ for(let [id,t]of Object.entries(v.stages||{}))if((/^(?:case|pair|demo|plan|tour)-[a-z0-9-]{1,32}$/.test(id)||id.startsWith('deep-')&&deeperIds.has(id.slice(5)))&&Number.isFinite(t)&&t>0)out.stages[id]=t
  out.changed=guess(v.changed,1e14)
  return out
 }
@@ -180,6 +181,7 @@ function mergeState(p){
 }
 function refreshOtherTab(){
  if(!ready)return
+ refreshDeep()
  updateMeter()
  if(here.mode==='thu')reviewResult()
  if(here.mode!=='tien-do')return
@@ -287,6 +289,10 @@ function colabShelf(requested){
 }
 function jumpQuery(q){
  let s=norm(q)
+ if(s==='doc sau'){
+  let k=here.k||'p'
+  return {title:'Đọc sâu theo chương',hits:[{path:'cap-nhat/'+k+(here.cid?'/'+here.cid:''),title:'Mở danh sách đọc sâu',meta:'Bản '+DATA.version+' · '+fmtN(deeperIds.size)+' mục',sub:'Có thể nhập Đọc sâu P 42, Đọc sâu P01 hoặc Đọc sâu và một từ khóa.'}]}
+ }
  if(/^(?:(?:google )?colab|so 00|so colab|thuc hanh (?:python|colab))$/.test(s)){
   return {title:'Thực hành Python',hits:[{path:'colab',title:'Sáu sổ Google Colab',meta:'Sổ 00–05',sub:'Chọn bài theo chương hoặc bắt đầu ở sổ 00.'}]}
  }
@@ -370,7 +376,11 @@ function currentBookRail(k,cid,mode){
 }
 function renderRail(mode,k,cid){
  let top=byId('rail-head'),end=byId('rail-bottom')
- if(k&&has(B,k)&&(cid||mode==='sach')){
+ if(mode==='cap-nhat'){
+  top.innerHTML=`<div class="rail-title">Đọc sâu <span>Bản ${h(DATA.version)}</span></div>`
+  rail.innerHTML=`<div class="library-nav deep-nav">${K.map(t=>`<a href="#cap-nhat/${t}" class="book-nav" ${k===t?'aria-current="page"':''}><b>${B[t].n}</b><span>${h(B[t].vi)}<small>${DATA.updates[t].length} mục</small></span></a>`).join('')}</div>${link('tu-sach','Về tủ sách','side-link')}`
+  end.innerHTML=link('tien-do','Tiến độ và sao lưu','up-link')
+ }else if(k&&has(B,k)&&(cid||mode==='sach')){
   top.innerHTML=pickBook(k)
   rail.innerHTML=currentBookRail(k,cid,mode)
   for(let btn of $$('.disclosure',rail))btn.innerHTML=chevron
@@ -440,11 +450,55 @@ function continueTile(k='all'){
  let t=L[last.id]
  return `<a class="continue" href="#tiep/${k}"><div><span class="kicker">Đọc tiếp    ·    ${h(nameFor(last.cid))}</span><strong>${h(nice(t[2]||last.title||C[last.cid].title))}</strong></div>${right}</a>`
 }
+const openedDeep=id=>Boolean(state.stages['deep-'+id])
+const countDeep=list=>list.filter(openedDeep).length
+function deepNote(k=''){
+ const ids=k?DATA.updates[k]:[...deeperIds]
+ const count=countDeep(ids)
+ const label=fmtN(ids.length)+' mục đọc sâu'+(k?' trong quyển này':' theo chương')
+ return `<p class="instructions deep-note">Bản ${h(DATA.version)} · ${link('cap-nhat'+(k?'/'+k:''),label)}<span data-deep-n="${k}">${count?' · Đã mở '+fmtN(count):''}</span></p>`
+}
+function refreshDeep(){
+ for(let el of $$('[data-deep-n]',main)){
+  const list=el.dataset.deepN?DATA.updates[el.dataset.deepN]:[...deeperIds],n=countDeep(list)
+  el.textContent=n?' · Đã mở '+fmtN(n):''
+ }
+ if(here.mode!=='cap-nhat')return
+ const ids=DATA.updates[here.k]
+ for(let el of $$('[data-first-seen]',main))el.hidden=!openedDeep(el.dataset.firstSeen)
+ for(let el of $$('[data-group-count]',main)){
+  const p=el.dataset.groupCount,group=p?ids.filter(i=>L[i][0]===p):ids
+  el.textContent=countDeep(group)+' / '+group.length
+ }
+}
+function deepIndex(k,cid){
+ const b=B[k],ids=DATA.updates[k],changes=PARTS['tra-'+k].deeper
+ const chapter=b.chapters.includes(cid)?cid:b.chapters[0]
+ const text=`<header class="hero">
+   <div class="kicker">Đọc sâu   /   Bản ${h(DATA.version)}   ·   Quyển ${b.n}</div>
+   <h1>${h(b.vi)}</h1>
+   <p class="lead">Chọn một mục để đến ngay đoạn bổ sung trong chương. Bấm Quay lại trên trình duyệt để trở về danh sách này.</p>
+   <p class="instructions">Tra nhanh bằng <b>Đọc sâu ${k.toUpperCase()} ${changes[ids[0]][0]}</b> hoặc <b>Đọc sâu ${chapter.toUpperCase()}</b>. Trang gốc tính từ bìa PDF tiếng Anh.${PRIVATE?' Trang Việt chỉ nơi bắt đầu đoạn mới trong bản PDF 3.2.':''}</p>
+  </header>
+  <div class="deep-line">${link('sach/'+k,'Mở mục lục sách')}<span>Đã mở <strong data-group-count="">${countDeep(ids)} / ${ids.length}</strong> đoạn</span></div>`
+ return text+b.chapters.map(c=>{
+  const chapterIds=ids.filter(i=>L[i][0]===c),z=C[c]
+  return `<details class="deep-chapter" data-chapter="${c}" ${chapter===c?'open':''}>
+   <summary><span><small>${h(z.label)}   ·   Trang gốc ${span(z.start,z.readEnd)}</small><strong>${h(z.title)}</strong></span><b data-group-count="${c}">${countDeep(chapterIds)} / ${chapterIds.length}</b>${chevron}</summary>
+   <ol>${chapterIds.map(id=>{
+     const [page,gap,vi]=changes[id],v=L[id],range=span(v[3],v[4])
+     const pages=`Trang gốc ${range}${v[3]!==v[4]?' · Đối chiếu tr. '+page:''}${vi?' · Trang Việt '+vi:''}`
+     return `<li><a href="#${labelPath(id)}/them"><small>${pages}<em data-first-seen="${id}" ${openedDeep(id)?'':'hidden'}>Đã mở</em></small><strong>${fmt(v[2])}</strong><span>${fmt(gap)}</span></a></li>`
+    }).join('')}</ol>
+  </details>`
+ }).join('')+`<p class="instructions deep-help">Dấu “Đã mở” ghi nhận khi bạn dừng ở đoạn đầu vài giây. Bạn có thể xem riêng tiến độ đọc cả tiểu mục trong ${link('tien-do','Tiến độ')}.</p>`
+}
 function home(){
  let last=state.last.all
  let title=last?'Tiếp tục đọc':'Tủ sách tin sinh học'
  let sub=last?'':'Đọc từng chương bằng tiếng Việt, tra lại trang gốc và luyện cách lập luận bằng tiếng Anh.'
  return `<div class="home">${hero('Tự học   /   Việt – Anh',title,sub)}${storageMessage()}${continueTile()}
+ ${deepNote()}
  <div class="shelf">${K.map(k=>{
   let b=B[k],r=summaryOf(b.chapters)
   return `<article class="shelf-row"><a href="#sach/${k}" class="cover-link" style="--book-tile:${b.ink}" aria-label="Mở ${h(b.vi)}">${b.cover}<span>${b.n}</span></a>
@@ -458,7 +512,8 @@ function bookPage(k,body){
  return `<header class="hero book-hero"><div class="kicker">Quyển ${b.n}   /   ${h(b.edition)}</div>
  <h1>${h(b.vi)}</h1><p class="source-line">${h(b.title)}<br>${h(b.who)}</p><div class="wide-art">${b.cover}</div><p class="lead">${h(b.focus)}</p></header>
  ${continueTile(k)||`<a class="continue" href="#doc/${f.id}"><div><span class="kicker">Bắt đầu   ·   ${h(f.label)}</span><strong>${h(f.title)}</strong></div>${right}</a>`}
- <p class="instructions">Chọn một chương bên trái hoặc thử bài mở đầu dưới đây. Trang gốc tính từ bìa tệp tiếng Anh. ${PRIVATE?'Bấm vào hình để phóng to và so chữ nguyên bản.':''}</p>
+ ${deepNote(k)}
+ <p class="instructions">Chọn một chương bên trái hoặc thử bài mở đầu dưới đây. Trang gốc tính từ bìa tệp tiếng Anh. ${PRIVATE?'Bấm vào hình, rồi rê chuột lên nhãn Việt để xem chữ gốc.':''}</p>
  ${DATA.colab?.[k]?`<p class="instructions">${notebook(k,'Sổ thực hành '+b.n+' trên Google Colab')} · Các bài Python dùng chung mã chương với bản đọc.</p>`:''}
  <div class="prose">${body}</div>`
 }
@@ -476,9 +531,10 @@ function translateLayer(layers,index,w,h0){
  if(!layers||!layers.length)return ''
  let v=''
  for(let a of layers){
-  let [no,cx,cy,bw,bh,ang,bg,fg,bold,fs,left,lines]=a
+  let [no,cx,cy,bw,bh,ang,bg,fg,bold,fs,left,lines,poly]=a
   if(no!==index)continue
-  v+=`<g transform="translate(${cx} ${cy}) rotate(${ang})"><rect x="${-bw/2}" y="${-bh/2}" width="${bw}" height="${bh}" fill="${bg}"/>`
+  v+=`<g transform="translate(${cx} ${cy}) rotate(${ang})">`
+  v+=poly?`<polygon points="${poly.map(p=>p.join(',')).join(' ')}" fill="${bg}"/>`:`<rect x="${-bw/2}" y="${-bh/2}" width="${bw}" height="${bh}" fill="${bg}"/>`
   for(let [baseline,length,txt]of lines){
    let dx=left?(-bw/2+2):-length/2
    v+=`<text x="${dx}" y="${baseline}" textLength="${length}" lengthAdjust="spacingAndGlyphs" fill="${fg}" font-size="${fs}" font-weight="${bold?700:400}">${h(txt)}</text>`
@@ -495,6 +551,16 @@ function prepareAssets(){
   let layer=translateLayer(a.layers,+el.dataset.i,+im.getAttribute('width'),+im.getAttribute('height'))
   if(layer)el.insertAdjacentHTML('beforeend',layer)
  }
+ for(let copy of $$('.type-copy',main)){
+  let labels=$$('.type-words',copy)
+  $('.type-note',copy).textContent+=' · Chọn chữ để xem vị trí và bản gốc.'
+  for(let [i,el] of labels.entries()){
+   el.tabIndex=i?-1:0
+   el.setAttribute('role','button')
+   el.setAttribute('aria-haspopup','dialog')
+   el.title='Đối chiếu nhãn trong hình · ← → chuyển nhãn'
+  }
+ }
  for(let el of $$('[id]',main)){
   let loc=L[el.id]?.[8]
   if(!loc)continue
@@ -505,7 +571,117 @@ function prepareAssets(){
 }
 const lightbox=byId('lightbox')
 let viewScale=1
-function expandImage(el){
+
+function focusWord(el){
+ const list=el.closest('.type-copy')
+ const old=$('.type-words[tabindex="0"]',list)
+ if(old)old.tabIndex=-1
+ el.tabIndex=0
+ el.focus({preventScroll:true})
+}
+function inspectWord(el){
+ const fig=el.closest('figure[data-g]'),j=Number(el.dataset.at)
+ const row=pageArt[fig?.dataset.g]?.layers?.[j]
+ if(!row)return
+ const plate=$('[data-plate][data-i="'+row[0]+'"]',fig)
+ if(!plate)return
+ focusWord(el)
+ expandImage(plate,j)
+}
+function compareText(clone,box,src,entry,frame,chosen=-1){
+ const rows=entry.layers.filter(x=>x[0]===frame)
+ const zones=$$('.type-layer g',clone)
+ if(!rows.length||rows.length!==zones.length)return
+ const lens=$('.label-lens',lightbox)
+ const hint=$('.lens-hint',lens),pair=$('.lens-pair',lens),original=$('.lens-source',lens),reading=$('.lens-meaning',lens)
+ const detail=$('canvas',original),step=$('.label-step',lens),stateText=$('.lens-state',lens)
+ const pic=$('img',clone),wide=+src.getAttribute('width'),tall=+src.getAttribute('height')
+ const indexOf=new Map(zones.map((el,i)=>[el,i]))
+ const hit=e=>indexOf.get(e.target.closest?.('g'))
+ let at=-1,pin=false,tap
+ function paint(){
+  if(at<0||!pic.complete||!pic.naturalWidth||!detail.isConnected)return
+  const [,cx,cy,w,h,angle,,,bold,size,,lines,poly,en]=rows[at]
+  // Crop from the same original pixels. Rotate the source back to the label's own baseline.
+  // Physical size is independent of the zoom level of the main image and retina density.
+  const px=Math.min(3,Math.max(1,window.devicePixelRatio||1))
+  const w0=original.clientWidth-16,h0=original.clientHeight-6
+  // Keep a one-line or curved caption wholly visible. For a paragraph, fit the line,
+  // leaving the original pixels and the translated reading pane independently scrollable.
+  const isBlock=lines.length>2||lines.some(x=>x[2].length>72)
+  const scale=Math.max(.01,Math.min(4.5,Math.max(22/size,Math.min(2.3,w0/w,h0/h)),w0/w,isBlock?Infinity:h0/h,3000/w,1700/h))
+  const width=Math.max(1,Math.round(scale*w)),height=Math.max(1,Math.round(scale*h))
+  detail.width=Math.ceil(width*px);detail.height=Math.ceil(height*px)
+  detail.style.width=width+'px';detail.style.height=height+'px'
+  const ctx=detail.getContext('2d')
+  if(!ctx)return
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+  ctx.translate(detail.width/2,detail.height/2)
+  ctx.scale(detail.width/w,detail.height/h)
+  if(poly?.length){
+   ctx.beginPath()
+   for(let [x,y] of poly)ctx.lineTo(x,y)
+   ctx.closePath();ctx.clip()
+  }
+  ctx.rotate(-angle*Math.PI/180)
+  ctx.drawImage(pic,-cx,-cy,wide,tall)
+  detail.setAttribute('aria-label',en||'Chi tiết chữ trong hình gốc')
+  detail.title=en||''
+  original.scrollTop=0;original.scrollLeft=0
+  original.tabIndex=original.scrollWidth>original.clientWidth+2||original.scrollHeight>original.clientHeight+2?0:-1
+  const more=reading.scrollHeight>reading.clientHeight+2
+  reading.tabIndex=more?0:-1
+  $('.lens-en',lens).textContent=original.tabIndex===0?'Chi tiết gốc · Cuộn để đọc tiếp':'Chi tiết gốc'
+  $('.lens-vi',lens).textContent=more?'Tiếng Việt · Cuộn để đọc tiếp':'Tiếng Việt'
+ }
+ function select(i,keep,follow=false){
+  if(i==null||i<0||i>=rows.length)return
+  const changed=i!==at
+  if(at>=0)zones[at].classList.remove('reading-label')
+  at=i;pin=keep
+  lens.classList.toggle('expanded',pin&&rows[i][11].map(x=>x[2]).join(' ').length>92)
+  clone.classList.toggle('pinned',pin)
+  zones[i].classList.add('reading-label')
+  pair.hidden=false;hint.hidden=true
+  step.textContent=(i+1)+' / '+rows.length
+  stateText.textContent=pin?'Đang giữ · Nhấp hoặc Enter để thả':'Nhấp để giữ · ← → chuyển nhãn'
+  if(changed){
+   const a=rows[i],text=a[11].map(z=>z[2]).join(' ')
+   reading.textContent=text
+   reading.classList.toggle('long',text.length>80)
+   reading.scrollTop=0
+   reading.tabIndex=reading.scrollHeight>reading.clientHeight+2?0:-1
+   paint()
+  }
+  if(follow){
+   let z=zones[i].getBoundingClientRect(),b=box.getBoundingClientRect()
+   if(z.left<b.left+6||z.right>b.right-6||z.top<b.top+6||z.bottom>b.bottom-6)
+    box.scrollBy({left:(z.left+z.right-b.left-b.right)/2,top:(z.top+z.bottom-b.top-b.bottom)/2,behavior:'instant'})
+  }
+ }
+ box.addEventListener('pointermove',e=>{if(pin||e.buttons)return;let i=hit(e);if(i!==at&&i!=null)select(i,false)})
+ box.addEventListener('pointerdown',e=>{tap=e.button===0?{x:e.clientX,y:e.clientY,i:hit(e)}:null})
+ box.addEventListener('pointerup',e=>{
+  if(!tap||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>4)return
+  if(tap.i!=null)select(tap.i,tap.i!==at||!pin)
+  else if(pin)select(at,false)
+  tap=null
+ })
+ box.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   const dir=e.key==='ArrowLeft'?-1:1
+   select(at<0?(dir===1?0:rows.length-1):(at+dir+rows.length)%rows.length,true,true)
+  }else if(e.key==='Enter'&&at>=0){e.preventDefault();select(at,!pin)}
+ })
+ pic.addEventListener('load',paint)
+ if(chosen>=0)select(rows.indexOf(entry.layers[chosen]),true)
+ const watch=new ResizeObserver(paint);watch.observe(lens)
+ lightbox.addEventListener('close',()=>watch.disconnect(),{once:true})
+}
+
+function expandImage(el,chosen=-1){
  let entry=pageArt[el.dataset.plate]
  if(!entry)return
  let src=$('img',el),clone=el.cloneNode(true),layer=$('svg',el)
@@ -526,15 +702,29 @@ function expandImage(el){
  <output class="zoom-level">100%</output>
  ${action('scale','+','1','zoom-btn','aria-label="Phóng to"')}
  ${action('close','×','','close-pic','aria-label="Đóng hình"')}</div></header>
- <div class="viewer" tabindex="0"></div>`
+ <div class="viewer" tabindex="0" ${alt?'aria-label="Đối chiếu nhãn bằng phím trái và phải. Nhấn Enter để giữ hoặc thả."':''}></div>
+ ${alt?`<div class="label-lens">
+  <p class="lens-hint">Rê chuột lên chữ Việt hoặc dùng phím ← → để xem chữ gốc. Nhấp vào một nhãn để giữ lại.</p>
+  <div class="lens-pair" hidden>
+   <div><div class="lens-top"><b class="lens-en">Chi tiết gốc</b> <span class="label-step"></span></div><div class="lens-source" role="region" aria-label="Chi tiết gốc"><canvas role="img" lang="en"></canvas></div></div>
+   <div><div class="lens-top"><b class="lens-vi">Tiếng Việt</b> <span class="lens-state"></span></div><div class="lens-meaning" role="region" aria-label="Chữ Việt trên hình" aria-live="polite" aria-atomic="true"></div></div>
+  </div>
+ </div>`:''}`
  $('.viewer',lightbox).append(clone);lightbox.showModal()
  const box=$('.viewer',lightbox)
- const baseW=Math.min(Math.max(410,full),box.clientWidth-44,(box.clientHeight-40)*full/(+src.getAttribute('height')))
- viewScale=Math.max(1,Math.min(3,el.clientWidth*1.32/baseW,box.clientWidth*.93/baseW))
- clone.dataset.width=String(baseW)
- clone.style.width=(baseW*viewScale)+'px'
- $('.zoom-level',lightbox).textContent=Math.round(viewScale*100)+'%'
- box.focus()
+ if(alt)compareText(clone,box,src,entry,+el.dataset.i,chosen)
+ viewScale=1
+ // The first view always includes the entire plate. Refit after a window resize or
+ // a tall, pinned source label, without losing the reader's point of interest.
+ const fit=()=>{
+  if(!clone.isConnected||!lightbox.open)return
+  const baseW=Math.max(1,Math.min(Math.max(480,full,el.clientWidth*1.32),box.offsetWidth-44,(box.offsetHeight-40)*full/(+src.getAttribute('height'))))
+  if(baseW!==Number(clone.dataset.width))resizePlate(clone,box,baseW)
+ }
+ fit()
+ const watch=new ResizeObserver(fit);watch.observe(box,{box:'border-box'})
+ lightbox.addEventListener('close',()=>watch.disconnect(),{once:true})
+ box.focus({preventScroll:true})
  let drag=null
  box.addEventListener('pointerdown',e=>{
   if(e.button!==0)return
@@ -553,15 +743,28 @@ on.original=(_,t)=>{
  t.setAttribute('aria-pressed',String(original));t.textContent=original?'Xem chữ Việt':'Xem chữ gốc'
  $('.plate-view',lightbox).classList.toggle('original',original)
 }
-on.scale=n=>{
- let pic=$('.plate-view',lightbox),box=$('.viewer',lightbox),before=viewScale
- viewScale=Math.max(1,Math.min(8,n>0?before*1.4:before/1.4))
- let cx=(box.scrollLeft+box.clientWidth/2-pic.offsetLeft)/pic.clientWidth
- let cy=(box.scrollTop+box.clientHeight/2-pic.offsetTop)/pic.clientHeight
- pic.style.width=(Number(pic.dataset.width)*viewScale)+'px'
+function resizePlate(pic,box,width){
+ let r=pic.getBoundingClientRect(),b=box.getBoundingClientRect(),label=pic.classList.contains('pinned')?$('.reading-label',pic)?.getBoundingClientRect():null
+ let cx=.5,cy=.5
+ if(viewScale>1&&r.width&&r.height){
+  const visible=label&&label.right>b.left&&label.left<b.right&&label.bottom>b.top&&label.top<b.bottom
+  const focus=visible?label:b
+  cx=((focus.left+focus.right)/2-r.left)/r.width
+  cy=((focus.top+focus.bottom)/2-r.top)/r.height
+ }
+ pic.dataset.width=String(width)
+ pic.style.width=(width*viewScale)+'px'
  $('.zoom-level',lightbox).textContent=Math.round(viewScale*100)+'%'
  box.scrollLeft=pic.offsetLeft+cx*pic.clientWidth-box.clientWidth/2
  box.scrollTop=pic.offsetTop+cy*pic.clientHeight-box.clientHeight/2
+}
+on.scale=n=>{
+ const pic=$('.plate-view',lightbox),box=$('.viewer',lightbox)
+ if(!pic||!box)return
+ viewScale=Math.max(1,Math.min(8,n>0?viewScale*1.4:viewScale/1.4))
+ if(viewScale<1.0001)viewScale=1
+ resizePlate(pic,box,Number(pic.dataset.width))
+ box.focus({preventScroll:true})
 }
 lightbox.addEventListener('close',()=>{lightbox.replaceChildren()})
 lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close()})
@@ -651,8 +854,19 @@ function bindRead(){
    }
   },{rootMargin:'-78px 0px -3% 0px'})
   items.forEach(node=>visits.observe(node))
+  // Visiting a new explanation must not mark a whole section read, or reset an old reading.
+  let deep=$$('[data-deeper]',main).filter(el=>deeperIds.has(el.dataset.deeper)&&!openedDeep(el.dataset.deeper))
+  let ticks=new Map()
   readTimer=setInterval(()=>{
    if(document.hidden||lightbox.open||!searchBox.hidden||!ready)return
+   for(let el of deep){
+    const id=el.dataset.deeper
+    if(openedDeep(id))continue
+    const r=el.getBoundingClientRect(),area=Math.min(r.bottom,innerHeight-10)-Math.max(84,r.top)
+    if(area<Math.min(76,r.height*.60)){ticks.delete(el);continue}
+    let t=(ticks.get(el)||0)+1
+    if(t>=5){state.stages['deep-'+id]=now();saveSoon()}else ticks.set(el,t)
+   }
    for(let node of visible){
     if(state.seen[node.id])continue
     let box=node.getBoundingClientRect(),h=innerHeight
@@ -710,7 +924,7 @@ function oldFrame(event){
  }catch{return null}
 }
 function recordFrame(direct=false){
- if(boundHash===null||boundHash!==location.hash||!ready||!here.k||(!here.cid&&here.mode!=='sach'))return
+ if(boundHash===null||boundHash!==location.hash||!ready||!here.k||(!here.cid&&here.mode!=='sach'&&here.mode!=='cap-nhat'))return
  if(lightbox.open)return
  clearTimeout(frameTimer)
  if(!direct&&performance.now()-lastFrameWrite<530){
@@ -749,8 +963,18 @@ function restoreFrame(saved){
 }
 function positionView(saved,id,offset){
  boundHash=location.hash
+ const c=here.path[2]
+ const added=here.mode==='doc'&&here.path[3]==='them'&&deeperIds.has(id)?byId(id)?.querySelector('[data-deeper="'+id+'"]'):null
+ const group=here.mode==='cap-nhat'&&B[here.k].chapters.includes(c)?$('[data-chapter="'+c+'"]',main):null
+ const prev=$('.deep-focus',main)
+ if(prev!==added){prev?.classList.remove('deep-focus');added?.classList.add('deep-focus')}
  if(!restoreFrame(saved)){
-  if(id)gotoMarker(id,offset)
+  if(added||group){
+   const target=added||group
+   for(let el=target;el&&el!==main;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
+   window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-105),behavior:'instant'})
+   if(added)highlight(id)
+  }else if(id)gotoMarker(id,offset)
   else window.scrollTo({top:0,behavior:'instant'})
  }
  readScroll()
@@ -761,8 +985,9 @@ function readScroll(){
   readingFrame=0
   let depth=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
   byId('cuon').style.width=(Math.min(1,Math.max(depth,0))*100).toFixed(2)+'%'
-  if(!positions.length||!ready)return
+  if(!ready)return
   recordFrame()
+  if(!positions.length)return
   let el=currentMarker()?.el
   if(el&&el.id!==active){active=el.id;highlight(active)}
   if(here.cid){
@@ -812,6 +1037,10 @@ function printMatches(key,a,b,add){
   paperOrder.set(key,list)
  }
  let entries=paperOrder.get(key)
+ // A supplement may begin several pages after its heading. Include a precise target.
+ for(let [id,[,gap,pg]] of Object.entries(PARTS['tra-'+key].deeper)){
+  if(pg>=a&&pg<=b)add(id,pg,'deeper',{path:labelPath(id)+'/them',pages:String(pg),sub:gap})
+ }
  if(a<=meta.frontEnd){
   add('vao-'+key,a,'front',{path:'sach/'+key,title:book.vi,sub:'Bìa, hướng dẫn và mục lục · Mở danh sách chương',pages:span(1,meta.frontEnd)})
   const starts=Object.entries(meta.index)
@@ -846,8 +1075,9 @@ function pageMatches(query){
  let seen=new Set()
  for(let key of books){
   let add=(id,n,kind='',extra={})=>{
-   if(seen.has(id))return
-   seen.add(id)
+   const unique=kind==='deeper'?'deep-'+id:id
+   if(seen.has(unique))return
+   seen.add(unique)
    let z=L[id],book=B[key]
    let mark=pageNames[kind]||KINDS[z[1]]||'Bài đọc'
    let title=extra.title??(z[1]==='tu'?z[5]+' · '+z[2]:z[2])
@@ -860,6 +1090,7 @@ function pageMatches(query){
     where='Đáp án trang '+source[1]+' · Đề trang '+z[3]
     if(+source[0].split('-')[1]!==source[2])sub='Khóa gốc đánh số khác. Xem lưu ý trong lời giải.'
    }
+   if(kind==='deeper')mark='Đọc sâu'
    if(kind==='front')mark='Đầu sách'
    if(kind==='index')mark='Mục lục'
    if(kind==='directory')mark='Bảng tra'
@@ -886,11 +1117,44 @@ function scopeQuery(q,all=false){
  let book=chapter?chapter[0]:r?K[+r[1]-1]:all?'':here.k
  return {needle:r?r[2]:text,books:book?[book]:K,book,expand:!!(book&&!r&&!chapter)}
 }
+function deepRequest(q,all=false){
+ let m=/^doc sau (.+)$/.exec(norm(q))
+ if(!m)return null
+ let rest=m[1],page=pageQuery(rest),cid=has(C,rest)?rest:''
+ let name=page||cid?null:/^([pmbav])(?:\s+(.+))?$/.exec(rest)
+ let key=page?.k||cid[0]||name?.[1]||'',k=key||(all?'':here.k)
+ let needle=cid||page?'':name?name[2]||'':rest
+ return {page,cid,k,books:k?[k]:K,needle,expand:!!(k&&!key)}
+}
+function matchDeep({page,cid,k,books,needle,expand}){
+ if(page?.error)return {hits:[],title:page.error}
+ if(page?.method==='viet'&&(!PRIVATE||!B[K[0]].pages))return {hits:[],title:'Tra theo trang Việt ở bản riêng có PDF.'}
+ const matches=[],tokens=needle.split(' ').filter(Boolean)
+ for(let book of books){
+  const table=PARTS['tra-'+book].deeper
+  for(const id of DATA.updates[book]){
+   const [n,gap,vi]=table[id],[c,,title,,,en]=L[id]
+   if(cid&&c!==cid)continue
+   if(page){
+    const value=page.method==='viet'?vi:page.method==='in'?n-B[book].offset:n
+    if(!Number.isInteger(value)||value<page.a||value>page.b)continue
+   }
+   const s=norm(nice(title+' '+en+' '+gap))
+   if(!tokens.every(t=>s.includes(t)))continue
+   matches.push({id,path:labelPath(id)+'/them',title,meta:nameFor(c)+' · Gốc '+n+(vi?' · Việt '+vi:''),sub:gap,rank:s.includes(needle)?0:1})
+  }
+ }
+ matches.sort((a,b)=>a.rank-b.rank)
+ let title='Đọc sâu   ·   '+(k?B[k].short:'Cả tủ sách')+'   ·   '+(matches.length?fmtN(matches.length)+' kết quả':page?'Không có đoạn mới đối chiếu trang này':'Chưa khớp từ khóa')
+ return {hits:matches,title,expand,hint:page?'Bỏ “Đọc sâu” để tìm tất cả mục trên trang.':'Thử Đọc sâu P 42, Đọc sâu P01 hoặc một từ khóa ngắn.'}
+}
 function quickMatch(q,all=false){
  let text=norm(q),ts=text.split(' ').filter(Boolean)
  if(!text)return {hits:[],title:'Tra trong năm cuốn sách'}
  const jump=jumpQuery(q)
  if(jump)return jump
+ let deep=deepRequest(q,all)
+ if(deep)return matchDeep(deep)
  let p=pageQuery(q)
  if(p)return pageMatches(p)
  let {needle,books,book,expand}=scopeQuery(q,all)
@@ -972,13 +1236,14 @@ function showResults(out){
  selected=-1;hits=out.hits||[];waitingSearch=!!out.wait
  byId('tra-label').textContent=out.title
  drawn=0;list.replaceChildren();appendMatches()
- list.scrollTop=0;search.removeAttribute('aria-activedescendant')
+ // A hidden list has no scroll box. Restore it before resetting the saved scroll offset.
+ searchBox.hidden=false;list.scrollTop=0;search.removeAttribute('aria-activedescendant')
  let foot=out.wait?'Esc để dừng tìm':out.canFull?action('full','Tìm trong toàn văn','','inline-control'):search.value?'<small>Enter để mở · Esc để trở lại</small>':`<span>Thử <b>P 42</b>, <b>M 10–24</b> hoặc <b>Colab B13</b>. ${here.k?'Nhập số để tra trong '+h(B[here.k].short)+'.':'Tra bằng từ khóa hoặc số trang.'}</span>`
- if(!hits.length&&search.value&&!out.canFull&&!out.wait)foot='Thử một cụm ngắn hơn hoặc chọn một quyển khác.'
+ if(!hits.length&&search.value&&!out.canFull&&!out.wait)foot=out.hint||'Thử một cụm ngắn hơn hoặc chọn một quyển khác.'
  if(out.expand)foot+=action('wider','Tìm trong cả tủ','','inline-control')
  if(out.expandFull)foot+=action('widerFull','Mở rộng ra năm cuốn','','inline-control')
  byId('tra-foot').innerHTML=foot
- searchBox.hidden=false;search.setAttribute('aria-expanded','true')
+ search.setAttribute('aria-expanded','true')
 }
 function closeSearch(clear=false){
  lookupToken++
@@ -992,7 +1257,7 @@ async function runSearch(){
  try{
   if(q&&!jumpQuery(q)){
    let page=pageQuery(q),k=page?.k||here.k
-   let books=page?(page.error?[]:k?[k]:K):scopeQuery(q,scopeAll).books
+   let books=deepRequest(q,scopeAll)?.books||(page?(page.error?[]:k?[k]:K):scopeQuery(q,scopeAll).books)
    if(!books.every(hasLookup)){
     showResults({title:'Đang mở mục lục tra cứu…',wait:true})
     await Promise.all(books.map(lookupData))
@@ -1006,7 +1271,7 @@ on.wider=()=>{scopeAll=true;return runSearch()}
 on.widerFull=()=>{scopeAll=true;return on.full()}
 on.full=async()=>{
  let q=search.value.trim(),token=++lookupToken
- if(q.length<2||pageQuery(q))return
+ if(q.length<2||pageQuery(q)||deepRequest(q))return
  let {book}=scopeQuery(q,scopeAll)
  showResults({title:'Đang tìm trong '+(book?B[book].short:'năm cuốn sách')+'…',wait:true})
  try{await fullMatch(q,token,scopeAll)}catch(err){if(token===lookupToken)showResults({title:'Chưa mở được chỉ mục toàn văn. Hãy dùng bản trình duyệt mới hoặc tra theo tiêu đề.'})}
@@ -1080,7 +1345,7 @@ function storageMessage(){return storing?'':'<p class="storage-warning" role="st
 function progressScreen(){
  let all=summaryOf(ALL)
  let r=hero('Sổ học cá nhân','Tiến độ của bạn','Đã đọc '+fmtN(all.read)+' / '+fmtN(all.total)+' tiểu mục. Đã trả lời '+fmtN(all.attempt)+' / '+fmtN(all.tests)+' câu tự biên soạn, trong đó '+fmtN(all.right)+' câu đúng ở lần gần nhất.')
- r+=storageMessage()+continueTile()
+ r+=storageMessage()+continueTile()+deepNote()
  const extra=compareScores()
  if(all.attempt)r+=`<p class="instructions">Có ${fmtN(all.first)} câu đúng ngay từ lần đầu. ${all.right<all.attempt?'Còn '+fmtN(all.attempt-all.right)+' câu vừa làm sai. Mở từng cuốn bên dưới để quay lại câu cần ôn.':'Các câu bạn đã làm đều đúng ở lần gần nhất.'}</p>`
  if(extra){
@@ -1100,7 +1365,9 @@ function progressScreen(){
      <div>${link('thu/'+i,score)}${trouble.length?`<p>${labelLink(trouble[0],'Ôn lại '+trouble.length+' câu')}</p>`:''}${source}</div></div>`
    }).join('')}</div></details>`
  }).join('')}</div>`
- r+=`<section class="progress-help"><h2>Thực hành</h2>${activityReport()}<p>Trong ${link('colab','sáu sổ Colab')}, hãy chạy ô cuối sổ 01–05 để biết bài chính nào đã chạy thành công trong phiên Python. Kết quả này được theo dõi riêng với tiến độ trên web.</p></section>
+ r+=`<section class="progress-help"><h2>Đọc sâu</h2>
+ <p>Mỗi đoạn mới có dấu “Đã mở” khi bạn dừng vài giây ở đoạn đầu. Cách tính này giữ riêng số tiểu mục đã xem từ các phiên bản trước. Khi bạn xuất tiến độ, dấu mở đoạn cũng được lưu.</p></section>
+ <section class="progress-help"><h2>Thực hành</h2>${activityReport()}<p>Trong ${link('colab','sáu sổ Colab')}, hãy chạy ô cuối sổ 01–05 để biết bài chính nào đã chạy thành công trong phiên Python. Kết quả này được theo dõi riêng với tiến độ trên web.</p></section>
  <section class="progress-help"><h2>Giữ tiến độ</h2>
  <p>Bạn có thể dừng giữa tiểu mục. Khi đã xem cả đầu và cuối mục đủ lâu, bạn sẽ thấy dấu ✓ bên số trang trong mục lục. Sau khi làm bài hoặc đọc tiếng Anh, chọn “Trở về bài đọc” để tiếp tục từ đoạn đang xem. Kết quả câu hỏi được tính riêng. Phần trăm thể hiện lượng bài đã xem, chưa đánh giá khả năng ghi nhớ.</p>
  <p>Tiến độ nằm trong trình duyệt này. Để chuyển giữa hai bản, xuất tệp JSON rồi nhập vào nơi muốn đọc tiếp. Khi nhập, các mục đã xem được gộp lại và câu trả lời mới hơn được giữ. Dữ liệu cũ được hiển thị riêng theo chủ đề.</p>
@@ -1129,6 +1396,7 @@ function readLocation(){
    a=target.cid;offset=target.fraction||0;id=target.id;mode=L[id][6]
   }else{a=key==='all'?'p01':B[key].chapters[0];mode='doc'}
  }
+ if(mode==='cap-nhat')return {mode,k:has(B,a)?a:K[0],cid:'',id:'',offset,path}
  if(mode==='sach'&&has(B,a))return {mode,k:a,cid:'',id:has(L,id)&&L[id][0]===a?id:'',offset,path}
  if(has(VIEWS,mode)&&has(C,a)){
   if(/^\d+$/.test(id||'')&&Number(id)<C[a].legacy){
@@ -1147,6 +1415,18 @@ function contentsKeyboard(e){
   if(e.key==='-')on.scale(-1)
   return
  }
+ if(el.matches('.type-words[data-at]')){
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();inspectWord(el);return}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   let items=$$('.type-words',el.closest('.type-copy')),step=e.key==='ArrowLeft'?-1:1
+   let next=items[(items.indexOf(el)+items.length+step)%items.length]
+   focusWord(next)
+   const rect=next.getBoundingClientRect()
+   if(rect.top<83||rect.bottom>innerHeight-10)next.scrollIntoView({block:'center'})
+   return
+  }
+ }
  if((e.key==='Enter'||e.key===' ')&&el.matches('[data-plate]')){e.preventDefault();expandImage(el);return}
  if(el.closest('input,select,button,[contenteditable],textarea'))return
  if(e.key==='/'){e.preventDefault();search.focus();search.select()}
@@ -1163,7 +1443,7 @@ function initReader(){
  for(let t of $$('.prose table',main))if(!t.closest('.scroll-table')){
   let shell=document.createElement('div');shell.className='scroll-table';t.before(shell);shell.append(t)
  }
- for(let b of $$('details',main))b.addEventListener('toggle',()=>{if(b.open)readScroll()})
+ for(let b of $$('details',main))b.addEventListener('toggle',()=>{if(b.open||here.mode==='cap-nhat')readScroll()})
  prepareAssets();restoreTests();watchActivity();bindRead()
 }
 async function route(event){
@@ -1203,6 +1483,12 @@ async function route(event){
    content=cid?chapterPage(cid,mode,entry.body[mode]):bookPage(k,entry.body.sach)
    pageArt=entry.art||emptyObj()
    if(mode==='thu')checks=entry.answers||emptyObj()
+  }else if(mode==='cap-nhat'){
+   await lookupData(k)
+   if(token!==serial)return
+   renderRail(mode,k,'')
+   title='Đọc sâu · '+B[k].short
+   content=deepIndex(k,path[2])
   }else if(mode==='tu-sach'){
    title='Tủ sách';content=home()
   }else if(mode==='colab'){
@@ -1244,8 +1530,12 @@ document.addEventListener('change',e=>{
 })
 document.addEventListener('click',e=>{
  if(e.defaultPrevented)return
- let el=e.target.closest('a,button,[data-plate]')
+ let el=e.target.closest('a,button,[data-plate],.type-words[data-at]')
  if(!el)return
+ if(el.matches('.type-words')){
+  if(window.getSelection()?.isCollapsed!==false)inspectWord(el)
+  return
+ }
  if(el.dataset.plate){expandImage(el);return}
  if(el.dataset.act){on[el.dataset.act]?.(el.dataset.val,el);return}
  const href=el.getAttribute('href')
