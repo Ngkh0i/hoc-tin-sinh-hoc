@@ -401,3 +401,41 @@ body:has(#lightbox[open]){overflow:hidden}
 .opening-chart svg{display:block;width:100%;height:auto;box-shadow:0 0 0 1px var(--hair);border-radius:4px;overflow:hidden}
 .opening-chart figcaption{font-size:1rem;line-height:1.58;margin-top:.85rem;color:var(--ink)}
 .opening-chart figcaption span{font-family:var(--serif);font-size:1.13rem;font-style:italic;display:block;margin-top:.3rem;color:var(--blue)}
+
+/* A single selector for moving from a reading to its notebook. */
+.colab-picker{margin:1.75rem 0 1.2rem;padding:1.25rem 1.45rem 1.3rem;border-left:3px solid var(--green);background:#fffaf5}
+.colab-picker label{display:block;color:var(--green);font:600 .95rem/1.4 var(--sans);margin-bottom:.55rem}
+.colab-picker select{width:100%;max-width:100%;font:600 1.01rem/1.5 var(--sans);font-variant-numeric:tabular-nums;padding:.61rem .74rem;white-space:nowrap;text-overflow:ellipsis;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.colab-picker .colab-range{margin:.65rem 0 .85rem;font-size:.9rem;color:var(--sub)}
+.colab-links{display:flex;gap:.4rem 1.75rem;flex-wrap:wrap;font-size:1rem}
+.colab-links a:first-child{font-weight:650}
+.colab-shelf h2{font-size:1.76rem;margin:2rem 0 .85rem}
+.colab-shelf kbd{font:600 .89rem var(--mono);white-space:nowrap}
+.notebook-list{border-top:1px solid var(--line);margin-bottom:1.35rem}
+.notebook-list>div{display:grid;grid-template-columns:2.2rem 1fr max-content;column-gap:.65rem;align-items:baseline;padding:.82rem .12rem;border-bottom:1px solid var(--hair)}
+.notebook-list a{text-decoration:none;line-height:1.45;font-size:1.05rem}
+.notebook-list a:hover{text-decoration:underline}
+.notebook-list b,.notebook-list span{font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.notebook-list b{color:var(--green)}
+.storage-warning{padding:1rem;border-left:3px solid var(--warn);background:var(--light);color:var(--warn);font-size:.94rem}
+
+/* Preserve the desktop reading measure on shorter laptop displays. */
+@media (max-height:888px){
+ #rail:has(.library-nav) #rail-head{padding-block:14px 9px}
+ #rail:has(.library-nav) #rail-bottom{padding-block:10px 12px}
+ .library-nav .book-nav{padding-block:.44rem}
+ .library-nav + .toc-caption{margin-top:.65rem;padding-top:.65rem}
+ .library-nav ~ .side-link{padding-block:.32rem}
+}
+@media (max-height:790px){
+ #rail:has(.library-nav) #rail-head{padding-block:10px 6px}
+ #rail:has(.library-nav) #rail-bottom{padding-block:8px 9px}
+ .library-nav .book-nav{padding-block:.34rem}
+ .library-nav ~ .side-link{padding-block:.28rem}
+}
+@media (max-height:747px){
+ .library-nav .book-nav{padding-block:.28rem}
+ .library-nav + .toc-caption{margin-top:.45rem;padding-top:.4rem}
+ .library-nav ~ .side-link{padding-block:.23rem}
+ #noi-dung:has(.library-nav){padding-bottom:4px}
+}

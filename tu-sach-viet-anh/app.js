@@ -67,8 +67,8 @@ function loadPart(key){
  let job=new Promise((resolve,reject)=>{
   const script=document.createElement('script')
   script.src=(key==='sims'||key==='delivery'?'':'read/')+key+'.js'
-  script.onload=()=>{if(key==='sims'||has(PARTS,key))resolve(PARTS[key]);else reject(Error('Nội dung chương không hợp lệ.'))}
-  script.onerror=()=>{loading.delete(key);script.remove();reject(Error('Chưa tải được phần này. Nếu đang dùng bản nén, hãy giải nén toàn bộ thư mục trước khi mở trang.'))}
+  script.onload=()=>{if(key==='sims'||has(PARTS,key))resolve(PARTS[key]);else{loading.delete(key);script.remove();reject(Error('Dữ liệu chưa tải đủ. Bạn có thể mở lại mục này.'))}}
+  script.onerror=()=>{loading.delete(key);script.remove();reject(Error(location.protocol==='file:'?'Hãy giải nén cả thư mục trước khi mở bài.':'Kiểm tra kết nối mạng rồi thử lại. Tiến độ đã lưu vẫn được giữ.'))}
   document.head.append(script)
  })
  loading.set(key,job)
@@ -130,10 +130,15 @@ function validateState(v){
  out.changed=guess(v.changed,1e14)
  return out
 }
+let lastStorageText=null
 function readState(){
  try{
   let data=localStorage.getItem(storageKey)
-  if(data)return validateState(JSON.parse(data))
+  if(data){
+   const loaded=validateState(JSON.parse(data))
+   lastStorageText=data
+   return loaded
+  }
   if(PRIVATE){
    data=localStorage.getItem('sohoc.tinsinh.v1')
    if(data)return validateState(JSON.parse(data))
@@ -142,12 +147,24 @@ function readState(){
  return defaultState()
 }
 let state=readState(),saveTimer
-function persist(){
+// A reader may come back from Colab in a second tab before the storage event arrives.
+function mergeStored(text){
+ if(!text||text===lastStorageText)return false
+ mergeState(JSON.parse(text))
+ lastStorageText=text
+ return true
+}
+function persist(recover=false){
  clearTimeout(saveTimer)
  if(!storing)return
- state.changed=now()
- try{localStorage.setItem(storageKey,JSON.stringify(state))}
- catch{storing=false;notice('Trình duyệt chưa cho lưu tiến độ. Có thể xuất tệp trong phần Tiến độ.',7500)}
+ try{
+  const latest=localStorage.getItem(storageKey)
+  try{mergeStored(latest)}catch(err){if(!recover)throw err}
+  state.changed=now()
+  const text=JSON.stringify(state)
+  localStorage.setItem(storageKey,text)
+  lastStorageText=text
+ }catch{storing=false;notice('Trình duyệt chưa cho lưu tiến độ. Có thể xuất tệp trong phần Tiến độ.',7500)}
 }
 function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(persist,900)}
 function mergeState(p){
@@ -161,9 +178,36 @@ function mergeState(p){
  for(let id of Object.keys(state.pending))if(state.seen[id])delete state.pending[id]
  for(let [k,z]of Object.entries(val.tried))if(!state.tried[k]||z.when>state.tried[k].when||(z.when===state.tried[k].when&&z.n>state.tried[k].n))state.tried[k]=z
 }
+function refreshOtherTab(){
+ if(!ready)return
+ updateMeter()
+ if(here.mode==='thu')reviewResult()
+ if(here.mode!=='tien-do')return
+ // Only the personal summary changes. Keep expanded books, keyboard focus and scroll.
+ const old=$$('details.book-progress',main).map(el=>el.open)
+ const controls='a,button,summary,input'
+ const focus=$$(controls,main).indexOf(document.activeElement)
+ const pos=scrollY
+ const ref=document.activeElement?.closest?.('details.book-progress')
+ const anchor=ref?$$('details.book-progress',main).indexOf(ref):-1
+ const offset=anchor>=0?ref.getBoundingClientRect().top:0
+ const activeLink=document.activeElement?.getAttribute('href')
+ const activeAct=document.activeElement?.dataset?.act
+ const tag=document.activeElement?.tagName
+ main.innerHTML=progressScreen()
+ const items=$$('details.book-progress',main)
+ items.forEach((el,i)=>el.open=!!old[i])
+ const y=anchor>=0&&items[anchor]?scrollY+items[anchor].getBoundingClientRect().top-offset:pos
+ window.scrollTo({top:y,behavior:'instant'})
+ if(focus>=0){
+  const target=tag==='SUMMARY'&&anchor>=0?$('summary',items[anchor]):
+   $$(controls,main).find(el=>(activeLink&&el.getAttribute('href')===activeLink)||(activeAct&&el.dataset.act===activeAct))
+  target?.focus({preventScroll:true})
+ }
+}
 window.addEventListener('storage',e=>{
  if(e.key!==storageKey||!e.newValue)return
- try{mergeState(JSON.parse(e.newValue));updateMeter()}catch{}
+ try{if(mergeStored(e.newValue))refreshOtherTab()}catch{}
 })
 const finished=c=>C[c].heads.reduce((n,id)=>n+Number(!!state.seen[id]),0)
 const subinfo=c=>finished(c)+' / '+C[c].heads.length+' mục'
@@ -211,16 +255,56 @@ async function importFile(t){
  try{
   if(file.size>5e6)throw Error('Tệp quá lớn. Hãy dùng một tệp tiến độ JSON.')
   mergeState(JSON.parse(await file.text()))
-  storing=true;persist();route()
-  notice('Đã gộp tiến độ, giữ lại kết quả mới hơn.')
+  storing=true;persist(true);route()
+  notice(storing?'Đã gộp tiến độ, giữ lại kết quả mới hơn.':'Đã gộp tiến độ cho phiên này. Hãy xuất tệp trước khi đóng thẻ.')
  }catch(e){notice('Chưa nhập được tiến độ. '+e.message)}
 }
-function notebook(k,label){
+function notebook(k,label,chapter=''){
  let url=DATA.colab?.[k]
+ if(url&&chapter)url+='#scrollTo='+chapter
  return url?`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(label)}</a>`:''
 }
+function colabPanel(cid){
+ const k=cid[0],b=B[k],c=C[cid]
+ return `<p class="colab-range">Sổ ${b.n} · ${h(b.short)} · Trang gốc ${span(c.start,c.readEnd)}</p>
+ <nav class="colab-links" aria-label="Bài thực hành đã chọn">${notebook(k,'Mở bài '+cid.toUpperCase()+' trên Colab',cid)}
+ ${link(backToReading(cid),'Về bài đọc')}${link('thu/'+cid,'Tự kiểm')}</nav>`
+}
+function colabShelf(requested){
+ requested=String(requested||'').toLowerCase().replace(/^([pmbav])(\d)$/,(_,k,n)=>k+'0'+n)
+ const last=state.last.all?.cid
+ let cid=has(C,requested)?requested:has(C,last)?last:'p01'
+ const select=K.map(k=>`<optgroup label="${h(B[k].vi)}">${B[k].chapters.map(n=>`<option value="${n}" ${n===cid?'selected':''}>${n.toUpperCase()} · ${h(C[n].title)}</option>`).join('')}</optgroup>`).join('')
+ return `<div class="colab-shelf">${hero('Python   /   6 sổ thực hành','Thực hành trên Colab','Chọn bài theo mã chương. Mỗi bài có một câu hỏi, dữ liệu mẫu và phép kiểm để bạn tự đối chiếu.')}
+ ${requested&&!has(C,requested)?'<p class="storage-warning">Mã trong liên kết chưa có trong tủ sách. Hãy chọn lại bài ở danh sách dưới.</p>':''}
+ <section class="colab-picker"><label for="ma-thuc-hanh">Bài thực hành</label><select id="ma-thuc-hanh">${select}</select>
+ <div id="bai-thuc-hanh" aria-live="polite">${colabPanel(cid)}</div></section>
+ <p class="instructions">Mới bắt đầu? ${notebook('0','Mở sổ 00')} và thử thay một con số. Nhấn <kbd>Ctrl + Enter</kbd> để chạy ô đang chọn. Dùng <kbd>Shift + Enter</kbd> để chạy rồi sang ô tiếp theo.</p>
+ <h2>Học theo từng cuốn</h2>
+ <div class="notebook-list">${K.map(k=>`<div><b>${B[k].n}</b>${notebook(k,B[k].vi)}<span>${B[k].chapters[0].toUpperCase()}–${B[k].chapters.at(-1).toUpperCase()}</span></div>`).join('')}</div>
+ <p class="instructions">${PRIVATE?'Các liên kết mở sổ riêng trên Drive. Hãy chọn đúng tài khoản Google của bạn.':'Các sổ mở từ GitHub. Để lưu thay đổi của riêng mình, trong Colab chọn Tệp → Lưu bản sao trong Drive.'} Nếu Colab mở đầu sổ, chọn mã chương trong mục lục. Dùng Python 3 và CPU thông thường.</p>
+ <p class="instructions">Kết quả hiển thị sẵn là lần chạy mẫu. Cuối mỗi sổ 01–05 có ô kiểm tra các bài bạn vừa chạy. Tiến độ đọc và tự kiểm trên web được lưu riêng.</p></div>`
+}
+function jumpQuery(q){
+ let s=norm(q)
+ if(/^(?:(?:google )?colab|so 00|so colab|thuc hanh (?:python|colab))$/.test(s)){
+  return {title:'Thực hành Python',hits:[{path:'colab',title:'Sáu sổ Google Colab',meta:'Sổ 00–05',sub:'Chọn bài theo chương hoặc bắt đầu ở sổ 00.'}]}
+ }
+ let goal=/^(?:(?:google )?colab|thuc hanh(?: python)?)\s+([pmbav])\s*(\d{1,2})$/.exec(s)||/^([pmbav])\s*(\d{1,2})\s+(?:(?:google )?colab|thuc hanh(?: python)?)$/.exec(s)
+ if(goal){
+  let cid=goal[1]+goal[2].padStart(2,'0')
+  return has(C,cid)?{title:'Thực hành Python',hits:[{path:'colab/'+cid,title:C[cid].title,meta:cid.toUpperCase()+' · Chọn bài trên Colab',sub:nameFor(cid)}]}:{title:'Chưa có mã chương này',hits:[]}
+ }
+ let chap=/^(?:(pevsner|python|biopython|thuat toan ii|thuat toan i|[pmbav]|ii|i|0[1-5])\s+)?(?:chuong|chapter|ch\.?)\s*(\d{1,2})$/.exec(s)
+ if(chap){
+  let k=KEYBOOK[chap[1]?.replace('thuat toan ','')]||K[Number(chap[1])-1]||here.k
+  let ids=(k?[k]:K).map(m=>m+chap[2].padStart(2,'0')).filter(c=>has(C,c))
+  return {title:ids.length?'Chọn chương để đọc':'Không tìm thấy số chương này',hits:ids.map(cid=>({id:cid,path:'doc/'+cid,title:C[cid].title,meta:nameFor(cid),sub:'Trang gốc '+span(C[cid].start,C[cid].readEnd)}))}
+ }
+ return null
+}
 const extras=[
- ['lo-trinh','Lộ trình chung'],['mo-phong','25 hình tương tác'],['tinh-huong','Đọc chéo năm sách'],
+ ['lo-trinh','Lộ trình chung'],['colab','Thực hành Colab'],['mo-phong','25 hình tương tác'],['tinh-huong','Đọc chéo năm sách'],
  ['de-thi','Đề theo chương'],['thu-suc','Thử sức hai lần'],['tu-dien','Từ vựng Việt – Anh']
 ]
 function moreNav(mode){
@@ -360,14 +444,14 @@ function home(){
  let last=state.last.all
  let title=last?'Tiếp tục đọc':'Tủ sách tin sinh học'
  let sub=last?'':'Đọc từng chương bằng tiếng Việt, tra lại trang gốc và luyện cách lập luận bằng tiếng Anh.'
- return `<div class="home">${hero('Tự học   /   Việt – Anh',title,sub)}${continueTile()}
+ return `<div class="home">${hero('Tự học   /   Việt – Anh',title,sub)}${storageMessage()}${continueTile()}
  <div class="shelf">${K.map(k=>{
   let b=B[k],r=summaryOf(b.chapters)
   return `<article class="shelf-row"><a href="#sach/${k}" class="cover-link" style="--book-tile:${b.ink}" aria-label="Mở ${h(b.vi)}">${b.cover}<span>${b.n}</span></a>
   <div><h2>${link('sach/'+k,b.vi)}</h2><p class="source-line">${h(b.who)}   ·   ${h(b.edition)}</p>
   <p>${h(b.focus)}</p><div class="shelf-links">${link(resume(k),state.last[k]?'Đọc tiếp':'Đọc chương '+C[b.chapters[0]].num,'emlink')}${link('sach/'+k,'Mục lục')}${r.read?`<small>${pct(r.read,r.total)}% đã đọc</small>`:''}</div></div></article>`
  }).join('')}</div>
- <footer class="about"><h2>Đọc theo cách nào?</h2><p>Nếu mới bắt đầu, đi từ chương 1 của Pevsner. Nếu muốn hiểu một bài toán qua nhiều cuốn, xem ${link('lo-trinh','lộ trình chung')}. Ô tra phía trên nhận tiếng Việt không dấu, tiếng Anh và số trang gốc.</p><p>Để chạy các ví dụ, mở ${notebook('0','sổ 00 trên Google Colab')}. Chọn mã chương trong mục lục của từng sổ để tiếp tục.</p><p class="source-line">Bài giảng độc lập theo các ấn bản ghi trên từng cuốn. ${PRIVATE?'Ảnh gốc và trích đoạn dành cho việc học riêng.':'Bản công khai gồm bài tự biên soạn và minh họa độc lập.'}</p></footer></div>`
+ <footer class="about"><h2>Đọc theo cách nào?</h2><p>Nếu mới bắt đầu, đi từ chương 1 của Pevsner. Nếu muốn hiểu một bài toán qua nhiều cuốn, xem ${link('lo-trinh','lộ trình chung')}. Ô tra phía trên nhận tiếng Việt không dấu, tiếng Anh và số trang gốc.</p><p>Làm quen với ${notebook('0','sổ 00 trên Google Colab')} hoặc ${link('colab','chọn bài theo mã chương')}.</p><p class="source-line">Bài giảng độc lập theo các ấn bản ghi trên từng cuốn. ${PRIVATE?'Ảnh gốc và trích đoạn dành cho việc học riêng.':'Bản công khai gồm bài tự biên soạn và minh họa độc lập.'}</p></footer></div>`
 }
 function bookPage(k,body){
  const b=B[k],f=C[b.chapters[0]]
@@ -594,8 +678,8 @@ function currentMarker(){
  while(lo<hi){let m=(lo+hi)>>1;if(positions[m].top<=y)lo=m+1;else hi=m}
  return positions[Math.max(0,lo-1)]
 }
-function rememberSpot(){
- if(!ready||!here.cid||!positions.length||document.hidden)return
+function rememberSpot(force=false){
+ if(!ready||!here.cid||!positions.length||(!force&&document.hidden))return
  let spot=currentMarker()
  let el=spot?.el
  if(!el||L[el.id]?.[0]!==here.cid)return
@@ -614,6 +698,63 @@ function rememberSpot(){
  state.last[here.k]=state.last.all=last
  saveSoon()
 }
+// Browser history remembers one place per visit. A new link still opens at its own heading.
+// Keep only local page coordinates, never the user's answers or the text of the book.
+let boundHash=null,frameTimer=0,lastFrameWrite=0,openings=null
+function oldFrame(event){
+ if(!event||!['hashchange','DOMContentLoaded'].includes(event.type))return null
+ try{
+  const f=history.state?.soHoc
+  if(!f||f.v!==1||f.hash!==location.hash||!Number.isFinite(f.y)||f.y<0)return null
+  return f
+ }catch{return null}
+}
+function recordFrame(direct=false){
+ if(boundHash===null||boundHash!==location.hash||!ready||!here.k||(!here.cid&&here.mode!=='sach'))return
+ if(lightbox.open)return
+ clearTimeout(frameTimer)
+ if(!direct&&performance.now()-lastFrameWrite<530){
+  frameTimer=setTimeout(()=>recordFrame(true),545);return
+ }
+ let details=openings||(openings=$$('details',main))
+ let y=Math.round(scrollY),width=Math.round(main.getBoundingClientRect().width)
+ let frame={hash:boundHash,v:1,mode:here.mode,k:here.k,cid:here.cid,id:here.id,
+   y,width,height:main.scrollHeight,rail:rail.scrollTop,open:[],branches:[]}
+ for(let i=0;i<details.length;i++)if(details[i].open)frame.open.push(i)
+ for(let b of $$('.branch',rail))if(!$('.child-list',b).hidden)frame.branches.push(b.dataset.parent)
+ let el=currentMarker()?.el
+ if(el){
+  let r=el.getBoundingClientRect()
+  if(r.height>0){frame.marker=el.id;frame.delta=100-r.top;frame.size=r.height}
+ }
+ try{
+  history.replaceState({...history.state,soHoc:frame},'')
+  lastFrameWrite=performance.now()
+ }catch{} // Some readers allow neither history.state nor local storage.
+}
+function restoreFrame(saved){
+ if(!saved||saved.mode!==here.mode||saved.k!==here.k||saved.cid!==here.cid)return false
+ const list=openings||(openings=$$('details',main))
+ if(Array.isArray(saved.open))list.forEach((el,i)=>{el.open=saved.open.includes(i)})
+ if(Array.isArray(saved.branches))for(let b of $$('.branch',rail))openBranch(b,saved.branches.includes(b.dataset.parent))
+ let sameWidth=Math.abs(main.getBoundingClientRect().width-saved.width)<2
+ let el=saved.marker&&byId(saved.marker)
+ if((!sameWidth||Math.abs(main.scrollHeight-saved.height)>2)&&el&&main.contains(el)&&saved.size>0){
+  let box=el.getBoundingClientRect()
+  let delta=sameWidth||saved.delta<0?saved.delta:saved.delta*box.height/saved.size
+  window.scrollTo({top:Math.max(0,scrollY+box.top-100+delta),behavior:'instant'})
+ }else window.scrollTo({top:saved.y,behavior:'instant'})
+ rail.scrollTop=saved.rail||0
+ return true
+}
+function positionView(saved,id,offset){
+ boundHash=location.hash
+ if(!restoreFrame(saved)){
+  if(id)gotoMarker(id,offset)
+  else window.scrollTo({top:0,behavior:'instant'})
+ }
+ readScroll()
+}
 function readScroll(){
  if(readingFrame)return
  readingFrame=requestAnimationFrame(()=>{
@@ -621,6 +762,7 @@ function readScroll(){
   let depth=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
   byId('cuon').style.width=(Math.min(1,Math.max(depth,0))*100).toFixed(2)+'%'
   if(!positions.length||!ready)return
+  recordFrame()
   let el=currentMarker()?.el
   if(el&&el.id!==active){active=el.id;highlight(active)}
   if(here.cid){
@@ -629,8 +771,20 @@ function readScroll(){
  })
 }
 window.addEventListener('scroll',readScroll,{passive:true})
-window.addEventListener('pagehide',()=>{rememberSpot();persist()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()})
+rail.addEventListener('scroll',()=>recordFrame(),{passive:true})
+let flushedHidden=false
+function flushStudy(){
+ if(flushedHidden)return
+ recordFrame(true);rememberSpot(true);persist()
+}
+window.addEventListener('pagehide',flushStudy)
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){flushStudy();flushedHidden=true}
+ else{
+  flushedHidden=false
+  try{if(storing&&mergeStored(localStorage.getItem(storageKey)))refreshOtherTab()}catch{}
+ }
+})
 
 /* Focus shows examples. Indexes load by book, on request. */
 const KEYBOOK={p:'p',m:'m',b:'b',a:'a',v:'v',pevsner:'p',python:'m',biopython:'b',i:'a',ii:'v'}
@@ -735,6 +889,8 @@ function scopeQuery(q,all=false){
 function quickMatch(q,all=false){
  let text=norm(q),ts=text.split(' ').filter(Boolean)
  if(!text)return {hits:[],title:'Tra trong năm cuốn sách'}
+ const jump=jumpQuery(q)
+ if(jump)return jump
  let p=pageQuery(q)
  if(p)return pageMatches(p)
  let {needle,books,book,expand}=scopeQuery(q,all)
@@ -817,7 +973,7 @@ function showResults(out){
  byId('tra-label').textContent=out.title
  drawn=0;list.replaceChildren();appendMatches()
  list.scrollTop=0;search.removeAttribute('aria-activedescendant')
- let foot=out.wait?'Esc để dừng tìm':out.canFull?action('full','Tìm trong toàn văn','','inline-control'):search.value?'<small>Enter để mở · Esc để trở lại</small>':`<span>Dùng <b>P 42</b> cho Pevsner hoặc <b>M 10–24</b> cho Python. ${here.k?'Nhập số để tra trong '+h(B[here.k].short)+'.':'Tra bằng từ khóa hoặc số trang.'}</span>`
+ let foot=out.wait?'Esc để dừng tìm':out.canFull?action('full','Tìm trong toàn văn','','inline-control'):search.value?'<small>Enter để mở · Esc để trở lại</small>':`<span>Thử <b>P 42</b>, <b>M 10–24</b> hoặc <b>Colab B13</b>. ${here.k?'Nhập số để tra trong '+h(B[here.k].short)+'.':'Tra bằng từ khóa hoặc số trang.'}</span>`
  if(!hits.length&&search.value&&!out.canFull&&!out.wait)foot='Thử một cụm ngắn hơn hoặc chọn một quyển khác.'
  if(out.expand)foot+=action('wider','Tìm trong cả tủ','','inline-control')
  if(out.expandFull)foot+=action('widerFull','Mở rộng ra năm cuốn','','inline-control')
@@ -834,7 +990,7 @@ async function runSearch(){
  let token=++lookupToken,q=search.value.trim()
  clearTimeout(timerSearch);timerSearch=0
  try{
-  if(q){
+  if(q&&!jumpQuery(q)){
    let page=pageQuery(q),k=page?.k||here.k
    let books=page?(page.error?[]:k?[k]:K):scopeQuery(q,scopeAll).books
    if(!books.every(hasLookup)){
@@ -890,6 +1046,7 @@ function gotoMarker(id,fraction=0){
  return true
 }
 function navigate(p){
+ recordFrame(true)
  if(location.hash==='#'+p||decodeURI(location.hash)==='#'+p)route()
  else location.hash='#'+p
 }
@@ -919,17 +1076,17 @@ function activityReport(){
   return `<div><strong>${h(names[kind])}</strong> <span>${ids.length-pending.length} / ${ids.length}</span>${link(ahead,u?'Tiếp tục':'Ôn lại')}</div>`
  }).join('')+'</div>'
 }
+function storageMessage(){return storing?'':'<p class="storage-warning" role="status">Trình duyệt đang chặn lưu tiến độ hoặc không đọc được dữ liệu cũ. Trước khi đóng thẻ, hãy xuất tệp tiến độ để giữ kết quả trong phiên này.</p>'}
 function progressScreen(){
  let all=summaryOf(ALL)
  let r=hero('Sổ học cá nhân','Tiến độ của bạn','Đã đọc '+fmtN(all.read)+' / '+fmtN(all.total)+' tiểu mục. Đã trả lời '+fmtN(all.attempt)+' / '+fmtN(all.tests)+' câu tự biên soạn, trong đó '+fmtN(all.right)+' câu đúng ở lần gần nhất.')
- r+=continueTile()
+ r+=storageMessage()+continueTile()
  const extra=compareScores()
  if(all.attempt)r+=`<p class="instructions">Có ${fmtN(all.first)} câu đúng ngay từ lần đầu. ${all.right<all.attempt?'Còn '+fmtN(all.attempt-all.right)+' câu vừa làm sai. Mở từng cuốn bên dưới để quay lại câu cần ôn.':'Các câu bạn đã làm đều đúng ở lần gần nhất.'}</p>`
  if(extra){
   let noScore=Object.keys(L).filter(t=>/^p\d{2}_x\d+$/.test(t)&&!sourceScored.has(t)).length
   r+=`<p class="instructions"><b>Đối chiếu Pevsner</b> · Đã trả lời ${extra.done} / ${extra.n} câu, đúng ${extra.first} ngay lần đầu và ${extra.right} ở lần gần nhất. ${noScore} câu còn lại có lời giải để tự đối chiếu. ${extra.wrong.length?labelLink(extra.wrong[0],'Ôn câu sai đầu tiên'):''}</p>`
  }
- if(!storing)r+='<p class="warning">Trình duyệt chưa cho lưu thay đổi. Hãy xuất tệp để giữ kết quả.</p>'
  r+=`<div class="study-status">${K.map(k=>{
    let b=B[k],summary=summaryOf(b.chapters)
    return `<details class="book-progress"><summary><div><span class="kicker">Quyển ${b.n}   ·   ${summary.done} / ${b.chapters.length} chương và phụ lục</span><h3>${h(b.vi)}</h3>${progress(summary.read,summary.total,'Đọc '+b.short)}</div><b>${pct(summary.read,summary.total)}%</b></summary>
@@ -943,7 +1100,7 @@ function progressScreen(){
      <div>${link('thu/'+i,score)}${trouble.length?`<p>${labelLink(trouble[0],'Ôn lại '+trouble.length+' câu')}</p>`:''}${source}</div></div>`
    }).join('')}</div></details>`
  }).join('')}</div>`
- r+=`<section class="progress-help"><h2>Thực hành</h2>${activityReport()}</section>
+ r+=`<section class="progress-help"><h2>Thực hành</h2>${activityReport()}<p>Trong ${link('colab','sáu sổ Colab')}, hãy chạy ô cuối sổ 01–05 để biết bài chính nào đã chạy thành công trong phiên Python. Kết quả này được theo dõi riêng với tiến độ trên web.</p></section>
  <section class="progress-help"><h2>Giữ tiến độ</h2>
  <p>Bạn có thể dừng giữa tiểu mục. Khi đã xem cả đầu và cuối mục đủ lâu, bạn sẽ thấy dấu ✓ bên số trang trong mục lục. Sau khi làm bài hoặc đọc tiếng Anh, chọn “Trở về bài đọc” để tiếp tục từ đoạn đang xem. Kết quả câu hỏi được tính riêng. Phần trăm thể hiện lượng bài đã xem, chưa đánh giá khả năng ghi nhớ.</p>
  <p>Tiến độ nằm trong trình duyệt này. Để chuyển giữa hai bản, xuất tệp JSON rồi nhập vào nơi muốn đọc tiếp. Khi nhập, các mục đã xem được gộp lại và câu trả lời mới hơn được giữ. Dữ liệu cũ được hiển thị riêng theo chủ đề.</p>
@@ -1009,17 +1166,23 @@ function initReader(){
  for(let b of $$('details',main))b.addEventListener('toggle',()=>{if(b.open)readScroll()})
  prepareAssets();restoreTests();watchActivity();bindRead()
 }
-async function route(){
+async function route(event){
+ const saved=oldFrame(event)
  let token=++serial,next=readLocation()
+ if(saved&&['tiep','tro-lai'].includes(next.path[0])&&has(C,saved.cid)&&has(VIEWS,saved.mode)&&saved.k===saved.cid[0]){
+  Object.assign(next,{mode:saved.mode,k:saved.k,cid:saved.cid,id:saved.id||''})
+ }
+ clearTimeout(frameTimer);boundHash=null
  let change=!(next.mode===here.mode&&next.cid===here.cid&&next.k===here.k&&ready&&(here.cid||here.mode==='sach'))
  closeSearch(true)
  if(lightbox.open)lightbox.close()
  if(!change){
-  gotoMarker(next.id,next.offset)
-  here=next;readScroll();return
+  here=next;positionView(saved,next.id,next.offset)
+  main.focus({preventScroll:true})
+  return
  }
  rememberSpot()
- ready=false
+ ready=false;openings=null
  for(let f of disposes.splice(0))try{f()}catch{}
  clearTimeout(navPulse)
  active='';positions=[];elements=[];pageArt=emptyObj();checks=emptyObj()
@@ -1042,6 +1205,8 @@ async function route(){
    if(mode==='thu')checks=entry.answers||emptyObj()
   }else if(mode==='tu-sach'){
    title='Tủ sách';content=home()
+  }else if(mode==='colab'){
+   title='Thực hành trên Colab';content=colabShelf(path[1])
   }else if(mode==='tien-do'){
    title='Tiến độ';content=progressScreen()
   }else{
@@ -1054,23 +1219,26 @@ async function route(){
   if(after)after()
   initReader()
   ready=true
-  if(id)gotoMarker(id,offset)
-  else if(location.hash==='#van-ban')main.focus()
-  else window.scrollTo(0,0)
+  positionView(saved,id,offset)
   main.focus({preventScroll:true})
-  readScroll()
  }catch(error){
   if(token!==serial)return
   console.error(error)
   renderRail('tu-sach','','')
   main.removeAttribute('aria-busy')
-  main.innerHTML=hero('Sổ học tin sinh','Chưa mở được bài này',error.message)+link('tu-sach','Trở về tủ sách')
+  main.innerHTML=hero('Sổ học tin sinh','Chưa mở được bài này',error.message)+'<div class="inline-tools">'+action('retryPage','Thử lại','','inline-control')+link('tu-sach','Trở về tủ sách')+'</div>'
  }
 }
+on.retryPage=()=>route()
 document.addEventListener('keydown',contentsKeyboard)
 document.addEventListener('change',e=>{
  let t=e.target
  if(t.id==='doi-sach')navigate('sach/'+t.value)
+ if(t.id==='ma-thuc-hanh'&&has(C,t.value)){
+  $('.colab-shelf .storage-warning')?.remove()
+  byId('bai-thuc-hanh').innerHTML=colabPanel(t.value)
+  try{history.replaceState(null,'','#colab/'+t.value)}catch{}
+ }
  if(t.id==='tien-do-cu')importFile(t)
  if(t.matches('[data-qid] input[type="radio"]'))markQuiz(t)
 })
