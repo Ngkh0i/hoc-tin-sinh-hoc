@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" data-tone="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tự học cách đọc bảng, kiểm mẫu số và bảo vệ một kết luận bằng các tình huống giả lập.">
+<meta name="color-scheme" content="dark light"><title>Đọc bằng chứng · Tin sinh · BioAtlas</title>
+<link rel="stylesheet" href="sach.css">
+<script defer src="bai.js"></script><script defer src="hinh.js"></script><script defer src="doc.js"></script>
+</head>
+<body>
+<a class="skip" href="#doc">Đến bài đang đọc</a>
+<header id="bar">
+<a href="#muc" id="brand" aria-label="BioAtlas Tin sinh, thư mục bài">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65"><path d="M20 35V16C14 11 9 9 3 9v20q10 0 17 6 7-6 17-6V9q-10 0-17 7M7 14l9 4M7 19l9 4M7 24l9 4M24 27l9-4M24 22l9-4M24 17l9-4"/><path d="M20 12Q12 7 20 2q8 5 0 10Z"/></g></svg><span>BioAtlas</span><b>Tin sinh</b></a>
+<button id="left" aria-controls="library" aria-expanded="true" title="Ẩn hoặc hiện mục lục">☰ &nbsp;Mục lục</button>
+<a id="here" href="#muc">Các tuyến học</a>
+<div class="grow"></div>
+<div class="group" aria-label="Cỡ chữ"><button id="minus" aria-label="Giảm chữ">A−</button><button id="plus" aria-label="Tăng chữ">A+</button></div>
+<button id="tone">Nền sáng</button>
+<button id="book">Ghi chép</button>
+<button id="right" aria-controls="dock" aria-expanded="true" title="Hiện bảng đối chiếu hoặc đưa bảng vào bài">Vùng tra</button>
+</header>
+<div id="layout">
+<nav id="library" aria-label="Mục lục">
+<div class="shelf"><div class="pair"><a href="#muc" class="cap">Thư mục</a><span id="size"></span></div>
+<input type="search" id="search" aria-label="Tìm mã, từ khóa Việt hoặc Anh" placeholder="Tìm mã, từ Việt, Anh…" autocomplete="off">
+<div id="routes"></div><div id="found" role="status"></div></div>
+<div id="menu"></div><div id="libfoot"><a href="#tra">Từ điển Việt – Anh</a><a href="#on">Ôn lại</a></div>
+</nav>
+<main id="doc" tabindex="-1"><noscript>Mở trang này với JavaScript để dùng bài tự học ngoại tuyến.</noscript></main>
+<aside id="dock" aria-label="Tra cứu bên cạnh bài"><div id="switch"></div><div id="side"></div></aside>
+</div>
+<dialog id="overlay" aria-labelledby="modalTitle"><div class="pair"><h2 id="modalTitle"></h2><button id="close" aria-label="Đóng">Đóng ×</button></div><div id="inside"></div></dialog>
+<input hidden id="restore" type="file" accept=".json,application/json">
+<div id="live" role="status" aria-live="polite"></div>
+</body></html>

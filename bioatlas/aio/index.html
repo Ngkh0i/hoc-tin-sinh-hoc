@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi" data-ui="giay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>AIO · Tủ học BioAtlas</title>
+<link rel="icon" href="dau.svg" type="image/svg+xml">
+<link rel="stylesheet" href="doc.css">
+<script defer src="muc.js"></script>
+<script defer src="so.js"></script>
+<script defer src="thu.js"></script>
+<script defer src="doc.js"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Đến phần đọc</a>
+<header id="bar">
+ <button class="icon" id="toggle-nav" type="button" title="Ẩn hoặc hiện mục lục" aria-label="Mục lục" aria-controls="left" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+ <a class="brand" href="#thu-vien" aria-label="BioAtlas AIO, về thư viện"><img src="dau.svg" width="30" height="30" alt=""><b>BioAtlas</b> <span>AIO</span></a>
+ <nav aria-label="Khu học" id="top">
+  <a href="#thu-vien">Bài học</a><a href="#du-an">Xưởng dự án</a><a href="#nhom/VQA">VQA</a><a href="#cua-toi">Dấu đã lưu</a>
+ </nav>
+ <div id="actions">
+  <button type="button" data-a="search" class="muted" title="Tìm bài hoặc thuật ngữ (/)" aria-label="Tìm trong thư viện"><svg width="17" height="17" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Tìm</span><kbd>/</kbd></button>
+  <button type="button" data-a="theme" class="icon" title="Đổi sáng và tối" aria-label="Đổi sáng và tối"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+  <button type="button" id="toggle-note" class="muted" aria-controls="right" aria-expanded="true" title="Thu hoặc mở tra cứu và ghi chú" aria-label="Tra cứu và ghi chú"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16M7 9h3M7 13h3"/></svg><span>Tra cứu</span></button>
+ </div>
+</header>
+<div id="paper">
+ <nav id="left" aria-label="Mục lục bài học"></nav>
+ <main id="noi-dung" tabindex="-1"><div class="status">Đang mở thư viện từ các tệp trên máy…</div><noscript>Trang tự học cần JavaScript để hiển thị bài và kiểm đáp án.</noscript></main>
+ <aside id="right" aria-label="Bàn tra cứu">
+  <div id="tabs" role="group" aria-label="Chọn bảng bên"><button data-a="word">Tra từ</button><button data-a="note">Ghi chú</button><button data-a="pin" hidden>Đang ghim</button></div>
+  <section id="rightBody"></section>
+ </aside>
+</div>
+<dialog id="pop" aria-labelledby="pop-title"><div class="pophead"><strong id="pop-title"></strong><button data-a="close" aria-label="Đóng" class="icon" title="Đóng (Esc)">×</button></div><div id="pop-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
