@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--base:#1c1916;--surface:#251f1b;--line:#524333;--ink:#faeddf;--low:#d3bdab;--a:#ffbd86;--b:#97dcca;--select:#392d24;--ser:Cambria,Georgia,serif;--w:min(92%,1580px);--st:60px;font:16px/1.55 'Segoe UI',sans-serif;scroll-padding-top:calc(var(--st) + 18px)}
+:root{color-scheme:dark;--base:#1c1916;--surface:#251f1b;--line:#524333;--ink:#faeddf;--low:#d3bdab;--a:#ffbd86;--b:#97dcca;--select:#392d24;--ser:Constantia,Cambria,"Times New Roman",serif;--w:min(92%,1580px);--st:60px;font:16px/1.55 'Segoe UI',sans-serif;scroll-padding-top:calc(var(--st) + 18px)}
 :root.light{color-scheme:light;--base:#fffbf3;--surface:#f6ebdf;--line:#d9c4af;--ink:#35251b;--low:#695748;--a:#8e4012;--b:#126153;--select:#f1deca}
 body{background:var(--base);color:var(--ink);margin:0}body:before,body:after{content:'';position:fixed;pointer-events:none;z-index:0;top:var(--st);bottom:0;width:clamp(13px,2.5vw,46px);opacity:.39;background:top center/36px 224px repeat-y url(../sinh-hoc-nen/song.svg)}
 body:before{left:0}body:after{right:0;transform:scaleX(-1)}
@@ -34,3 +34,8 @@ aside,#tieu-de{position:sticky;top:calc(var(--st) + 1.3rem)}aside{min-width:0;ma
 @media(max-width:670px){:root{--w:92%;--st:52px}.shelf{display:block}aside,#tieu-de{position:static;overflow:visible;max-height:none}#filters{display:flex;gap:.33em;flex-wrap:wrap}#filters button{width:auto}#filters button span,.guide,.groups h2,nav a:not(.brand){display:none}#side{margin-top:1rem}.row{grid-template-columns:76px minmax(0,1fr);padding:.72em .45em}.row>button{display:none}}
 @media(prefers-reduced-motion:reduce){#points circle{transition:none}}
 
+
+.guide .thu07{color:var(--ink,inherit);border-left:2px solid currentColor;padding-left:9px;margin:6px 0}
+#detail .thu{border-top:1px solid currentColor;margin-top:17px;padding:15px 0;line-height:1.5}
+#detail .thu strong{display:block;font-size:15px;font-weight:600;margin-bottom:7px}
+#detail .thu a{display:block;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}

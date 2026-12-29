@@ -499,7 +499,7 @@ function deepIndex(k,cid){
 }
 function home(){
  let last=state.last.all
- let title=last?'Tiếp tục đọc':'Tủ sách tin sinh học'
+ let title=last?'Tiếp tục đọc':'Năm sách Việt – Anh'
  let sub=last?'':'Đọc từng chương bằng tiếng Việt, tra lại trang gốc và luyện cách lập luận bằng tiếng Anh.'
  return `<div class="home">${hero('Tự học   /   Việt – Anh',title,sub)}${storageMessage()}${continueTile()}
  ${deepNote()}
@@ -1548,7 +1548,7 @@ async function route(event){
    ;[title,content,after]=await getExtra(path)
    if(token!==serial)return
   }
-  document.title=title+' · Sổ học tin sinh'
+  document.title=title+' · Sách Việt – Anh'
   main.innerHTML=content
   main.removeAttribute('aria-busy')
   if(after)after()
@@ -1561,7 +1561,7 @@ async function route(event){
   console.error(error)
   renderRail('tu-sach','','')
   main.removeAttribute('aria-busy')
-  main.innerHTML=hero('Sổ học tin sinh','Chưa mở được bài này',error.message)+'<div class="inline-tools">'+action('retryPage','Thử lại','','inline-control')+link('tu-sach','Trở về tủ sách')+'</div>'
+  main.innerHTML=hero('Sách Việt – Anh','Chưa mở được bài này',error.message)+'<div class="inline-tools">'+action('retryPage','Thử lại','','inline-control')+link('tu-sach','Trở về tủ sách')+'</div>'
  }
 }
 on.retryPage=()=>route()

@@ -5,7 +5,8 @@ const names={all:'Tất cả',bs:'Biostar',ai:'AIO',ts:'Tin sinh',sinh:'Sinh h�
 const label={bs:'Mở bài đọc',ai:'Mở bài AIO',ts:'Mở ca tự học',sinh:'Đọc và tra từ',hk:'Mở môn học'};
 const html=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
-const all=rows.map(([g,part,id,n,desc,url,keywords])=>({g,part,id,n,desc,url,keywords,name:fold(n),code:fold(id).replaceAll(' ',''),s:fold([g,names[g],part,id,n,desc,keywords].join(' '))}));
+const trial={"BS-024":"Hai số cùng in là 0,05 · Đọc p và ngưỡng","BS-114":"Hai nơi cùng tăng, cả thư viện thì sao? · Tỉ lệ và trọng số","BS-123":"Tám ngăn đã đủ chưa? · Dữ liệu chưa biết","BS-125":"Vạch giữa một kệ sách · N50 và điểm chạm","BS-136":"Ba chiếc bì trông giống nhau · Số 0 và ô chưa biết","BS-138":"Bạn đang đọc bản nào? · Phiên bản và thời điểm","BS-143":"Hai bài cùng được chín điểm · Ghép theo mã","BS-144":"Ba dòng, mười hai lượt · Khóa và giá trị"};
+const all=rows.map(([g,part,id,n,desc,url,keywords])=>({g,part,id,n,desc,url,keywords,name:fold(n),code:fold(id).replaceAll(' ',''),s:fold([g,names[g],part,id,n,desc,keywords,g==="bs"?trial[id]||"":""].join(' '))}));
 const at=14;let group='all',page=0,selected=null,result=[],end=0;
 const buttons=Object.entries(names);
 const rank=(item,text,compact)=>item.code===compact?90:item.code.startsWith(compact)?50:item.name===text?40:item.name.startsWith(text)?30:item.name.includes(text)?20:fold(item.part).includes(text)?10:1;
@@ -20,7 +21,7 @@ function detail(pos){
  selected=pos;
  let t=result[pos];
  for(let r of list.children)if(r.dataset.pos===String(pos))r.setAttribute('aria-current','true');else r.removeAttribute('aria-current');
- $('detail').innerHTML=t?'<small>'+html(t.id+' · '+t.part)+'</small><h3>'+html(t.n)+'</h3><p>'+html(t.desc)+'</p><a class="open" target="_blank" rel="noopener" href="'+html(t.url)+'">'+label[t.g]+' ↗</a>':'<p class="muted">Chọn bộ khác hoặc bỏ bớt từ khóa.</p>';
+ $('detail').innerHTML=t?'<small>'+html(t.id+' · '+t.part)+'</small><h3>'+html(t.n)+'</h3><p>'+html(t.desc)+'</p><a class="open" target="_blank" rel="noopener" href="'+html(t.url)+'">'+label[t.g]+' ↗</a>'+(t.g==='bs'&&trial[t.id]?'<div class="thu"><strong>Thử trên hình</strong><a href="../biostar-r/doc-du-kien/index.html#'+t.id+'">'+html(trial[t.id].split(' · ')[0])+' →</a></div>':''):'<p class="muted">Chọn bộ khác hoặc bỏ bớt từ khóa.</p>';
 }
 function pageDraw(direct){
  const first=at*page;
